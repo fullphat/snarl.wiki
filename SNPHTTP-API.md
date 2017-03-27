@@ -1,20 +1,19 @@
 # Base URI
 
-The base URI for SNP/HTTP V2 is:
+The base URI for SNP/HTTP V2 is `/v2` so, for Snarl running on port 4444 on 'myhost', an example URL would be:
 
-/v2
+`http://mysever:4444/v2/authorise`
 
 # Endpoints
 
-/apps – Manages application registrations.
+| Endpoint|Description|
+| ------------- |-------------|
+| `/apps`      | Manages application registrations | 
+| `/events`      | Manages application event creations and deletions      |
+| `/notifications`  | Manages notifications      |
+| `/info`  | Returns information about the running instance of Snarl      |
 
-/events – Manages application event creations and deletions.
-
-/notifications – Manages notifications.
-
-/info – Returns information about the running instance of Snarl.
-
-## Apps Endpoint
+## `/apps`
 
 This endpoint manages application registrations.  Your application can register multiple applications with Snarl, however typically it would only ever register one.
 
@@ -57,17 +56,17 @@ Unregisters an application
 
  
 
-## Events Endpoint
+## `/events`
 
-POST /events
+`POST /events`
 Adds an event
 
-DELETE /events/guid
+`DELETE /events/guid`
 Removes an event
 
-## Notifications Endpoint
+## `/notifications`
 
-POST /notifications
+`POST /notifications`
 Creates a new notification.
 
 Arguments
@@ -100,25 +99,26 @@ Arguments
 
  
 
-Example
+**Example**
 
-{
-    "title":"Hello, world!",
-    "text":"Just a test...",
-    "icon":"!misc-chair",
-    "data-misc":"hello word",
-    "data-number":"42",
-    "callback":"http-post:http://localhost:8080/callback"
-}
-GET /notifications/guid
+    {
+        "title":"Hello, world!",
+        "text":"Just a test...",
+        "icon":"!misc-chair",
+        "data-misc":"hello word",
+        "data-number":"42",
+        "callback":"http-post:http://localhost:8080/callback"
+    }
+
+`GET /notifications/guid`
 
 Returns information about a previously created notification
 
-DELETE /notifications/guid
+`DELETE /notifications/guid`
 
 Removes a notification from the screen
 
-## Info Endpoint
+## `/info`
 
 `GET /info/version`
 
