@@ -79,7 +79,3 @@ This applies whether the function you’re calling requires a `GET` or `POST` re
 
 
 
-
-<aside class="notice">
-You must replace `meowmeowmeow` with your personal API key.
-</aside>
