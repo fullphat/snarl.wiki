@@ -12,13 +12,20 @@ SNP/HTTP V2:
 * Uses JSON for both requests and responses
 * POST methods must use ‘application/json’ as the content type
 
-## Request Structure
+## Base URI
 
-There are currently two types of request:
+The base URI for SNP/HTTP V2 is `/v2` so, for Snarl running on port 4444 on 'myhost', an example URL would be:
+
+`http://mysever:4444/v2/authorise`
+
+## Request Structure
 
 `GET` requests are used to return information.  With the exception of an access token, they do not require specific headers or arguments to be supplied.
 
-`POST` requests must have the `Content-Type` header set to `application/json`, and provide JSON formatted content within the request body.  `POST` requests also require the access token to be included as an argument in the URL.
+`POST` requests typically create new items (application registrations, notifications, etc.)  They must have the `Content-Type` header set to `application/json`, and provide JSON formatted content within the request body.  `POST` requests also require the access token to be included as an argument in the URL.
+
+`DELETE` requests remove items.
+
 
 ## Response Structure
 
@@ -26,9 +33,7 @@ The response is always returned in JSON format and follows a similar pattern to 
 
 ### Success
 
-A successful request returns a single `success` object containing the following parameters:
-
-id: a request-specific identification number, or zero if none exists.
+A successful request returns a single `success` object containing one or more parameters relevant to the command that was issued:
 
 **Example**
 
@@ -40,11 +45,13 @@ id: a request-specific identification number, or zero if none exists.
 
 ### Failure
 
-A failed request returns a single “failed” object containing the following parameters:
+A failed request returns a single `failed` object containing the following parameters:
 
-error_number: the error code as an integer
-error_text: the error as human-readable text
-hint: further explanation of what went wrong
+|Item|Description|
+|---------|---------|
+|`error_number`|the error code as an integer|
+|`error_text`|the error as human-readable text|
+|`hint`|further explanation of what went wrong|
 
 **Example**
 
@@ -75,7 +82,6 @@ Once you have this, you should include it in all future calls to the API.  You i
 `/v2/endpoint?access_token=s0m3-4cce55-t0k3n-h3r3`
 
 This applies whether the function you’re calling requires a `GET` or `POST` request.
-
 
 
 
