@@ -75,3 +75,11 @@ Once you have this, you should include it in all future calls to the API.  You i
 `/v2/endpoint?access_token=s0m3-4cce55-t0k3n-h3r3`
 
 This applies whether the function you’re calling requires a `GET` or `POST` request.
+
+
+
+
+
+<aside class="notice">
+You must replace `meowmeowmeow` with your personal API key.
+</aside>
