@@ -18,7 +18,7 @@ There are currently two types of request:
 
 `GET` requests are used to return information.  With the exception of an access token, they do not require specific headers or arguments to be supplied.
 
-`POST` requests must have the `Content-Type` header set to `application/jso”n`, and provide JSON formatted content within the request body.  `POST` requests also require the access token to be included as an argument in the URL.
+`POST` requests must have the `Content-Type` header set to `application/json`, and provide JSON formatted content within the request body.  `POST` requests also require the access token to be included as an argument in the URL.
 
 ## Response Structure
 
@@ -64,12 +64,14 @@ All calls to SNP/HTTP v2 must use a valid access token.  You can obtain an acces
 
 You do not need to supply any further information.  Assuming everything is running ok, you should receive the following response:
 
-{
-  "success": {
-    "access_token": "s0m3-4cce55-t0k3n-h3r3"
-  }
-}
+    {
+      "success": {
+        "access_token": "s0m3-4cce55-t0k3n-h3r3"
+      }
+    }
+
 Once you have this, you should include it in all future calls to the API.  You include the access token as follows:
 
-/v2/endpoint?access_token=s0m3-4cce55-t0k3n-h3r3
-This applies whether the function you’re calling requires a GET or POST request.
+`/v2/endpoint?access_token=s0m3-4cce55-t0k3n-h3r3`
+
+This applies whether the function you’re calling requires a `GET` or `POST` request.
