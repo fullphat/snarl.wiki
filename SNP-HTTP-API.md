@@ -22,17 +22,17 @@ Registers an Application
 
 |Name|Required|Description|
 |----|--------|-----------|
-|icon|Optional|The icon to use, this can be any of the standard (Snarl API icon types).|
-|password|Optional|The password to use if the registration should be password-protected.  Password protecting applications is highly recommended - see the (security) documentation for more details.|
-|app-id|Required|The application id to use.  See (application id guidelines) for more details on creating suitable application identifiers.|
-|title|Required|The application’s name as displayed to the end user.|
+|`icon`|Optional|The icon to use, this can be any of the standard (Snarl API icon types).|
+|`password`|Optional|The password to use if the registration should be password-protected.  Password protecting applications is highly recommended - see the (security) documentation for more details.|
+|`app-id`|Required|The application id to use.  See (application id guidelines) for more details on creating suitable application identifiers.|
+|`title`|Required|The application’s name as displayed to the end user.|
 
 #### Response
 If the application was registered successfully, you’ll get a [`success`](SNP-HTTP-Developer-Guide#success) response with the application’s identifier included.  If the application wasn’t registered successfully, you’ll get a (`failed`) response with suitable error information.
 
 Possible reasons for failure include:
 * An application with the same identifier is already registered with a different password
-* Either of the `{title}` or `{app-id}` parameters were missing or invalid
+* Either of the `title` or `app-id` parameters were missing or invalid
 * No access token was provided
 * The application was registered using a different access token, or a different transport
 
@@ -47,7 +47,7 @@ If the application is registered, you’ll get a [`success`](SNP-HTTP-Developer-
 
 |Name|Type|Description|
 |----|----|-----------|
-|x|x|x|
+|`x`|x|x|
 
 If the application wasn’t registered successfully, you’ll get a (`failed`) response with suitable error information.  Possible reasons for failure include:
 * The application isn't registered
@@ -88,18 +88,18 @@ Creates a new notification.
 
 |Name|Required|Description|
 |----|--------|-----------|
-|app-id|Required|The application id of a previously registered application|
-|event|Optional|The event identifier to use or "" to use the default event.  Using the default event is not recommended - see the (developer guidelines) for more details|
-|password|Optional|Password used during application registration, if one was provided|
-|title|Optional*|The notification title|
-|text|Optional*|The notification body text|
-|icon|Optional*|The notification icon - this can be any (standard Snarl icon)|
-|callback-invoked|Optional|A (managed callback) to process if the user invokes the notification|
-|callback-expired|Optional|A (managed callback) to process if the notification expires without any user interaction|
-|callback-dismissed|Optional|A (managed callback) to process if the user dismisses the notification|
-|duration|Optional|The number of seconds the notification should be displayed on-screen for|
-|priority|Optional|The notification priority - can be one of "urgent", "high", "normal", "low", "ad hoc"|
-|sound|Optional|The sound to play|
+|`app-id`|Required|The application id of a previously registered application|
+|`callback-dismissed`|Optional|A (managed callback) to process if the user dismisses the notification|
+|`callback-expired`|Optional|A (managed callback) to process if the notification expires without any user interaction|
+|`callback-invoked`|Optional|A (managed callback) to process if the user invokes the notification|
+|`duration`|Optional|The number of seconds the notification should be displayed on-screen for|
+|`event`|Optional|The event identifier to use or "" to use the default event.  Using the default event is not recommended - see the (developer guidelines) for more details|
+|`icon`|Optional*|The notification icon - this can be any (standard Snarl icon)|
+|`password`|Optional|Password used during application registration, if one was provided|
+|`priority`|Optional|The notification priority - can be one of "urgent", "high", "normal", "low", "ad hoc"|
+|`sound`|Optional|The sound to play|
+|`text`|Optional*|The notification body text|
+|`title`|Optional*|The notification title|
 
 #### Notes
 * One of `title`, `text` or `icon` must be provided.
