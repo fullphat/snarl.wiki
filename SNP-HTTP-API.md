@@ -24,26 +24,26 @@ Registers an Application
 |----|--------|-----------|
 |icon|Optional|The icon to use, this can be any of the standard (Snarl API icon types).|
 |password|Optional|The password to use if the registration should be password-protected.  Password protecting applications is highly recommended - see the (security) documentation for more details.|
-|signature|Required|The application signature to use.  See (signature guidelines) for more details on creating suitable application signatures.|
+|app-id|Required|The application id to use.  See (application id guidelines) for more details on creating suitable application identifiers.|
 |title|Required|The application’s name as displayed to the end user.|
 
 #### Response
 If the application was registered successfully, you’ll get a (`success`) response with the application’s identifier included.  If the application wasn’t registered successfully, you’ll get a (`failed`) response with suitable error information.
 
 Possible reasons for failure include:
-* An application with the same signature is already registered with a different password
-* Either of the `{title}` or `{signature}` parameters were missing or invalid
+* An application with the same identifier is already registered with a different password
+* Either of the `{title}` or `{app-id}` parameters were missing or invalid
 * No access token was provided
 * The application was registered using a different access token, or a different transport
 
-### `GET` `/apps/{signature}`
+### `GET` `/apps/{app-id}`
 Returns information about a previously registered application
 
 #### Example
 `curl http://host:4444/v2/apps/misc.example?access_token=nnnn`
 
 #### Response
-If the application was registered successfully, you’ll get a (`success`) response with the following detail about the application:
+If the application is registered, you’ll get a (`success`) response with the following detail about the application:
 
 |Name|Type|Description|
 |----|----|-----------|
@@ -56,7 +56,7 @@ If the application wasn’t registered successfully, you’ll get a (`failed`) r
 
 
 
-### `DELETE` `/apps/{signature}`
+### `DELETE` `/apps/{app-id}`
 Unregisters a previously registered application.
 
 
@@ -88,8 +88,8 @@ Creates a new notification.
 
 |Name|Required|Description|
 |----|--------|-----------|
-|app-id|Required||
-|event|Optional|The event identifier to use or "" to use the default event.  Using the default event is not recommended - see the (developer guidlines) for more details|
+|app-id|Required|The application id of a previously registered application|
+|event|Optional|The event identifier to use or "" to use the default event.  Using the default event is not recommended - see the (developer guidelines) for more details|
 |password|Optional|Password used during application registration, if one was provided|
 |title|Optional*|The notification title|
 |text|Optional*|The notification body text|
@@ -112,7 +112,7 @@ Creates a new notification.
         "icon":"!misc-chair",
         "data-misc":"hello word",
         "data-number":"42",
-        "callback":"http-post:http://localhost:8080/callback"
+        "callback-invoked":"http-post:http://localhost:8080/callback"
     }
 
 ### `GET` `/notifications/{guid}`
@@ -141,7 +141,6 @@ So long as Snarl is running, the following will be returned:
 |snp_http_version|String|The maximum version of SNP/HTTP supported by the running instance of Snarl|
 
 Example response:
-
     {
       "success": {
       "release_number": "5.0",
@@ -150,6 +149,3 @@ Example response:
       "snp_http_version": "2.1"
       }
     }
-
-
-
