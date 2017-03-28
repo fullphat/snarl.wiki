@@ -1,5 +1,3 @@
-
-# Developer Guide
 This is the starting point if you’re setting out on developing for Snarl.  Snarl provides extensive support for all sorts of different languages (we tend to prefer VB6, Python and C# but we’re weird like that) and platforms.
 
 * Current Developer Guide
