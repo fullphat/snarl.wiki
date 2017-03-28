@@ -155,7 +155,7 @@ So long as Snarl is running, the following will be returned:
 Example response:
 
     {
-      "version": {
+      "success": {
       "release_number": "5.0",
       "beta_release": "Beta 2",
       "api_version": 47,
