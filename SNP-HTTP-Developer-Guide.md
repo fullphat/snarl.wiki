@@ -1,22 +1,14 @@
 SNP/HTTP v2 is a completely revised version of SNP/HTTP that follows a RESTful approach and uses a more structured request and response format.
 
-At this time, V2 is only a proposed specification.  We welcome contributions and suggestions to the specification but we strongly advise against attempting to implement it in anything other than a test application.  SNP/HTTP V2 will feature in Snarl 5.0 Beta 2.
+**Note:** At this time, V2 is only a proposed specification.  We welcome contributions and suggestions to the specification but we strongly advise against attempting to implement it in anything other than a test application.  SNP/HTTP V2 will feature in Snarl 5.0 Beta 2.
 
-# General
+Compared to previous versions of SNP/HTTP, V2:
 
-SNP/HTTP V2:
-
-* Follows the RESTful methodology
+* Adopts a RESTful approach
 * Requires (very simple) authorisation
 * Defines a small number of endpoints
-* Uses JSON for both requests and responses
-* POST methods must use ‘application/json’ as the content type
-
-## Base URI
-
-The base URI for SNP/HTTP V2 is `/v2` so, for Snarl running on port 4444 on 'myhost', an example URL would be:
-
-`http://mysever:4444/v2/authorise`
+* Uses JSON as the mechanism of choice for passing data back and forth
+* Requires that `POST` methods use `application/json` as the content type
 
 ## Request Structure
 
