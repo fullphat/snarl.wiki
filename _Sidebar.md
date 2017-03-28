@@ -1,5 +1,16 @@
+
+Snarl Developer Docs
+* Developer Guide
+* Snarl API Reference
+* Notification Guidelines
+
 SNP
+* SNP 1.0
+* SNP 2.0
+* SNP 3.0
+* SNP 4.0
 
 SNP/HTTP
-* [SNP/HTTP Guide](SNP-HTTP-Developer-Guide)  
-* [SNP/HTTP API](https://github.com/fullphat/snarl/wiki/SNP-HTTP-API)
+* [Developer Guide](SNP-HTTP-Developer-Guide)  
+* [API Reference](https://github.com/fullphat/snarl/wiki/SNP-HTTP-API)
+
