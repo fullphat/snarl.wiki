@@ -15,11 +15,8 @@ The following endpoints are currently defined:
 ## `/apps`
 This endpoint manages application registrations.  Your application can register multiple applications with Snarl, however typically it would only ever register one.
 
-### `/apps/register`
+### `POST` `/apps`
 Registers an Application
-
-#### Method
-`POST`
 
 #### Arguments
 
@@ -35,25 +32,49 @@ If the application was registered successfully, you’ll get a (`success`) respo
 
 Possible reasons for failure include:
 * An application with the same signature is already registered with a different password
-
-
- 
-
+* Either of the `{title}` or `{signature}` parameters were missing or invalid
+* No access token was provided
+* The application was registered using a different access token, or a different transport
 
 ### `GET` `/apps/{signature}`
 Returns information about a previously registered application
 
 #### Example
-`curl http://host:4444/v2/apps/get/misc.example?access_token=nnnn`
+`curl http://host:4444/v2/apps/misc.example?access_token=nnnn`
+
+#### Response
+If the application was registered successfully, you’ll get a (`success`) response with the following detail about the application:
+
+|Name|Type|Description|
+|----|----|-----------|
+|x|x|x|
+
+If the application wasn’t registered successfully, you’ll get a (`failed`) response with suitable error information.  Possible reasons for failure include:
+* The application isn't registered
+* No access token was provided
+* The application was registered using a different access token, or a different transport
+
+
 
 ### `DELETE` `/apps/{signature}`
-Unregisters an Application
+Unregisters a previously registered application.
+
+
+#### Response
+If the application was unregistered successfully, you’ll get a (`success`) response with ??? included.  If the application wasn’t unregistered successfully, you’ll get a (`failed`) response with suitable error information.
+
+Possible reasons for failure include:
+* The application isn't registered
+* The application was registered with a different password
+* No access token was provided
+* The application was registered using a different access token, or a different transport
+
 
 
 ## `/events`
 
-`POST /events`
-Adds an event
+### `POST' '/events`
+Add an event, or updates it if it already exists.
 
 `DELETE /events/guid`
 Removes an event
