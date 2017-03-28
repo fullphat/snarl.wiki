@@ -81,41 +81,31 @@ Removes an event
 
 ## `/notifications`
 
-`POST /notifications`
+### `POST` `/notifications`
 Creates a new notification.
 
-Arguments
+#### Arguments
 
-“app-id”:
+|Name|Required|Description|
+|----|--------|-----------|
+|app-id|Required||
+|event|Optional|The event identifier to use or "" to use the default event.  Using the default event is not recommended - see the (developer guidlines) for more details|
+|password|Optional|Password used during application registration, if one was provided|
+|title|Optional*|The notification title|
+|text|Optional*|The notification body text|
+|icon|Optional*|The notification icon - this can be any (standard Snarl icon)|
+|callback-invoked|Optional|A (managed callback) to process if the user invokes the notification|
+|callback-expired|Optional|A (managed callback) to process if the notification expires without any user interaction|
+|callback-dismissed|Optional|A (managed callback) to process if the user dismisses the notification|
+|duration|Optional|The number of seconds the notification should be displayed on-screen for|
+|priority|Optional|The notification priority - can be one of "urgent", "high", "normal", "low", "ad hoc"|
+|sound|Optional|The sound to play|
 
-“event”:
+#### Notes
+* One of `title`, `text` or `icon` must be provided.
+* If the application was registered using a password, the same password must be included.  Use of passwords is highly recommended, see the (security) section for more information.
 
-“password”:
-
-“title”:
-
-“text”:
-
-“icon”:
-
-“callback-invoked”:
-
-“callback-expired”:
-
-“duration”:
-
-“priority”:
-
-“callback”:
-
-“sound”:
-
- 
-
- 
-
-**Example**
-
+#### Example
     {
         "title":"Hello, world!",
         "text":"Just a test...",
@@ -125,12 +115,10 @@ Arguments
         "callback":"http-post:http://localhost:8080/callback"
     }
 
-`GET /notifications/guid`
-
+### `GET` `/notifications/{guid}`
 Returns information about a previously created notification
 
-`DELETE /notifications/guid`
-
+### `DELETE` `/notifications/{guid}`
 Removes a notification from the screen
 
 ## `/info`
