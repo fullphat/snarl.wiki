@@ -12,8 +12,6 @@ The following endpoints are currently defined:
 | [`/notifications`](#notifications)|Manages notifications|
 | [`/info`](#info)|Returns information about the running instance of Snarl|
 
-https://github.com/fullphat/snarl/wiki/SNP-HTTP-API#info
-
 ## `/apps`
 This endpoint manages application registrations.  Your application can register multiple applications with Snarl, however typically it would only ever register one.
 
