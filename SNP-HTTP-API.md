@@ -141,6 +141,7 @@ So long as Snarl is running, the following will be returned:
 |snp_http_version|String|The maximum version of SNP/HTTP supported by the running instance of Snarl|
 
 Example response:
+
     {
       "success": {
       "release_number": "5.0",
