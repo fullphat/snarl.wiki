@@ -28,7 +28,7 @@ Registers an Application
 |title|Required|The application’s name as displayed to the end user.|
 
 #### Response
-If the application was registered successfully, you’ll get a (`success`) response with the application’s identifier included.  If the application wasn’t registered successfully, you’ll get a (`failed`) response with suitable error information.
+If the application was registered successfully, you’ll get a [`success`](SNP-HTTP-Developer-Guide#success) response with the application’s identifier included.  If the application wasn’t registered successfully, you’ll get a (`failed`) response with suitable error information.
 
 Possible reasons for failure include:
 * An application with the same identifier is already registered with a different password
@@ -43,7 +43,7 @@ Returns information about a previously registered application
 `curl http://host:4444/v2/apps/misc.example?access_token=nnnn`
 
 #### Response
-If the application is registered, you’ll get a (`success`) response with the following detail about the application:
+If the application is registered, you’ll get a [`success`](SNP-HTTP-Developer-Guide#success) response with the following detail about the application:
 
 |Name|Type|Description|
 |----|----|-----------|
@@ -61,7 +61,7 @@ Unregisters a previously registered application.
 
 
 #### Response
-If the application was unregistered successfully, you’ll get a (`success`) response with ??? included.  If the application wasn’t unregistered successfully, you’ll get a (`failed`) response with suitable error information.
+If the application was unregistered successfully, you’ll get a [`success`](SNP-HTTP-Developer-Guide#success) response with ??? included.  If the application wasn’t unregistered successfully, you’ll get a (`failed`) response with suitable error information.
 
 Possible reasons for failure include:
 * The application isn't registered
@@ -144,9 +144,9 @@ Example response:
 
     {
       "success": {
-      "release_number": "5.0",
-      "beta_release": "Beta 2",
-      "api_version": 47,
-      "snp_http_version": "2.1"
+        "release_number": "5.0",
+        "beta_release": "Beta 2",
+        "api_version": 47,
+        "snp_http_version": "2.1"
       }
     }
