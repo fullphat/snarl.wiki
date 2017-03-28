@@ -87,7 +87,7 @@ Creates a new notification.
 #### Arguments
 
 |Name|Required|Description|
-|----|--------|-----------|
+|--------------|--------|-----------|
 |`app-id`|Required|The application id of a previously registered application|
 |`callback-dismissed`|Optional|A (managed callback) to process if the user dismisses the notification|
 |`callback-expired`|Optional|A (managed callback) to process if the notification expires without any user interaction|
@@ -96,7 +96,7 @@ Creates a new notification.
 |`event`|Optional|The event identifier to use or "" to use the default event.  Using the default event is not recommended - see the (developer guidelines) for more details|
 |`icon`|Optional*|The notification icon - this can be any (standard Snarl icon)|
 |`password`|Optional|Password used during application registration, if one was provided|
-|`priority`|Optional|The notification priority - can be one of "urgent", "high", "normal", "low", "ad hoc"|
+|`priority`|Optional|The notification priority - can be one of `urgent`, `high`, `normal`, `low` or `ad hoc`|
 |`sound`|Optional|The sound to play|
 |`text`|Optional*|The notification body text|
 |`title`|Optional*|The notification title|
