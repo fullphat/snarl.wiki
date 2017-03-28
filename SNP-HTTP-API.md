@@ -134,16 +134,34 @@ Returns information about a previously created notification
 Removes a notification from the screen
 
 ## `/info`
+This endpoint provides information about Snarl itself.
 
-`GET /info/version`
+### `GET` `/info/version`
+Returns Snarl version information.
 
-Returns Snarl version information:
+#### Example
+`curl http://host:4444/v2/info/version?access_token=nnnn`
 
-```{
-  "version": {
-    "release_number": "5.0",
-    "beta_release": "Beta 2",
-    "api_version": 47,
-    "snp_http_version": "2.1"
-  }
-}```
+#### Response
+So long as Snarl is running, the following will be returned:
+
+|Name|Type|Description|
+|----|----|-----------|
+|api_version|Integer|The (API version) of Snarl|
+|beta_release|String|Details of the beta release of Snarl, or "" if general release|
+|release_number|String|The release of Snarl as a string|
+|snp_http_version|String|The maximum version of SNP/HTTP supported by the running instance of Snarl|
+
+Example response:
+
+    {
+      "version": {
+      "release_number": "5.0",
+      "beta_release": "Beta 2",
+      "api_version": 47,
+      "snp_http_version": "2.1"
+      }
+    }
+
+
+
