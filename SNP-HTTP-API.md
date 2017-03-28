@@ -97,6 +97,7 @@ Creates a new notification.
 |`icon`|Optional*|The notification icon - this can be any (standard Snarl icon)|
 |`password`|Optional|Password used during application registration, if one was provided|
 |`priority`|Optional|The notification priority - can be one of `urgent`, `high`, `normal`, `low` or `ad hoc`|
+|`scheduled`|Optional|The date and time when this notification should be displayed|
 |`sound`|Optional|The sound to play|
 |`text`|Optional*|The notification body text|
 |`title`|Optional*|The notification title|
