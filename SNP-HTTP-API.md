@@ -1,10 +1,9 @@
 # Base URI
-
 The base URI for SNP/HTTP V2 is `/v2` so, for Snarl running on port 4444 on 'myhost', an example URL would be:
-
 `http://mysever:4444/v2/authorise`
 
 # Endpoints
+The following endpoints are currently defined:
 
 | Endpoint|Description|
 | ------------- |-------------|
@@ -14,47 +13,42 @@ The base URI for SNP/HTTP V2 is `/v2` so, for Snarl running on port 4444 on 'myh
 | `/info`  | Returns information about the running instance of Snarl      |
 
 ## `/apps`
-
 This endpoint manages application registrations.  Your application can register multiple applications with Snarl, however typically it would only ever register one.
 
-Register an Application
+### `/apps/register`
+Registers an Application
 
-POST /apps
-Registers an application.  The request should include the following:
+#### Method
+`POST`
+
+#### Arguments
+
+|Name|Required|Description|
+|----|--------|-----------|
+|icon|Optional|The icon to use, this can be any of the standard (Snarl API icon types).|
+|password|Optional|The password to use if the registration should be password-protected.  Password protecting applications is highly recommended - see the (security) documentation for more details.|
+|signature|Required|The application signature to use.  See (signature guidelines) for more details on creating suitable application signatures.|
+|title|Required|The application’s name as displayed to the end user.|
+
+#### Response
+If the application was registered successfully, you’ll get a (`success`) response with the application’s identifier included.  If the application wasn’t registered successfully, you’ll get a (`failed`) response with suitable error information.
+
+Possible reasons for failure include:
+* An application with the same signature is already registered with a different password
+
 
  
 
-Arguments
 
-“icon”: [Optional] The icon to use.
-
-“password”: [Optional] The password to use if the registration should be password-protected.
-
-“signature”: [Required] The application’s signature to use.
-
-“title”: [Required] The application’s name as displayed to the end user.
-
- 
-
-Response
-
-If the application was registered successfully, you’ll get a “success” response with the application’s identifier included.  If the application wasn’t registered successfully, you’ll get a “failed” response with suitable error information.
-
- 
-
-Return Information about an Application
-
-GET /apps/guid
+### `GET` `/apps/{signature}`
 Returns information about a previously registered application
 
- 
+#### Example
+`curl http://host:4444/v2/apps/get/misc.example?access_token=nnnn`
 
-Unregister an Application
+### `DELETE` `/apps/{signature}`
+Unregisters an Application
 
-DELETE /apps/guid
-Unregisters an application
-
- 
 
 ## `/events`
 
