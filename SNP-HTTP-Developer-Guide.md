@@ -10,6 +10,14 @@ Compared to previous versions of SNP/HTTP, V2:
 * Uses JSON as the mechanism of choice for passing data back and forth
 * Requires that `POST` methods use `application/json` as the content type
 
+## Getting Started
+
+Most applications will use an existing wrapper library in the language of your choice, but it's important to familiarise yourself with the underlying API HTTP methods first.
+
+There's no easier way to get started than by using cURL, although make sure (you have Snarl listening for SNP/HTTP first).
+
+(CURL demo of /v2/ here)
+
 ## Request Structure
 
 `GET` requests are used to return information.  With the exception of an access token, they do not require specific headers or arguments to be supplied.
@@ -74,6 +82,5 @@ Once you have this, you should include it in all future calls to the API.  You i
 `/v2/endpoint?access_token=s0m3-4cce55-t0k3n-h3r3`
 
 This applies whether the function you’re calling requires a `GET` or `POST` request.
-
 
 
