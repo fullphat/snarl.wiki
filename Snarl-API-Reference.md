@@ -233,14 +233,14 @@ None
 Returns the version number of Snarl
 
 ## `hide`
-Removes the specified notification from the screen
+Removes a notification from the screen
 
 ### Arguments
 
 |Parameter|Requirement|Description|
 |---------|-----------|-----------|
 |`app-sig`|Required|The application's signature|
-|`uid`|Required|The notification's unique identifier|
+|`uid` or `token`|Required|The notification's unique identifier or token|
 |`password`|Optional|Password used during registration|
 
 ### Return Value
@@ -249,17 +249,16 @@ Returns `SNARL_SUCCESS` if the notification was removed from the screen, `SNARL_
 ### Notes
 Careful consideration should be given to programmatically removing a notification.  There can be good reason for removing a notification without any user interaction (for example, because the original reason for displaying the notification no longer exists), however often it can be confusing or frustrating for the user.  See the following blog post for more information.
 
-## `invisible`
+## `isvisible`
 Indicates whether or not the specified notification is still visible on-screen.
 
 ### Arguments
 
 |Parameter|Requirement|Description|
 |---------|-----------|-----------|
-
-app-sig	Required 	The application's signature.
-uid	Required	The notification's unique identifier.
-password	Optional 	Password used during registration.
+|`app-sig`|Required|The application's signature|
+|`uid` or `token`|Required|The notification's unique identifier or token|
+|`password`|Optional|Password used during registration|
 
 ### Return Value
 Returns `SNARL_SUCCESS` if the notification is still visible, `SNARL_ERROR_NOTIFICATION_NOT_FOUND` if the notification wasn't found, or `SNARL_ERROR_AUTH_FAILURE` if an incorrect password was supplied.
@@ -295,7 +294,7 @@ log	Optional	If set to "0", the notification is not logged in the missed list or
 ### Return Value
 Returns a token (positive integer) if the notification was created successfully (not that it may not be displayed on screen depending on how the user has configured Snarl to respond), SNARL_ERROR_NOT_REGISTERED if the application wasn't found, or SNARL_ERROR_AUTH_FAILURE if an incorrect password was supplied.
 
-###Notes
+### Notes
 
 * Although individually optional, at least one of `title`, `text` or `icon` must be supplied for the command to succeed;
 * A `timeout` of zero means the notification should remain on screen until the user dismisses it (behaviour commonly referred to as "sticky"); a `timeout` of -1 (the default) indicates the notification should use the default duration - this is the recommended practice;
@@ -385,37 +384,33 @@ Return Value
 Returns SNARL_SUCCESS if Snarl is running in debug mode and the test notification was displayed sucessfully, SNARL_UNKNOWN_COMMAND if Snarl is running but is not in debug mode and  otherwise.
 
 ## unregister
+Unregisters the specified application
 
-Unregisters the specified application.
-
-Arguments
+### Arguments
 
 Parameter	Requirement	Description
 app-sig	Required 	The application's signature. 
 password	Optional 	Password used during registration 
 
-Return Value
-
-Returns SNARL_SUCCESS if the application was unregistered okay, SNARL_ERROR_NOT_REGISTERED if the application wasn't found, or SNARL_ERROR_AUTH_FAILURE if an incorrect password was supplied.
+### Return Value
+Returns `SNARL_SUCCESS` if the application was unregistered okay, `SNARL_ERROR_NOT_REGISTERED` if the application wasn't found, or `SNARL_ERROR_AUTH_FAILURE` if an incorrect password was supplied.
 
 Notes
 Applications may also use unreg instead of unregister, it does exactly the same thing.
-updateapp
 
-Updates specific details about an already registered application.
-
-Notes
-This action is deprecated.
-
-update
-
+## `update`
 Updates the content of an existing on-screen notification.
 
-Notes
-This action is deprecated.  Instead, applications should re-issue a notify command using the same UID - if the notification is still visible on-screen, it will be updated, otherwise a new notification will be created.
+### `Notes`
+This command is deprecated and is retained for backwards compatibility only.  To update an existing notification, applications should re-issue a `notify` command using the same `uid` - if the notification is still visible on-screen, it will be updated, otherwise a new notification will be created.
+
+## `updateapp`
+Updates specific details about an already registered application.
+
+### Notes
+This command is deprecated and is retained for backwards compatibility only.  To update an existing registration, call `register` providing the updated details. 
 
 ## version
-
 Effectively a no-op.  It can be useful however to:
 
 * Confirm Snarl is running;
@@ -423,9 +418,7 @@ Effectively a no-op.  It can be useful however to:
 * Determine which version of Snarl is running.
 
 ### Arguments
-
 None.
 
 ### Return Value
-
 Returns the system version number of Snarl.
