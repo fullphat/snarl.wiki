@@ -1,53 +1,55 @@
-
-
 # Introduction
+This document provides an in-depth guide to using the Snarl API.  It is mainly targeted at developers who wish to add low-level support for Snarl into their applications, or those who are creating an intermediary library which provides Snarl support for a particular programming language or environment; however there's no better way to understand how Snarl works than by understanding its API.
 
-This document provides an in-depth guide to using the Snarl API.  It is mainly targeted at developers who wish to add low-level support for Snarl into their application, or those developers who are creating an intermediary library which provides Snarl support for a particular programming language or environment; however other developers may find certain sections - for example the Command Reference useful too.
-
-The Transports section provides details about the built-in transports which Snarl supports, and how to interface directly with them; the Command Reference includes commands added to V43 API, which was released with Snarl R2.5.
+The [Transports](#transports) section provides details about the built-in transports which Snarl supports, and how to interface directly with them; the [Command Reference](#command_reference) includes the various commands Snarl supports, and the arguments and responses associated with them.
 
 First, a quick re-cap on the request structure:
 
 ## Request Structure
+Applications talk to Snarl by sending it a _request_.  A request is simply a _command_ with zero or more _arguments_ separated by ampersands. Each argument consists of a _name_ and _value_ separated by an equals sign.  If a command has arguments, the first argument is separated from the command by a question mark.
 
-Applications talk to Snarl by sending it a _request_.  A request is simply a _command_ with zero or more _arguments_ separated by ampersands, and each argument consists of a _variable_ name and value separated by an equals sign.  If a command has arguments, the first argument is separated from the command by a question mark.  The following is an example request:
+The following is an example request:
 
 `notify?app-sig=test.my_app&title=Hello, world!&text=This is a notification`
 
 > **A note on character escaping:** Attempting to use ampersands and equals signs within arguments will be misinterpreted by Snarl as marker characters and result in (at best) a malformed notification appearing.  To avoid this, use `&&` and `==` respectively (question marks do not need to be treated in the same way as Snarl is only concerned about the first question mark it finds within the request).  Snarl also supports the use of URL escaped characters, so "%20" would be translated by Snarl into a space character.
 
 ## Transports
-
-How the request is actually sent to Snarl depends on the transport that is used.  A transport is a low-level mechanism that handles the communication between the application and Snarl itself.  Transports are built directly into Snarl.
+How the request is actually sent to Snarl depends on the transport that is used.  A transport is a low-level mechanism that handles the communication between the application and Snarl itself.  Transports are currently built directly into Snarl, but in the future it may be possible to create add-on transports.
 
 A transport can be likened to a device driver and an operating system kernel, with the application playing the part of the device, and Snarl playing the part of the kernel.  The transport thus has two parts to it: a logical part which defines the protocol used, and a physical part which translates the protocol into something Snarl can understand.
 
 Like a device driver, a transport handler must be robust and efficient and, also like device drivers, they run at a privileged level of execution (in this case, running in Snarl's process space).
 
 Currently, Snarl supports three transports:
-Win32 IPC
-Snarl Network Protocol (SNP)
-Growl Notification Transport Protocol (GNTP)
-Win32 IPC
 
-The Win32 IPC transport uses Windows messages to direct the notification content from the application to Snarl.  Consequently, this transport can only be used for local-to-local communication, however it does support multi-user environments.
+* Win32 IPC
+* Snarl Network Protocol (SNP)
+* Growl Notification Transport Protocol (GNTP)
 
-Read more about the Win32 IPC transport.
-SNP
+### Win32 IPC
+
+The Win32 IPC transport uses Windows messages to direct the notification content from the application to Snarl.  Consequently, this transport can only be used for local-to-local communication (that is, the application must be running on the same machine as Snarl), however it does support multi-user environments.
+
+(Read more about the Win32 IPC transport).
+
+### SNP
 
 SNP is a TCP/IP based protocol which can direct notifications to both the local computer or to a remote computer.  This transport does not support multi-user environments.
 
-Read more about SNP here.
-GNTP
+(Read more about SNP here).
+
+### GNTP
 
 GNTP is a TCP/IP based protocol defined by the Growl notification application.  It follows a format similar to email MIME.  This transport does not support multi-user environments.
 
-Read more about GNTP here.
+(Read more about GNTP here).
 
 ## Hybrid Transports
 
 Bit about them here
-SNP/HTTP
+
+### SNP/HTTP
 
 SNP/HTTP (SNP over HTTP) is an extension to SNP which allows applications to communicate with Snarl using HTTP.  This can be particularly useful for browser-based applications which do not have access to the local computer's IP sockets.  While not a transport in its own right, it acts in a very similar way to one by translating incoming HTTP requests and then passing them to Snarl using the Win32 IPC transport.
 
@@ -55,7 +57,10 @@ Read more about SNP/HTTP here.
 
 # Status Codes
 
-All requests will return a status code, however different transports handle responses in different ways so reference should be made to the documentation for the transport you are using for details on how this is done.
+All requests will return a status code, with a status code of zero usually indicating success, a status code greater than zero indicating success and some returned data (the status code is the returned data), and less than zero indicating an error.
+
+
+ however different transports handle responses in different ways so reference should be made to the documentation for the transport you are using for details on how this is done.
 
 A status code of zero indicates success.  The remaining codes are grouped into two categories:
 Errors (100-299)
