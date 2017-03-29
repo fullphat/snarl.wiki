@@ -95,20 +95,19 @@ Status codes are grouped into a series of blocks:
 
 |Name|Code|Description|
 |--------|---------|--------|
-
-SNARL_ERROR_NOT_RUNNING	201	Snarl isn't running on the local (or, in the case of a network request, remote) computer 
-SNARL_ERROR_NOT_REGISTERED	202	An attempt was made to create a notification before the application was registered 
-SNARL_ERROR_ALREADY_REGISTERED	203	The application is already registered 
-SNARL_ERROR_CLASS_ALREADY_EXISTS	204	The class specified is already registered 
-SNARL_ERROR_CLASS_BLOCKED 	205	The user has disabled notifications from this class 
-SNARL_ERROR_CLASS_NOT_FOUND	206	The specified class was not found 
-SNARL_ERROR_NOTIFICATION_NOT_FOUND	207	The specified notification was not found 
-SNARL_ERROR_FLOODING	208	The notification was not displayed as it would cause flooding of the display 
-SNARL_ERROR_DO_NOT_DISTURB	209	The user has enabled Do Not Disturb mode 
-SNARL_ERROR_COULD_NOT_DISPLAY	210	No enough screen space exists to display the notification 
-SNARL_ERROR_AUTH_FAILURE	211	Password mismatch 
-SNARL_ERROR_DISCARDED 	212	The notification was discarded, usually because the sending application was in the foreground 
-SNARL_ERROR_NOT_SUBSCRIBED 	213	Subscriber does not exist 
+|SNARL_ERROR_NOT_RUNNING|201|Snarl isn't running on the local (or, in the case of a network request, remote) computer|
+|SNARL_ERROR_NOT_REGISTERED|202|An attempt was made to create a notification before the application was registered|
+|SNARL_ERROR_ALREADY_REGISTERED|203|The application is already registered|
+|SNARL_ERROR_CLASS_ALREADY_EXISTS|204|The class specified is already registered|
+|SNARL_ERROR_CLASS_BLOCKED|205|The user has disabled notifications from this class|
+|SNARL_ERROR_CLASS_NOT_FOUND|206|The specified class was not found|
+|SNARL_ERROR_NOTIFICATION_NOT_FOUND|207|The specified notification was not found|
+|SNARL_ERROR_FLOODING|208|The notification was not displayed as it would cause flooding of the display|
+|SNARL_ERROR_DO_NOT_DISTURB|209|The user has enabled Do Not Disturb mode|
+|SNARL_ERROR_COULD_NOT_DISPLAY|210|No enough screen space exists to display the notification|
+|SNARL_ERROR_AUTH_FAILURE|211|Password mismatch|
+|SNARL_ERROR_DISCARDED|212|The notification was discarded, usually because the sending application was in the foreground|
+|SNARL_ERROR_NOT_SUBSCRIBED|213|Subscriber does not exist
 
 ## Events
 
@@ -126,14 +125,14 @@ SNARL_NOTIFY_ACTION 	308	User selected an action from the notification's Actions
 
 # Command Reference
 
-Bit about commands here
+The following sections describe the various commands supported by Snarl.  Not all versions of Snarl support all commands, as newer iterations introduce new features.  Where commands are only supported by certain versions of Snarl, this is called out separately.
+
+Over time, commands may be renamed to make them more relevant (or, at least, less ambiguous).  The previous name(s) will remain supported, but new applications should use the current command.  Previous names are listed in the 'aliases' section.
 
 ## `addaction`
-
 Adds an action to an existing notification (deprecated).
 
 ### Aliases
-
 None
 
 ### Arguments
@@ -146,30 +145,24 @@ None
 |password|Optional|Password used during registration.|
 
 ### Return Value
-
 Return value is `SNARL_SUCCESS` if the action was added successfully, `SNARL_ERROR_MISSING_ARG` if either label or cmd are missing, `SNARL_ERROR_NOTIFICATION_NOT_FOUND` if the notification wasn't found, or `SNARL_ERROR_AUTH_FAILURE` if an incorrect password was supplied.
 
 ### Notes
-This command is now deprecated; applications should use notify to add actions to notifications
+* This command is now deprecated; applications should use `notify` to add actions to notifications
+* The cmd argument can take one of three forms, as follows:
 
-The cmd argument can take one of three forms, as follows:
+Type|Format|Action Taken|Examples
+----|------|------------|--------
+|Static callback|URL or path to file or folder|Specified file, folder or URL is launched by Snarl|c:\my_batch_file.bat http://www.getsnarl.info|
+|Dynamic callback|`@{identifier}`|Snarl notifies the application with a `SNARL_NOTIFY_ACTION` callback, passing `{identifier}` back to the application|`@123456` `@email::1a2b3c4d5e`|
+|System command|`!{command}`|Invokes a pre-defined system command - see here for details of currently implemented commands.|`!taskmgr` 
 
-Type	Format	Action Taken	Examples
-Static callback 	URL or path to file or folder 	Specified file, folder or URL is launched by Snarl	c:\my_batch_file.bat
-http://www.getsnarl.info
-
-Dynamic callback 	@{identifier} 	Snarl notifies the application with a SNARL_NOTIFY_ACTION callback, passing {identifier} back to the application	@123456
-@email::1a2b3c4d5e
-System command 	!{command}	Invokes a pre-defined system command - see here for details of currently implemented commands. 	!taskmgr 
-The return value (and thus end result) is unpredictable if an action with the same command already exists.
-
+* The return value (and thus end result) is unpredictable if an action with the same command already exists.
 
 ## `addevent`
-
 Adds a notification class to a previously registered application.
 
 ### Aliases
-
 `addclass`
 
 ### Arguments
@@ -191,110 +184,96 @@ sound 	Optional 	Default sound to be used if a notification created using this c
 Returns `SNARL_SUCCESS` if the notification was successfully hidden (or removed from the missed list), `SNARL_ERROR_NOT_REGISTERED` if the application wasn't found, or `SNARL_ERROR_AUTH_FAILURE` if an incorrect password was supplied.
 
 ### Notes
-As of V43, you can use class-id in place of id and class-name in place of name
-name is what the end user sees in Snarl's preferences window and thus should be more meaningful than the identifier.  If it is not specified, id is displayed instead
-
-
+* As of V43, you can use `class-id` in place of `id` and `class-name` in place of `name`
+* `name` is what the end user sees in Snarl's preferences window and thus should be more meaningful than the identifier.  If it is not specified, `id` is displayed instead
 
 ## clearactions
-
 Removes all actions associated with the specified notification.
 
-Arguments
+### Arguments
 
 Parameter	Requirement	Description
 app-sig	Required 	The application's signature.
 uid 	Required 	The notification's unique identifier.
 password	Optional	Password used during registration. 
 
-Return Value
+### Return Value
+Returns `SNARL_SUCCESS` if the successfully removed, `SNARL_ERROR_NOTIFICATION_NOT_FOUND` if the notification wasn't found, or `SNARL_ERROR_AUTH_FAILURE` if an incorrect password was supplied.
 
-Returns SNARL_SUCCESS if the successfully removed, SNARL_ERROR_NOTIFICATION_NOT_FOUND if the notification wasn't found, or SNARL_ERROR_AUTH_FAILURE if an incorrect password was supplied.
-
-Notes
+### Notes
 Consideration should be taken when using this command as it will undoubtedly be confusing for an end-user if the actions assigned to a notification are removed while it is still visible on-screen.
 
 ## clearclasses
-
 Removes all classes associated with a particular application.
 
-Arguments
+### Arguments
 
-Parameter	Requirement	Description
-app-sig	Required 	The application's signature.
-password	Optional 	Password used during registration. 
+|Parameter|Requirement|Description|
+|`app-sig`|Required|The application's signature|
+|`password`|Optional|Password used during registration|
 
-Return Value
+### Return Value
 
-Returns SNARL_SUCCESS if the successfully removed, SNARL_ERROR_NOT_REGISTERED if the application wasn't found, or SNARL_ERROR_AUTH_FAILURE if an incorrect password was supplied.
+Returns `SNARL_SUCCESS` if the events were successfully removed, `SNARL_ERROR_NOT_REGISTERED` if the application wasn't found, or `SNARL_ERROR_AUTH_FAILURE` if an incorrect password was supplied.
 
 Notes
-This is a more convenient way of doing 
-remclass?app-sig=some/app&all=1
+*This is a more convenient way of doing `remclass?app-sig=some/app&all=1`
 
-## hello
-
+## `hello`
 Effectively a no-op.  It can be useful however to:
-Confirm Snarl is running
-Confirm Snarl is accepting notifications via the appropriate transport
-Determine which version of Snarl is running.
-Arguments
 
-None.
+* Confirm Snarl is running
+* Confirm Snarl is accepting notifications via the particular transport
+* Determine which version of Snarl is running (although `version` should be used for this)
 
-Return Value
+### Arguments
+None
 
-Returns the version number of Snarl.
+### Return Value
+Returns the version number of Snarl
 
-## hide
+## `hide`
+Removes the specified notification from the screen
 
-Removes the specified notification from the screen or missed list.
+### Arguments
 
-Arguments
+|Parameter|Requirement|Description|
+|---------|-----------|-----------|
+|`app-sig`|Required|The application's signature|
+|`uid`|Required|The notification's unique identifier|
+|`password`|Optional|Password used during registration|
 
-Parameter	Requirement	Description
-app-sig	Required 	The application's signature.
-uid	Required	The notification's unique identifier.
-password	Optional 	Password used during registration.
+### Return Value
+Returns `SNARL_SUCCESS` if the notification was removed from the screen, `SNARL_ERROR_NOTIFICATION_NOT_FOUND` if the notification wasn't found, or `SNARL_ERROR_AUTH_FAILURE` if an incorrect password was supplied.
 
-Return Value
+### Notes
+Careful consideration should be given to programmatically removing a notification.  There can be good reason for removing a notification without any user interaction (for example, because the original reason for displaying the notification no longer exists), however often it can be confusing or frustrating for the user.  See the following blog post for more information.
 
-Returns SNARL_SUCCESS if the notification was successfully hidden (or removed from the missed list), SNARL_ERROR_NOTIFICATION_NOT_FOUND if the notification wasn't found, or SNARL_ERROR_AUTH_FAILURE if an incorrect password was supplied.
-
-Notes
-Consideration should be given to the circumstances around programmatically removing a notification.  See the following blog post for more information.
-
-
-## isvisible
-
+## `invisible`
 Indicates whether or not the specified notification is still visible on-screen.
 
-Arguments
+### Arguments
 
-Parameter	Requirement	Description
+|Parameter|Requirement|Description|
+|---------|-----------|-----------|
+
 app-sig	Required 	The application's signature.
 uid	Required	The notification's unique identifier.
 password	Optional 	Password used during registration.
 
-Return Value
+### Return Value
+Returns `SNARL_SUCCESS` if the notification is still visible, `SNARL_ERROR_NOTIFICATION_NOT_FOUND` if the notification wasn't found, or `SNARL_ERROR_AUTH_FAILURE` if an incorrect password was supplied.
 
-Returns SNARL_SUCCESS if the notification is still visible, SNARL_ERROR_NOTIFICATION_NOT_FOUND if the notification wasn't found, or SNARL_ERROR_AUTH_FAILURE if an incorrect password was supplied.
+### Notes
+This command should be used carefully - or, at least, the result should be treated with suspicion as it's perfectly feasible that this command will return indicating that the notification is still visible on screen, only to have the notification immediately disappear because the user dismissed it, it expired, or it otherwise vanished.
 
-Notes
-This action is of limited use as there exists the possibility that the notification will be visible when it is called, but will then immediately disappear (either due to it expiring, the user clicking it, or some other reason).  Consequently, although the request completed successfully, the actual result is invalid.  For this reason, applications should avoid relying on any value returned by this action.
+## `notify`
+Display a notification.
 
-
-## notify
-
-Displays a notification.
-
-Arguments
+### Arguments
 
 Parameter	Requirement	Description
 app-sig	Required 	The application's signature used during registration.
-
-
-
 password	Optional	The password used during registration.
 id 	Optional 	The identifier of the class to use.
 title 	Optional 	Notification title.
@@ -313,24 +292,24 @@ value-percent	Optional	A decimal percent value to be included with the notificat
 action 	Optional 	An action to add to the notification, see Actions in the Developer Guide for more information.
 log	Optional	If set to "0", the notification is not logged in the missed list or history.
 
-Return Value
-
+### Return Value
 Returns a token (positive integer) if the notification was created successfully (not that it may not be displayed on screen depending on how the user has configured Snarl to respond), SNARL_ERROR_NOT_REGISTERED if the application wasn't found, or SNARL_ERROR_AUTH_FAILURE if an incorrect password was supplied.
 
-Notes
-Although individually optional, at least one of title, text and icon must be supplied for the command to succeed;
-A timeout of zero means the notification should remain on screen until the user dismisses it (behaviour commonly referred to as "sticky"); a timeout of -1 (the default) indicates the notification should user the default duration - this is the recommended practice;
-icon can be a fully qualified path to an image on a local or remote filesystem, a URL, a standard Snarl icon (if prefixed with '!') or an HICON (if prefixed with '#').  If no icon is provided, Snarl will attempt to use the application's own icon - see the Icons section in the Developer Guide for more information;
-icon-base64 allows icon data to be included with the notification, which can be useful if the notification is being sent from one computer to another computer.  If both icon and icon-base64 are supplied, icon will take precedence;
-If id is not specified, the notification will be displayed using the All/Other Notifications class;
-If any of title, text, timeout, callback or sound are not supplied, then the corresponding class default will be used, if it exists;
-sound can be a WAV or MP3 file, or (if prefixed with an exclamation mark) a Windows system sound;
-callback is invoked when the user clicks the body area of the notification (any part of the notification not covered by a gadget); however, applications should consider using actions in preference to the callback feature of notifications, see the Notification Guidelines section in the Developer Guide for more information;
-Any number of action arguments may be included within a single notify request.  See Actions in the Developer Guide for more details;
-Depending on the state of the user at the time the notification appears, Snarl may alter the priority or timeout values of the notification before displaying it.  Consequently, these values should be considered as recommendations from the sending application but no more than that;
-uid can be used to uniquely identify the notification after it has been displayed by Snarl, for example to update its content, replace it or merge additional content in.  The uid is also included in an event generated by the notification;
-Support for value- arguments depends on the particular style used to display the notification.  See Custom Values in the Developer Guide for more information;
-The log command is useful for applications which generate transient notifications which are of no use to the users from a historical perspective.  Such notifications could include an hourly reminder or the changing of the currently playing music track.  However, generally speaking, it's good practice to allow the user to decide which notifications should be logged.  It should be noted that, as of Snarl V45, all notifications are written to APP_DATA\full phat\snarl\snarl_log.txt, irrespective of the user's preferences and the value of this argument.
+###Notes
+
+* Although individually optional, at least one of `title`, `text` or `icon` must be supplied for the command to succeed;
+* A `timeout` of zero means the notification should remain on screen until the user dismisses it (behaviour commonly referred to as "sticky"); a `timeout` of -1 (the default) indicates the notification should use the default duration - this is the recommended practice;
+* `icon` can be a fully qualified path to an image on a local or remote filesystem, a URL, a standard Snarl icon (if prefixed with '!') or an HICON (if prefixed with '#').  If no icon is provided, Snarl will attempt to use the application's own icon - see the Icons section in the Developer Guide for more information;
+* `icon-base64` allows icon data to be included with the notification, which can be useful if the notification is being sent from one computer to another computer.  If both `icon` and `icon-base64` are supplied, `icon` will take precedence;
+* If `id` is not specified, the notification will be displayed using the _All/Other Notifications_ class;
+* If any of `title`, `text`, `timeout`, `callback` or `sound` are not supplied, then the corresponding class default will be used, if it exists;
+* `sound` can be a WAV or MP3 file, or (if prefixed with an exclamation mark) a Windows system sound;
+* `callback` is invoked when the user clicks the body area of the notification (any part of the notification not covered by a gadget); however, applications should consider using actions in preference to the callback feature of notifications, see the Notification Guidelines section in the Developer Guide for more information;
+* Any number of `action` arguments may be included within a single notify request.  See Actions in the Developer Guide for more details;
+* Depending on the state of the user at the time the notification appears, Snarl may alter the priority or timeout values of the notification before displaying it.  Consequently, these values should be considered as recommendations from the sending application but no more than that;
+* `uid` can be used to uniquely identify the notification after it has been displayed by Snarl, for example to update its content, replace it or merge additional content in.  The `uid` is also included in an event generated by the notification;
+* Support for `data-` arguments depends on the particular style used to display the notification.  See Custom Values in the Developer Guide for more information;
+* The `log` command is useful for applications which generate transient notifications which are of no use to the users from a historical perspective.  Such notifications could include an hourly reminder or the changing of the currently playing music track.  However, generally speaking, it's good practice to allow the user to decide which notifications should be logged.  It should be noted that, as of Snarl V45, all notifications are written to `APP_DATA\full phat\snarl\snarl_log.txt`, irrespective of the user's preferences and the value of this argument.
 
 
 ## register
