@@ -1,3 +1,9 @@
+
+1. [Introduction](#introduction)
+1. [Status Codes](#status-codes)
+1. [Command Reference](#command-reference)
+
+
 # Introduction
 This document provides an in-depth guide to using the Snarl API.  It is mainly targeted at developers who wish to add low-level support for Snarl into their applications, or those who are creating an intermediary library which provides Snarl support for a particular programming language or environment; however there's no better way to understand how Snarl works than by understanding its API.
 
