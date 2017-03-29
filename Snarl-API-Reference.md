@@ -18,7 +18,7 @@ The following is an example request:
 
 `notify?app-sig=test.my_app&title=Hello, world!&text=This is a notification`
 
-> _**A note on character escaping:**_ Attempting to use ampersands and equals signs within arguments will be misinterpreted by Snarl as marker characters and result in (at best) a malformed notification appearing.  To avoid this, use `&&` and `==` respectively (question marks do not need to be treated in the same way as Snarl is only concerned about the first question mark it finds within the request).  Snarl also supports the use of URL escaped characters, so "%20" would be translated by Snarl into a space character.
+> _**A note on character escaping:**_ Attempting to use ampersands and equals signs within arguments will be misinterpreted by Snarl as marker characters and result in (at best) a malformed notification appearing.  To avoid this, use `&&` and `==` respectively (question marks do not need to be treated in the same way as Snarl is only concerned about the first question mark it finds within the request).  Snarl also supports the use of URL escaped characters, so `%20` would be translated by Snarl into a space character.
 
 ## Transports
 How the request is actually sent to Snarl depends on the transport that is used.  A transport is a low-level mechanism that handles the communication between the application and Snarl itself.  Transports are currently built directly into Snarl, but in the future it may be possible to create add-on transports.
