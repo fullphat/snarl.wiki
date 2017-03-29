@@ -1,7 +1,7 @@
 # Introduction
 This document provides an in-depth guide to using the Snarl API.  It is mainly targeted at developers who wish to add low-level support for Snarl into their applications, or those who are creating an intermediary library which provides Snarl support for a particular programming language or environment; however there's no better way to understand how Snarl works than by understanding its API.
 
-The [Transports](#transports) section provides details about the built-in transports which Snarl supports, and how to interface directly with them; the [Command Reference](#command_reference) includes the various commands Snarl supports, and the arguments and responses associated with them.
+The [Transports](#transports) section provides details about the built-in transports which Snarl supports, and how to interface directly with them; the [Command Reference](#command-reference) includes the various commands Snarl supports, and the arguments and responses associated with them.
 
 First, a quick re-cap on the request structure:
 
@@ -12,7 +12,7 @@ The following is an example request:
 
 `notify?app-sig=test.my_app&title=Hello, world!&text=This is a notification`
 
-> **A note on character escaping:** Attempting to use ampersands and equals signs within arguments will be misinterpreted by Snarl as marker characters and result in (at best) a malformed notification appearing.  To avoid this, use `&&` and `==` respectively (question marks do not need to be treated in the same way as Snarl is only concerned about the first question mark it finds within the request).  Snarl also supports the use of URL escaped characters, so "%20" would be translated by Snarl into a space character.
+> _**A note on character escaping:**_ Attempting to use ampersands and equals signs within arguments will be misinterpreted by Snarl as marker characters and result in (at best) a malformed notification appearing.  To avoid this, use `&&` and `==` respectively (question marks do not need to be treated in the same way as Snarl is only concerned about the first question mark it finds within the request).  Snarl also supports the use of URL escaped characters, so "%20" would be translated by Snarl into a space character.
 
 ## Transports
 How the request is actually sent to Snarl depends on the transport that is used.  A transport is a low-level mechanism that handles the communication between the application and Snarl itself.  Transports are currently built directly into Snarl, but in the future it may be possible to create add-on transports.
@@ -57,34 +57,39 @@ Read more about SNP/HTTP here.
 
 # Status Codes
 
-All requests will return a status code, with a status code of zero usually indicating success, a status code greater than zero indicating success and some returned data (the status code is the returned data), and less than zero indicating an error.
+All requests will return a status code, with a status code of zero usually indicating success, greater than zero indicating success and some returned data (the status code is the returned data), and less than zero indicating an error.
+
+> _**It's up to the specific transport as to how it handles returned status codes:**_  The Win32 IPC transport is, by its own nature, limited to returning a Uint32 value so it will return the raw API value.  Other transports - for example - SNP/HTTP are not as limited and will therefore not only return the error value, but may also return additional human-readable content to make debugging easier.
+
+> _**Status code convention:**_ although errors are returned as negative values, the recommendation is to convert these into positive numbers before presenting them to the user.  The transport must therefore provide a mechanism for distinguishing between success (a positive status code) and failure (a negative status code).
+
+Status codes are grouped into a series of blocks:
+
+* Success (0)
+* Communication errors (-100 to -199)
+* Application errors (-200 to -299)
+* Event identifiers (-300 to -399)
 
 
- however different transports handle responses in different ways so reference should be made to the documentation for the transport you are using for details on how this is done.
+## Communication Errors
 
-A status code of zero indicates success.  The remaining codes are grouped into two categories:
-Errors (100-299)
-Events (300-399)
+|Name|Code|Description|
+|--------|---------|--------|
+|SNARL_ERROR_FAILED|101|General failure of some sort|
+|SNARL_ERROR_UNKNOWN_COMMAND|102|The command was not recognised|
+|SNARL_ERROR_TIMED_OUT|103|Snarl took too long to respond|
+|SNARL_ERROR_BAD_SOCKET|106|The communication socket was closed unexpectedly|
+|SNARL_ERROR_BAD_PACKET|107|Badly formed SNP request|
+|SNARL_ERROR_INVALID_ARG|108|An invalid parameter was provided|
+|SNARL_ERROR_ARG_MISSING|109|A required argument was missing|
+|SNARL_ERROR_SYSTEM|110|Internal system error|
+|SNARL_ERROR_ACCESS_DENIED|121|The command was not allowed (applies to the Snarl Framework only)|
 
-## Errors
+## Application Errors
 
-An error indicates the request itself couldn't be fully completed.  In some cases the error may be fatal; in other cases the reason may be less serious.  Errors are sub-divided into two groups: the first group (codes 100-199) deal with system and transport errors; the second group (200-299) covers application errors:
-System and Transport Errors
+|Name|Code|Description|
+|--------|---------|--------|
 
-Name	Code 	Description
-SNARL_ERROR_FAILED 	101	General failure of some sort 
-SNARL_ERROR_UNKNOWN_COMMAND 	102	The command was not recognised 
-SNARL_ERROR_TIMED_OUT 	103	Snarl took too long to respond
-SNARL_ERROR_BAD_SOCKET 	106 	The communication socket was closed unexpectedly  
-SNARL_ERROR_BAD_PACKET 	107 	Badly formed SNP request 
-SNARL_ERROR_INVALID_ARG 	108 	An invalid parameter was provided 
-SNARL_ERROR_ARG_MISSING 	109 	A required argument was missing    
-SNARL_ERROR_SYSTEM 	110 	Internal system error 
-SNARL_ERROR_ACCESS_DENIED 	121	The command was not allowed (applies to the Snarl Framework only)
-
-Application Errors
-
-Name 	Code 	Description
 SNARL_ERROR_NOT_RUNNING	201	Snarl isn't running on the local (or, in the case of a network request, remote) computer 
 SNARL_ERROR_NOT_REGISTERED	202	An attempt was made to create a notification before the application was registered 
 SNARL_ERROR_ALREADY_REGISTERED	203	The application is already registered 
