@@ -394,8 +394,8 @@ Unregisters an application
 
 |Parameter|Requirement|Description|
 |---------|-----------|-----------|
-|app-sig|Required|The application's signature|
-|password|Optional|Password used during registration|
+|`app-sig`|Required|The application's signature|
+|`password`|Optional|Password used during registration|
 
 ### Return Value
 Returns `SNARL_SUCCESS` if the application was unregistered okay, `SNARL_ERROR_NOT_REGISTERED` if the application wasn't found, or `SNARL_ERROR_AUTH_FAILURE` if an incorrect password was supplied.
