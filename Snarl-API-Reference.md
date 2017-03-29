@@ -14,7 +14,7 @@ Applications talk to Snarl by sending it a _request_.  A request is simply a _co
 
 `notify?app-sig=test.my_app&title=Hello, world!&text=This is a notification`
 
-> **A note on character escaping:** Attempting to use ampersands and equals signs within arguments will be misinterpreted by Snarl as marker characters and result in (at best) a malformed notification appearing.  To avoid this, use double ampersands and double equals signs respectively (question marks do not need to be treated in the same way as Snarl is only concerned about the first question mark it finds within the request).  Snarl also supports the use of URL escaped characters, so "%20" would be translated by Snarl into a space character for example.
+> **A note on character escaping:** Attempting to use ampersands and equals signs within arguments will be misinterpreted by Snarl as marker characters and result in (at best) a malformed notification appearing.  To avoid this, use `&&` and `==` respectively (question marks do not need to be treated in the same way as Snarl is only concerned about the first question mark it finds within the request).  Snarl also supports the use of URL escaped characters, so "%20" would be translated by Snarl into a space character.
 
 ## Transports
 
