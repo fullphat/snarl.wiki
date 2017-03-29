@@ -12,7 +12,7 @@ First, a quick re-cap on the request structure:
 
 Applications talk to Snarl by sending it a request.  A request is simply a command with zero or more arguments separated by ampersands, and each argument consists of a variable name and value separated by an equals sign.  If a command has arguments, the first argument is separated from the command by a question mark.  The following is an example request:
 
-`notify?app-sig=some/app&title=Hello, world!&text=This is a notification`
+`notify?app-sig=test.my_app&title=Hello, world!&text=This is a notification`
 
 A note on character escaping: Attempting to use ampersands and equals signs within arguments will be misinterpreted by Snarl as marker characters and result in (at best) a malformed notification appearing.  To avoid this, use double ampersands and double equals signs respectively (question marks do not need to be treated in the same way as Snarl is only concerned about the first question mark it finds within the request).  Snarl also supports the use of URL escaped characters, so "%20" would be translated by Snarl into a space character for example.
 
