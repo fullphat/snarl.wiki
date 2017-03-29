@@ -407,10 +407,9 @@ This command is deprecated and is retained for backwards compatibility only.  To
 ## `updateapp`
 Updates specific details about an already registered application.
 
-### Notes
-This command is deprecated and is retained for backwards compatibility only.  To update an existing registration, call `register` providing the updated details. 
+> _**This command is deprecated and is retained for backwards compatibility only:**_  To update an existing registration, call `register` providing the updated details. 
 
-## version
+## `version`
 Effectively a no-op.  It can be useful however to:
 
 * Confirm Snarl is running;
