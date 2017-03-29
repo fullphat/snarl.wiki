@@ -380,15 +380,15 @@ Arguments
 
 None.
 
-Return Value
+### Return Value
 
-Returns SNARL_SUCCESS if Snarl is running in debug mode and the test notification was displayed sucessfully, SNARL_UNKNOWN_COMMAND if Snarl is running but is not in debug mode and  otherwise.
+Returns `SNARL_SUCCESS` if Snarl is running in debug mode and the test notification was displayed sucessfully, `SNARL_UNKNOWN_COMMAND` if Snarl is running but is not in debug mode.
 
-## unregister
+## `unregister`
 Unregisters an application
 
 ### Aliases
-`unpeg`
+`unreg`
 
 ### Arguments
 
