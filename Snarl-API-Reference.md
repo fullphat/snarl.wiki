@@ -401,13 +401,12 @@ Applications may also use unreg instead of unregister, it does exactly the same 
 ## `update`
 Updates the content of an existing on-screen notification.
 
-### `Notes`
-This command is deprecated and is retained for backwards compatibility only.  To update an existing notification, applications should re-issue a `notify` command using the same `uid` - if the notification is still visible on-screen, it will be updated, otherwise a new notification will be created.
+> **_This command is deprecated:_** to update an existing notification, applications should re-issue a `notify` command using the same `uid` - if the notification is still visible on-screen, it will be updated, otherwise a new notification will be created.
 
 ## `updateapp`
 Updates specific details about an already registered application.
 
-> _**This command is deprecated and is retained for backwards compatibility only:**_  To update an existing registration, call `register` providing the updated details. 
+> _**This command is deprecated:**_ to update an existing registration, call `register` providing the updated details. 
 
 ## `version`
 Effectively a no-op.  It can be useful however to:
