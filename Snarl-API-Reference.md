@@ -312,10 +312,12 @@ Returns a token (positive integer) if the notification was created successfully 
 
 
 ## register
-
 Registers an application with Snarl.
 
-Arguments
+### Aliases
+`reg`
+
+### Arguments
 
 Parameter	Requirement	Description
 app-sig	Required 	The application's signature  
@@ -327,15 +329,14 @@ reply-with 	Optional 	Win32 transport only: the message Snarl should use to post
 password	Optional	Password used during registration
 keep-alive 	Optional	Prevent application from being removed during garbage collection
 
-Notes
-title is the actual name of the application which is displayed when the application first registers with Snarl and also appears in the applications list within Snarl's preferences UI. Unlike the signature, it does not need to be unique (however, logic dictates it should be);
-icon can be a fully qualified path to an image on a local or remote filesystem, a URL, a standard Snarl icon (if prefixed with '!') or an HICON (if prefixed with '#').  If no icon is provided, Snarl will attempt to use the application's own icon - see the Icons section in the Developer Guide for more information;
-reply-with and reply-to are both optional but one cannot be specified without the other.  These parameters apply to the Win32 transport only - see the documentation on this transport for more information;
-From release 2.5.1 onwards, Snarl will periodically check for applications which appear to be orphaned - that is, an application which has registered but the process which registered it no longer exists.  For some environments, especially script and command-line ones, this can create a situation where a process launches to register an application, but then disappears once the command has been carried out.  To prevent such a registration from being automatically removed during the garbage collection, use keep-alive=1 when registering.  Your application must unregister itself manually and must (if it uses one) manage the registration password correctly;
-Applications may also use reg instead of register, it does exactly the same thing.
-Return Value
+### Notes
+* `title` is the actual name of the application which is displayed when the application first registers with Snarl and also appears in the applications list within Snarl's preferences UI. Unlike the signature, it does not need to be unique (however, logic dictates it should be);
+* `icon` can be a fully qualified path to an image on a local or remote filesystem, a URL, a standard Snarl icon (if prefixed with '!') or an HICON (if prefixed with '#').  If no icon is provided, Snarl will attempt to use the executable icon - see the Icons section in the Developer Guide for more information;
+* `reply-with` and `reply-to` are both optional but one cannot be specified without the other.  These parameters apply to the Win32 transport only - see the documentation on this transport for more information;
+* From release 2.5.1 onwards, Snarl will periodically check for applications which appear to be orphaned - that is, an application which has registered but the process which registered it no longer exists.  For some environments, especially script and command-line ones, this can create a situation where a process launches to register an application, but then disappears once the command has been carried out.  To prevent such a registration from being automatically removed during the garbage collection, use `keep-alive=1` when registering.  Your application must unregister itself manually and must (if it uses one) manage the registration password correctly.
 
-Return value is greater than zero if the application was successfully registered, SNARL_ERROR_ARG_MISSING if any of the required arguments are missing, or SNARL_ERROR_AUTH_FAILURE if Snarl detects a re-registration without a matching password.
+### Return Value
+Returns a value greater than zero if the application was successfully registered, `SNARL_ERROR_ARG_MISSING` if any of the required arguments are missing, or `SNARL_ERROR_AUTH_FAILURE` if Snarl detects a re-registration without a matching password.
 
 ## remclass
 
@@ -384,19 +385,23 @@ Return Value
 Returns SNARL_SUCCESS if Snarl is running in debug mode and the test notification was displayed sucessfully, SNARL_UNKNOWN_COMMAND if Snarl is running but is not in debug mode and  otherwise.
 
 ## unregister
-Unregisters the specified application
+Unregisters an application
+
+### Aliases
+`unpeg`
 
 ### Arguments
 
-Parameter	Requirement	Description
-app-sig	Required 	The application's signature. 
-password	Optional 	Password used during registration 
+|Parameter|Requirement|Description|
+|---------|-----------|-----------|
+|app-sig|Required|The application's signature|
+|password|Optional|Password used during registration|
 
 ### Return Value
 Returns `SNARL_SUCCESS` if the application was unregistered okay, `SNARL_ERROR_NOT_REGISTERED` if the application wasn't found, or `SNARL_ERROR_AUTH_FAILURE` if an incorrect password was supplied.
 
-Notes
-Applications may also use unreg instead of unregister, it does exactly the same thing.
+### Notes
+(say about R5 and persistent registrations).
 
 ## `update`
 Updates the content of an existing on-screen notification.
