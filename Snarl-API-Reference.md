@@ -122,26 +122,32 @@ SNARL_NOTIFY_ACTION 	308	User selected an action from the notification's Actions
 
 Bit about commands here
 
-## addaction
+## `addaction`
 
 Adds an action to an existing notification (deprecated).
 
-Arguments
+### Aliases
 
-Parameter	Requirement	Description
-app-sig	Required 	The application's signature. 
-uid	Required	The notification's unique identifier
-label 	Required 	The text to be displayed to the user in the Actions drop-down menu
-cmd 	Required 	Command to be invoked by Snarl (see notes)
-password	Optional	Password used during registration.
+None
 
-Return Value
+### Arguments
 
-Return value is SNARL_SUCCESS if the action was added successfully, SNARL_ERROR_MISSING_ARG if either label or cmd are missing, SNARL_ERROR_NOTIFICATION_NOT_FOUND if the notification wasn't found, or SNARL_ERROR_AUTH_FAILURE if an incorrect password was supplied.
- 
-Notes
+|Parameter|Requirement|Description|
+|app-sig|Required|The application's signature.|
+|uid|Required|The notification's unique identifier|
+|label|Required|The text to be displayed to the user in the Actions drop-down menu|
+|cmd|Required|Command to be invoked by Snarl (see notes)|
+|password|Optional|Password used during registration.|
+
+### Return Value
+
+Return value is `SNARL_SUCCESS` if the action was added successfully, `SNARL_ERROR_MISSING_ARG` if either label or cmd are missing, `SNARL_ERROR_NOTIFICATION_NOT_FOUND` if the notification wasn't found, or `SNARL_ERROR_AUTH_FAILURE` if an incorrect password was supplied.
+
+### Notes
 This command is now deprecated; applications should use notify to add actions to notifications
+
 The cmd argument can take one of three forms, as follows:
+
 Type	Format	Action Taken	Examples
 Static callback 	URL or path to file or folder 	Specified file, folder or URL is launched by Snarl	c:\my_batch_file.bat
 http://www.getsnarl.info
@@ -150,11 +156,17 @@ Dynamic callback 	@{identifier} 	Snarl notifies the application with a SNARL_NOT
 @email::1a2b3c4d5e
 System command 	!{command}	Invokes a pre-defined system command - see here for details of currently implemented commands. 	!taskmgr 
 The return value (and thus end result) is unpredictable if an action with the same command already exists.
-addclass
+
+
+## `addevent`
 
 Adds a notification class to a previously registered application.
 
-Arguments
+### Aliases
+
+`addclass`
+
+### Arguments
 
 Parameter	Requirement	Description
 app-sig	Required 	The application's signature used during registration.
@@ -168,11 +180,11 @@ text 	Optional	Default text to be used if a notification created using this clas
 icon 	Optional 	Default icon to be used if a notification created using this class does not specify one.
 sound 	Optional 	Default sound to be used if a notification created using this class does not specify one.
 
-Return Value
+### Return Value
 
-Returns SNARL_SUCCESS if the notification was successfully hidden (or removed from the missed list), SNARL_ERROR_NOT_REGISTERED if the application wasn't found, or SNARL_ERROR_AUTH_FAILURE if an incorrect password was supplied.
+Returns `SNARL_SUCCESS` if the notification was successfully hidden (or removed from the missed list), `SNARL_ERROR_NOT_REGISTERED` if the application wasn't found, or `SNARL_ERROR_AUTH_FAILURE` if an incorrect password was supplied.
 
-Notes
+### Notes
 As of V43, you can use class-id in place of id and class-name in place of name
 name is what the end user sees in Snarl's preferences window and thus should be more meaningful than the identifier.  If it is not specified, id is displayed instead
 
