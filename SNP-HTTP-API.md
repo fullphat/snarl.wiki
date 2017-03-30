@@ -19,6 +19,8 @@ The response is always returned in JSON format and follows a similar pattern to 
 
 ## `Notification`
 
+## `Notifications`
+A `notifications` object contains an array of `Notification` objects.
 
 
 ## `Success`
