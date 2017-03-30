@@ -72,7 +72,24 @@ And the following appears on screen:
 
 ![Motz Bazix](http://fullphat.net/docs/snphttp/hello_world_basic.png)
 
-This generates probably one of the most simplest notifications you can create, but it shows just how easy it is to talk to Snarl.
+This generates probably one of the most simplest notifications you can create, but it shows just how easy it is to talk to Snarl.  Let's really crank things up a notch and change the icon:
+
+`>curl http://localhost:8080/v2/notifications?access_token=3fd94a8e-3add-48ec-ac29-649c9a2576a4 -d "{ 'title': 'Hello, world!', 'icon': '!misc-hammer' }"`
+
+Gives us this back from Snarl:
+
+    {
+      "success": {
+        "id": "2d381ea2-7002-48f5-8d0f-d25543b97a2d"
+      }
+    }
+
+And this on screen:
+
+![L33t iconz](http://fullphat.net/docs/snphttp/hello_world_with_icon.png)
+
+Again, note the access token is the same one we used previously, but note that Snarl returns a different `id` this time.  This is the notification's unique identifier and, as we just created a new notification, we've got a new identifier.
+
 
 
 
@@ -152,7 +169,6 @@ So, why the need for an access token?  Well, in v2, admittedly it's an extra ste
 
 
 # Tidying up
-
 
 
 
