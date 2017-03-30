@@ -9,7 +9,9 @@ The base URI for SNP/HTTP V2 is `/v2`.  For example, if Snarl is running on `nin
 All responses (except when calling the root endpoint) are formatted as JSON.  For `POST` requests, the body should also be JSON.
 
 ### Arguments
-With the exception of `/authorise`, every request must include `access_token` within the URL query.  For example: `GET` `http://mysever:4444/v2/notifications?access_token=a1b2c3d4e5`
+With the exception of `/authorise`, every request must include an `access_token` as an argument within the URL query.  For example:
+
+`GET` `http://mysever:4444/v2/notifications?access_token=a1b2c3d4e5`
 
 ### Headers
 All `POST` requests must set `Content-Type` to `application/json`.  Other than that, no specific headers are required.
