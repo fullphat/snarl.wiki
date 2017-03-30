@@ -4,6 +4,9 @@
 The base URI for SNP/HTTP V2 is `/v2` so, for Snarl running on port 4444 on 'myhost', an example URL would be:
 `http://mysever:4444/v2/authorise`
 
+
+
+
 ## Requests
 `GET` requests are used to return information.  With the exception of `access_token`, they do not require any specific headers or arguments to be supplied.
 `POST` requests create new things like application registrations, events and notifications.  They must have `Content-Type` set to `application/json`, and provide JSON formatted content within the request body.  `POST` requests also require `access_token` to be included as an argument in the URL.
@@ -12,10 +15,16 @@ The base URI for SNP/HTTP V2 is `/v2` so, for Snarl running on port 4444 on 'myh
 ## Responses
 The response is always returned in JSON format and follows a similar pattern to that of (SNP/HTTP v1) responses.  Two objects can be returned: either `success` or `failed`, depending on how well things went.
 
-### Success Response
-A successful request returns a single `success` object containing one or more parameters relevant to the command that was issued:
+# Objects
 
-#### Example
+## `Notification`
+
+
+
+## `Success`
+A successful request returns a single `success` object.  This object will contain content relevant to the function that was called.
+
+### Example
 
     {
       "success": {
@@ -23,7 +32,7 @@ A successful request returns a single `success` object containing one or more pa
       }
     }
 
-### Failure Response
+## `Failed`
 A failed request returns a single `failed` object containing the following parameters:
 
 |Item|Description|
@@ -32,7 +41,7 @@ A failed request returns a single `failed` object containing the following param
 |`error_text`|the error as human-readable text|
 |`hint`|further explanation of what went wrong|
 
-#### Example
+### Example
 
     {
       "failed": {
