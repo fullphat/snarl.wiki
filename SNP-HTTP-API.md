@@ -39,18 +39,18 @@ A `Notification` object describes an individual notification.
 
 |Name|Type|Description|
 |----|----|-----------|
-|id|String|The notification's unique identifier|
-|is_visible|Boolean|True if the notification is still visible on screen, False otherwise|
-|created|String|Date and time when the notification was created|
-|scheduled|String|Date and time the notification is/was scheduled for display|
-|last_seen|String|Date and time the notification was last displayed|
-|app_id|String|The unique identifier of the application that generated the notification|
-|event_id|String|The event class used to display the notification|
-|title|String|The notification title|
-|text|String|The notification text|
-|icon|String|The path to the icon used|
-|duration|Integer|Number of seconds the notification was/will be displayed for|
-|priority|Integer|A number between -63 and +63 where -63 is the lowest priority and 63 the highest|
+|`id`|String|The notification's unique identifier|
+|`is_visible`|Boolean|True if the notification is still visible on screen, False otherwise|
+|`created`|String|Date and time when the notification was created|
+|`scheduled`|String|Date and time the notification is/was scheduled for display|
+|`last_seen`|String|Date and time the notification was last displayed|
+|`app_id`|String|The unique identifier of the application that generated the notification|
+|`event_id`|String|The event class used to display the notification|
+|`title`|String|The notification title|
+|`text`|String|The notification text|
+|`icon`|String|The path to the icon used|
+|`duration`|Integer|Number of seconds the notification was/will be displayed for|
+|`priority`|Integer|A number between -63 and +63 where -63 is the lowest priority and 63 the highest|
 
 ### Example
 
