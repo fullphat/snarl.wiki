@@ -35,6 +35,23 @@ All responses follow a similar pattern to that of (SNP/HTTP v1) responses.  Two 
 ## `Notification`
 A `Notification` object describes an individual notification.
 
+### Parameters
+
+|Name|Type|Description|
+|----|----|-----------|
+|id|String|The notification's unique identifier|
+|is_visible|Boolean|True if the notification is still visible on screen, False otherwise|
+|created|String|Date and time when the notification was created|
+|scheduled|String|Date and time the notification is/was scheduled for display|
+|last_seen|String|Date and time the notification was last displayed|
+|app_id|String|The unique identifier of the application that generated the notification|
+|event_id|String|The event class used to display the notification|
+|title|String|The notification title|
+|text|String|The notification text|
+|icon|String|The path to the icon used|
+|duration|Integer|Number of seconds the notification was/will be displayed for|
+|priority|Integer|A number between -63 and +63 where -63 is the lowest priority and 63 the highest|
+
 ### Example
 
     "notification": {
@@ -78,27 +95,27 @@ A `Notifications` object contains an array of `Notification` objects.
         "created": "Thu, 30 Mar 2017 19:41:00 GMT",
         "scheduled": "Thu, 30 Mar 2017 19:41:00 GMT",
         "last_seen": "Thu, 30 Mar 2017 19:41:00 GMT",
-	"app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
-	"event_id": "",
-	"title": "Hello, world!",
-	"text": "",
-	"icon": "rampf.png",
-	"duration": 10,
-	"priority": 0
+        "app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
+        "event_id": "",
+        "title": "Hello, world!",
+        "text": "",
+        "icon": "rampf.png",
+        "duration": 10,
+        "priority": 0
       },
       {
-	"id": "017412cd-989d-4540-ba4b-29f0108db54c",
-	"is_visible": true,
-	"created": "Thu, 30 Mar 2017 19:41:01 GMT",
-	"scheduled": "Thu, 30 Mar 2017 19:41:01 GMT",
-	"last_seen": "Thu, 30 Mar 2017 19:41:01 GMT",
-	"app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
-	"event_id": "",
-	"title": "Hello, world!",
-	"text": "",
-	"icon": "grampf.png",
-	"duration": 10,
-	"priority": 0
+        "id": "017412cd-989d-4540-ba4b-29f0108db54c",
+        "is_visible": true,
+        "created": "Thu, 30 Mar 2017 19:41:01 GMT",
+        "scheduled": "Thu, 30 Mar 2017 19:41:01 GMT",
+        "last_seen": "Thu, 30 Mar 2017 19:41:01 GMT",
+        "app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
+        "event_id": "",
+        "title": "Hello, world!",
+        "text": "",
+        "icon": "grampf.png",
+        "duration": 10,
+        "priority": 0
       }
     ]
 
