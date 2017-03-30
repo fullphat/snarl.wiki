@@ -4,7 +4,7 @@
 The base URI for SNP/HTTP V2 is `/v2`.
 
 ### Example
-For Snarl running on `ninja` listening for SNP/HTTP on port 4444: `http://mysever:4444/v2/authorise`
+For Snarl running on `ninja` listening for SNP/HTTP on port 4444: `http://ninja:4444/v2/authorise`
 
 ## Content
 All responses (except when calling the root endpoint) are formatted as JSON.  For `POST` requests, the body should be JSON.
