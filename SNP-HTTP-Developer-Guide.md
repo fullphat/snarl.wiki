@@ -15,7 +15,8 @@ Most applications will use an existing wrapper library in the language of your c
 
 There's no easier way to get started than by using Curl, so let's dive straight in and get Snarl to display a notification:
 
-    >curl http://localhost:8080/v2/authorise
+`>curl http://localhost:8080/v2/authorise`
+
     {
       "success": {
         "access_token": "3fd94a8e-3add-48ec-ac29-649c9a2576a4"
@@ -23,7 +24,8 @@ There's no easier way to get started than by using Curl, so let's dive straight 
     }
 
 
-    >curl http://localhost:8080/v2/notifications?access_token=3fd94a8e-3add-48ec-ac29-649c9a2576a4 -d "{ 'title': 'Hello, world!' }"
+`>curl http://localhost:8080/v2/notifications?access_token=3fd94a8e-3add-48ec-ac29-649c9a2576a4 -d "{ 'title': 'Hello, world!' }"`
+
     {
       "success": {
         "id": "d2c23535-c52b-419b-a31f-95dd57ba1fe1"
@@ -38,7 +40,7 @@ We're talking to Snarl running on `localhost` and on port 8080.  See (here) for 
 
 The first step is to authorise ourselves.  We do this with:
 
-    >curl http://localhost:8080/v2/authorise
+`>curl http://localhost:8080/v2/authorise`
 
 And Snarl responds with:
 
@@ -50,7 +52,7 @@ And Snarl responds with:
 
 This returns our all-important access token, which we need to use to talk to the other SNP/HTTP endpoints.  We can now generate a notification:
 
-    >curl http://localhost:8080/v2/notifications?access_token=3fd94a8e-3add-48ec-ac29-649c9a2576a4 -d "{ 'title': 'Hello, world!' }"
+`>curl http://localhost:8080/v2/notifications?access_token=3fd94a8e-3add-48ec-ac29-649c9a2576a4 -d "{ 'title': 'Hello, world!' }"`
 
 You can see we've used the access token in the URL, and we've made a HTTP `POST` request (using the `-d` switch) with the following JSON:
 
