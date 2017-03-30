@@ -34,7 +34,7 @@ There's no easier way to get started than by using Curl, so let's dive straight 
 
 There's a lot going on here, so let's step through it...
 
-First off, we're using Curl to talk to Snarl.  Curl comes installed on OS X and most mainstream Linux distributions.  If you're running Windows, you can download it from here: https://curl.haxx.se/download.html.  You can download the non-https version as SNP/HTTP does not support SSL/TLS connections.
+First off, we're using Curl to talk to Snarl.  Curl comes installed on OS X and most mainstream Linux distributions.  If you're running Windows, you can [download it from here](https://curl.haxx.se/download.html).  You can download the non-https version as SNP/HTTP does not support SSL/TLS connections.
 
 We're talking to Snarl running on `localhost` and on port 8080.  See (here) for how to configure SNP/HTTP to listen on a particular port.
 
