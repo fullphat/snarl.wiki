@@ -38,7 +38,7 @@ First off, we're using Curl to talk to Snarl.  Curl comes installed on OS X and 
 
 We're talking to Snarl running on `localhost` and on port 8080.  See (here) for how to configure SNP/HTTP to listen on a particular port.
 
-The first step is to authorise ourselves.  We do this with:
+Now the housekeeping is done, the first step is to authorise ourselves.  We do this with:
 
 `>curl http://localhost:8080/v2/authorise`
 
@@ -152,7 +152,6 @@ So, why the need for an access token?  Well, in v2, admittedly it's an extra ste
 
 
 # Tidying up
-
 
 
 
