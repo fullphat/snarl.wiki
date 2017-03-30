@@ -10,6 +10,10 @@ All responses (except when calling the root endpoint) are formatted as JSON.  Fo
 ## Arguments
 With the exception of `/authorise`, every request must include `access_token` within the URL query.
 
+### Example
+
+`GET` `http://mysever:4444/v2/notifications?access_token=a1b2c3d4e5`
+
 ## Headers
 All `POST` requests must set `Content-Type` to `application/json`.  Other than that, no specific headers are required.
 
