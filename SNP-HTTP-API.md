@@ -1,8 +1,10 @@
 # The Basics
 
 ## Base URI
-The base URI for SNP/HTTP V2 is `/v2` so, for Snarl running on port 4444 on 'myhost', an example URL would be:
-`http://mysever:4444/v2/authorise`
+The base URI for SNP/HTTP V2 is `/v2`.
+
+### Example
+For Snarl running on `ninja` listening for SNP/HTTP on port 4444: `http://mysever:4444/v2/authorise`
 
 ## Content
 All responses (except when calling the root endpoint) are formatted as JSON.  For `POST` requests, the body should be JSON.
@@ -19,14 +21,13 @@ All `POST` requests must set `Content-Type` to `application/json`.  Other than t
 
 ## Methods
 
-* `GET` requests are used to return information.
+* `GET` requests are used to return information
 
-* `POST` requests create new things like application registrations, events and notifications.
+* `POST` requests create new things like application registrations, events and notifications
 
-* `DELETE` requests unregister applications, remove events and hide notifications.
+* `DELETE` requests unregister applications, remove events and hide notifications
 
 ## Responses
-
 All responses follow a similar pattern to that of (SNP/HTTP v1) responses.  Two objects can be returned: either `success` or `failed`, depending on how well things went.
 
 # Objects
@@ -56,50 +57,50 @@ A `Notifications` object contains an array of `Notification` objects.
 
 ### Example
 
-		"notifications": [
-		  {
-			"id": "b31a5434-1ee5-4864-9e0c-749781f5c435",
-			"is_visible": false,
-			"created": "Thu, 30 Mar 2017 19:40:58 GMT",
-			"scheduled": "Thu, 30 Mar 2017 19:40:58 GMT",
-			"last_seen": "Thu, 30 Mar 2017 19:40:58 GMT",
-			"app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
-			"event_id": "",
-			"title": "Hello, world!",
-			"text": "",
-			"icon": "grampf.png",
-			"duration": 10,
-			"priority": 0
-		  },
-		  {
-			"id": "83f9d359-9f1a-4a78-b32d-73e3b0cf3e65",
-			"is_visible": true,
-			"created": "Thu, 30 Mar 2017 19:41:00 GMT",
-			"scheduled": "Thu, 30 Mar 2017 19:41:00 GMT",
-			"last_seen": "Thu, 30 Mar 2017 19:41:00 GMT",
-			"app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
-			"event_id": "",
-			"title": "Hello, world!",
-			"text": "",
-			"icon": "rampf.png",
-			"duration": 10,
-			"priority": 0
-		  },
-		  {
-			"id": "017412cd-989d-4540-ba4b-29f0108db54c",
-			"is_visible": true,
-			"created": "Thu, 30 Mar 2017 19:41:01 GMT",
-			"scheduled": "Thu, 30 Mar 2017 19:41:01 GMT",
-			"last_seen": "Thu, 30 Mar 2017 19:41:01 GMT",
-			"app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
-			"event_id": "",
-			"title": "Hello, world!",
-			"text": "",
-			"icon": "grampf.png",
-			"duration": 10,
-			"priority": 0
-		  }
-		]
+    "notifications": [
+      {
+        "id": "b31a5434-1ee5-4864-9e0c-749781f5c435",
+        "is_visible": false,
+        "created": "Thu, 30 Mar 2017 19:40:58 GMT",
+        "scheduled": "Thu, 30 Mar 2017 19:40:58 GMT",
+        "last_seen": "Thu, 30 Mar 2017 19:40:58 GMT",
+        "app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
+        "event_id": "",
+        "title": "Hello, world!",
+        "text": "",
+        "icon": "grampf.png",
+        "duration": 10,
+        "priority": 0
+      },
+      {
+        "id": "83f9d359-9f1a-4a78-b32d-73e3b0cf3e65",
+        "is_visible": true,
+        "created": "Thu, 30 Mar 2017 19:41:00 GMT",
+        "scheduled": "Thu, 30 Mar 2017 19:41:00 GMT",
+        "last_seen": "Thu, 30 Mar 2017 19:41:00 GMT",
+	"app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
+	"event_id": "",
+	"title": "Hello, world!",
+	"text": "",
+	"icon": "rampf.png",
+	"duration": 10,
+	"priority": 0
+      },
+      {
+	"id": "017412cd-989d-4540-ba4b-29f0108db54c",
+	"is_visible": true,
+	"created": "Thu, 30 Mar 2017 19:41:01 GMT",
+	"scheduled": "Thu, 30 Mar 2017 19:41:01 GMT",
+	"last_seen": "Thu, 30 Mar 2017 19:41:01 GMT",
+	"app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
+	"event_id": "",
+	"title": "Hello, world!",
+	"text": "",
+	"icon": "grampf.png",
+	"duration": 10,
+	"priority": 0
+      }
+    ]
 
 
 ## `Success`
