@@ -2,7 +2,7 @@
 Snarl Developer Docs
 * Developer Guide
 * [Snarl API Reference](Snarl-API-Reference)
-* Notification Guidelines
+* [Notification Guidelines](Notification-Guidelines)
 
 SNP
 * SNP 1.0
