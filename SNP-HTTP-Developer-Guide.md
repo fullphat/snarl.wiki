@@ -13,9 +13,66 @@ Compared to previous versions of SNP/HTTP, v2:
 # Getting Started
 Most applications will use an existing wrapper library in the language of your choice, but it's important to familiarise yourself with the underlying API HTTP methods first.
 
-There's no easier way to get started than by using cURL, although make sure (you have Snarl listening for SNP/HTTP first).  Let's dive straight in and get Snarl to display a notification:
+There's no easier way to get started than by using Curl, so let's dive straight in and get Snarl to display a notification:
 
-(CURL demo of /v2/ here)
+    >curl http://localhost:8080/v2/authorise
+    {
+      "success": {
+        "access_token": "3fd94a8e-3add-48ec-ac29-649c9a2576a4"
+      }
+    }
+
+    >curl http://localhost:8080/v2/notifications?access_token=3fd94a8e-3add-48ec-ac29-649c9a2576a4 -d "{ 'title': 'Hello, world!' }"
+    {
+      "success": {
+        "id": "d2c23535-c52b-419b-a31f-95dd57ba1fe1"
+      }
+    }
+
+There's a lot going on here, so let's step through it...
+
+First off, we're using Curl to talk to Snarl.  Curl comes installed on OS X and most mainstream Linux distributions.  If you're running Windows, you can download it from here: https://curl.haxx.se/download.html.  You can download the non-https version as SNP/HTTP does not support SSL/TLS connections.
+
+We're talking to Snarl running on `localhost` and on port 8080.  See (here) for how to configure SNP/HTTP to listen on a particular port.
+
+The first step is to authorise ourselves.  We do this with:
+
+    >curl http://localhost:8080/v2/authorise
+
+And Snarl responds with:
+
+    {
+      "success": {
+        "access_token": "3fd94a8e-3add-48ec-ac29-649c9a2576a4"
+      }
+    }
+
+This returns our all-important access token, which we need to use to talk to the other SNP/HTTP endpoints.  We can now generate a notification:
+
+    >curl http://localhost:8080/v2/notifications?access_token=3fd94a8e-3add-48ec-ac29-649c9a2576a4 -d "{ 'title': 'Hello, world!' }"
+
+You can see we've used the access token in the URL, and we've made a HTTP `POST` request (using the `-d` switch) with the following JSON:
+
+    {
+      'title': 'Hello, world!'
+    }
+
+Snarl responds with:
+
+    {
+      "success": {
+        "id": "d2c23535-c52b-419b-a31f-95dd57ba1fe1"
+      }
+    }
+
+And the following appears on screen:
+
+
+
+This generates probably one of the most simplest notifications you can create, but it shows just how easy it is to talk to Snarl.
+
+
+
 
 # Request Structure
 `GET` requests are used to return information.  With the exception of an access token, they do not require specific headers or arguments to be supplied.
@@ -92,7 +149,6 @@ So, why the need for an access token?  Well, in v2, admittedly it's an extra ste
 
 
 # Tidying up
-
 
 
 
