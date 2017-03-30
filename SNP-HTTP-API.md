@@ -18,6 +18,59 @@ The response is always returned in JSON format and follows a similar pattern to 
 # Objects
 
 ## `Notification`
+A `Notification` object describes an individual notification.
+
+### Example
+
+	{
+	  "success": {
+		"notifications": [
+		  {
+			"id": "b31a5434-1ee5-4864-9e0c-749781f5c435",
+			"is_visible": false,
+			"created": "Thu, 30 Mar 2017 19:40:58 GMT",
+			"scheduled": "Thu, 30 Mar 2017 19:40:58 GMT",
+			"last_seen": "Thu, 30 Mar 2017 19:40:58 GMT",
+			"app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
+			"event_id": "",
+			"title": "Hello, world!",
+			"text": "",
+			"icon": "grampf.png",
+			"duration": 10,
+			"priority": 0
+		  },
+		  {
+			"id": "83f9d359-9f1a-4a78-b32d-73e3b0cf3e65",
+			"is_visible": true,
+			"created": "Thu, 30 Mar 2017 19:41:00 GMT",
+			"scheduled": "Thu, 30 Mar 2017 19:41:00 GMT",
+			"last_seen": "Thu, 30 Mar 2017 19:41:00 GMT",
+			"app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
+			"event_id": "",
+			"title": "Hello, world!",
+			"text": "",
+			"icon": "rampf.png",
+			"duration": 10,
+			"priority": 0
+		  },
+		  {
+			"id": "017412cd-989d-4540-ba4b-29f0108db54c",
+			"is_visible": true,
+			"created": "Thu, 30 Mar 2017 19:41:01 GMT",
+			"scheduled": "Thu, 30 Mar 2017 19:41:01 GMT",
+			"last_seen": "Thu, 30 Mar 2017 19:41:01 GMT",
+			"app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
+			"event_id": "",
+			"title": "Hello, world!",
+			"text": "",
+			"icon": "grampf.png",
+			"duration": 10,
+			"priority": 0
+		  }
+		]
+	  }
+	}
+
 
 ## `Notifications`
 A `Notifications` object contains an array of `Notification` objects.
@@ -29,30 +82,15 @@ A `Notifications` object contains an array of `Notification` objects.
         "notifications": [
           {
             "id": "3f70c690-9a6d-4e5f-a2a1-f4101b00150b",
-            "is_visible": true,
-            "created": "Thu, 30 Mar 2017 18:12:38 GMT",
-            "scheduled": "Thu, 30 Mar 2017 18:12:38 GMT",
-            "last_seen": "Thu, 30 Mar 2017 18:12:38 GMT",
-            "app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
-            "event_id": ""
+            ...
           },
           {
             "id": "b9ba8809-4612-49be-bf38-ce7ae4ddec97",
-            "is_visible": true,
-            "created": "Thu, 30 Mar 2017 18:12:40 GMT",
-            "scheduled": "Thu, 30 Mar 2017 18:12:40 GMT",
-            "last_seen": "Thu, 30 Mar 2017 18:12:40 GMT",
-            "app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
-            "event_id": ""
+            ...
           },
           {
             "id": "83017561-369a-4289-a24f-52856df75f96",
-            "is_visible": true,
-            "created": "Thu, 30 Mar 2017 18:12:40 GMT",
-            "scheduled": "Thu, 30 Mar 2017 18:12:40 GMT",
-            "last_seen": "Thu, 30 Mar 2017 18:12:40 GMT",
-            "app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
-            "event_id": ""
+            ...
           }
         ]
       }
