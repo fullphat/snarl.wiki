@@ -22,6 +22,7 @@ There's no easier way to get started than by using Curl, so let's dive straight 
       }
     }
 
+
     >curl http://localhost:8080/v2/notifications?access_token=3fd94a8e-3add-48ec-ac29-649c9a2576a4 -d "{ 'title': 'Hello, world!' }"
     {
       "success": {
@@ -67,7 +68,7 @@ Snarl responds with:
 
 And the following appears on screen:
 
-
+![Motz Bazix](http://fullphat.net/docs/snphttp/hello_world_basic.png)
 
 This generates probably one of the most simplest notifications you can create, but it shows just how easy it is to talk to Snarl.
 
