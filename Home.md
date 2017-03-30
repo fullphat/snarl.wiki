@@ -1,22 +1,22 @@
-# Welcome!
+**Welcome!**
+
 This is the starting point if you’re setting out on developing for Snarl.  Snarl provides extensive support for all sorts of different languages (we tend to prefer VB6, Python and C# but we’re weird like that) and platforms.
+
+**Core Documentation**
 
 * [Developer Guide](Snarl-Developer-Guide)
 * [API Reference](Snarl-API-Reference)
 * [Notification Guidelines](Notification-Guidelines)
 
-# Tutorials
-A series of (simple tutorials) that explains how specific features work, and get you up and running quickly.
+**Other Documentation**
 
-# Concepts
-Thoughts and ideas about how Snarl could be used to further human development, reduce global conflict, or possibly just keep up with sports scores.
+* [Tutorials](http://snarl.fullphat.net/category/tutorials/) - A series of (simple tutorials) that explains how specific features work, and get you up and running quickly.
 
-(Browse concepts…)
+* [Concepts](http://snarl.fullphat.net/category/concepts/) - Thoughts and ideas about how Snarl could be used to further human development, reduce global conflict, or possibly just keep up with sports scores.
 
-# Snarl Framework
-A drop-in COM-based framework that you can use in VB6, .net and other platforms which support COM.
+**Libraries and Frameworks**
 
-Note that a version of the framework specifically for .net is currently in development – you can read the user guide here.
+* Snarl Framework - A drop-in COM-based framework that you can use in VB6, .net and other platforms which support COM.  Note that a version of the framework specifically for .net is currently in development – you can read the user guide here.
 
 
 # Snarl Notification Protocol
