@@ -25,7 +25,7 @@ All `POST` requests must set `Content-Type` to `application/json`.  Other than t
 * `DELETE` requests unregister applications, remove events and hide notifications
 
 ### Responses
-All responses follow a similar pattern to that of (SNP/HTTP v1) responses.  Two objects can be returned: either `success` or `failed`, depending on how well things went.
+All responses follow a similar pattern to that of (SNP/HTTP v1) responses.  Two objects can be returned: either `success` or `failed`.
 
 # Objects
 
