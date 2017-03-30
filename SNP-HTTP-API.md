@@ -24,6 +24,31 @@ A `Notification` object describes an individual notification.
 
 	{
 	  "success": {
+		"notification": {
+			"id": "b31a5434-1ee5-4864-9e0c-749781f5c435",
+			"is_visible": false,
+			"created": "Thu, 30 Mar 2017 19:40:58 GMT",
+			"scheduled": "Thu, 30 Mar 2017 19:40:58 GMT",
+			"last_seen": "Thu, 30 Mar 2017 19:40:58 GMT",
+			"app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
+			"event_id": "",
+			"title": "Hello, world!",
+			"text": "",
+			"icon": "grampf.png",
+			"duration": 10,
+			"priority": 0
+		  }
+	  }
+	}
+
+
+## `Notifications`
+A `Notifications` object contains an array of `Notification` objects.
+
+### Example
+
+	{
+	  "success": {
 		"notifications": [
 		  {
 			"id": "b31a5434-1ee5-4864-9e0c-749781f5c435",
@@ -70,31 +95,6 @@ A `Notification` object describes an individual notification.
 		]
 	  }
 	}
-
-
-## `Notifications`
-A `Notifications` object contains an array of `Notification` objects.
-
-### Example
-
-    {
-      "success": {
-        "notifications": [
-          {
-            "id": "3f70c690-9a6d-4e5f-a2a1-f4101b00150b",
-            ...
-          },
-          {
-            "id": "b9ba8809-4612-49be-bf38-ce7ae4ddec97",
-            ...
-          },
-          {
-            "id": "83017561-369a-4289-a24f-52856df75f96",
-            ...
-          }
-        ]
-      }
-    }
 
 
 ## `Success`
