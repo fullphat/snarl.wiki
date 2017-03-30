@@ -20,7 +20,43 @@ The response is always returned in JSON format and follows a similar pattern to 
 ## `Notification`
 
 ## `Notifications`
-A `notifications` object contains an array of `Notification` objects.
+A `Notifications` object contains an array of `Notification` objects.
+
+### Example
+
+    {
+      "success": {
+        "notifications": [
+          {
+            "id": "3f70c690-9a6d-4e5f-a2a1-f4101b00150b",
+            "is_visible": true,
+            "created": "Thu, 30 Mar 2017 18:12:38 GMT",
+            "scheduled": "Thu, 30 Mar 2017 18:12:38 GMT",
+            "last_seen": "Thu, 30 Mar 2017 18:12:38 GMT",
+            "app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
+            "event_id": ""
+          },
+          {
+            "id": "b9ba8809-4612-49be-bf38-ce7ae4ddec97",
+            "is_visible": true,
+            "created": "Thu, 30 Mar 2017 18:12:40 GMT",
+            "scheduled": "Thu, 30 Mar 2017 18:12:40 GMT",
+            "last_seen": "Thu, 30 Mar 2017 18:12:40 GMT",
+            "app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
+            "event_id": ""
+          },
+          {
+            "id": "83017561-369a-4289-a24f-52856df75f96",
+            "is_visible": true,
+            "created": "Thu, 30 Mar 2017 18:12:40 GMT",
+            "scheduled": "Thu, 30 Mar 2017 18:12:40 GMT",
+            "last_seen": "Thu, 30 Mar 2017 18:12:40 GMT",
+            "app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
+            "event_id": ""
+          }
+        ]
+      }
+    }
 
 
 ## `Success`
