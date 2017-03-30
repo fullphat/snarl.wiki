@@ -5,9 +5,8 @@ The base URI for SNP/HTTP V2 is `/v2` so, for Snarl running on port 4444 on 'myh
 `http://mysever:4444/v2/authorise`
 
 ## Requests
-`GET` requests are used to return information.  With the exception of an access token, they do not require specific headers or arguments to be supplied.
-
-`POST` requests create new things like application registrations, events and notifications.  They must have the `Content-Type` header set to `application/json`, and provide JSON formatted content within the request body.  `POST` requests also require the access token to be included as an argument in the URL.
+`GET` requests are used to return information.  With the exception of `access_token`, they do not require any specific headers or arguments to be supplied.
+`POST` requests create new things like application registrations, events and notifications.  They must have `Content-Type` set to `application/json`, and provide JSON formatted content within the request body.  `POST` requests also require `access_token` to be included as an argument in the URL.
 `DELETE` requests unregister applications, remove events and hide notifications.
 
 ## Responses
