@@ -91,50 +91,7 @@ And this on screen:
 Again, note the access token is the same one we used previously, but note that Snarl returns a different `id` this time.  This is the notification's unique identifier and, as we just created a new notification, we've got a new identifier.
 
 
-
-
-
-# Request Structure
-`GET` requests are used to return information.  With the exception of an access token, they do not require specific headers or arguments to be supplied.
-
-`POST` requests create new things like application registrations, events and notifications.  They must have the `Content-Type` header set to `application/json`, and provide JSON formatted content within the request body.  `POST` requests also require the access token to be included as an argument in the URL.
-
-`DELETE` requests unregister applications, remove events and hide notifications.
-
-# Response Structure
-The response is always returned in JSON format and follows a similar pattern to that of (SNP/HTTP v1) responses.  Two objects can be returned: either `success` or `failed`, depending on whether the function you called, well - you get the idea...
-
-## Success
-A successful request returns a single `success` object containing one or more parameters relevant to the command that was issued:
-
-### Example
-
-    {
-      "success": {
-        "id": 528
-      }
-    }
-
-## Failure
-A failed request returns a single `failed` object containing the following parameters:
-
-|Item|Description|
-|---------|---------|
-|`error_number`|the error code as an integer|
-|`error_text`|the error as human-readable text|
-|`hint`|further explanation of what went wrong|
-
-### Example
-
-    {
-      "failed": {
-        "error_number": 109,
-        "error_text": "ArgMissing",
-        "reason": "All calls to the v2 API (except /authorise) require an access token"
-      }
-    }
-
-## Authorisation
+# Authorisation
 All calls to SNP/HTTP v2 must use a valid access token.  You can obtain an access token by calling:
 
 `GET` `/v2/authorise`
