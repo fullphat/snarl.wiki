@@ -3,7 +3,7 @@ This is the starting point if you’re setting out on developing for Snarl.  Sna
 
 * Current Developer Guide
 * New Developer Guide (work in progress)
-* [API Reference](API-Reference)
+* [API Reference](Snarl-API-Reference)
 * [Notification Guidelines](Notification-Guidelines)
 
 # Tutorials
