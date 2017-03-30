@@ -6,7 +6,7 @@ Snarl provides significant flexibility and customisation around how notification
 * Ambiguous or confusing notifications appear that require the user to stop what they're doing to investigate the source of the notification
 * Notifications attempt to imitate operating system functions, or other applications
 * Irrelevant or unsolicited content is provided to the user (e.g. advertising of associated products, requests for user feedback, etc.)
-* The user's working context is taken into consideration as much as possible (e.g. not displaying non urgent notifications when the user is busy)
+* The user's working context is ignored (e.g. not displaying non urgent notifications when the user is busy)
 
 This document provides guidance on how applications should best present notifications to the user.  It deals with two key parts: the notification content itself, and the contextualisation of the notification.  These are only recommendations however; it is down to you as the developer to decide what is the right approach.
 
