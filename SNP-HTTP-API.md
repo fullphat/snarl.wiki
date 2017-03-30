@@ -1,6 +1,49 @@
-# Base URI
+# The Basics
+
+## Base URI
 The base URI for SNP/HTTP V2 is `/v2` so, for Snarl running on port 4444 on 'myhost', an example URL would be:
 `http://mysever:4444/v2/authorise`
+
+## Requests
+`GET` requests are used to return information.  With the exception of an access token, they do not require specific headers or arguments to be supplied.
+
+`POST` requests create new things like application registrations, events and notifications.  They must have the `Content-Type` header set to `application/json`, and provide JSON formatted content within the request body.  `POST` requests also require the access token to be included as an argument in the URL.
+`DELETE` requests unregister applications, remove events and hide notifications.
+
+## Responses
+The response is always returned in JSON format and follows a similar pattern to that of (SNP/HTTP v1) responses.  Two objects can be returned: either `success` or `failed`, depending on how well things went.
+
+### Success Response
+A successful request returns a single `success` object containing one or more parameters relevant to the command that was issued:
+
+#### Example
+
+    {
+      "success": {
+        "id": 528
+      }
+    }
+
+### Failure Response
+A failed request returns a single `failed` object containing the following parameters:
+
+|Item|Description|
+|---------|---------|
+|`error_number`|the error code as an integer|
+|`error_text`|the error as human-readable text|
+|`hint`|further explanation of what went wrong|
+
+#### Example
+
+    {
+      "failed": {
+        "error_number": 109,
+        "error_text": "ArgMissing",
+        "reason": "All calls to the v2 API (except /authorise) require an access token"
+      }
+    }
+
+
 
 # Endpoints
 The following endpoints are currently defined:
