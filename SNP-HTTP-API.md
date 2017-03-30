@@ -4,16 +4,26 @@
 The base URI for SNP/HTTP V2 is `/v2` so, for Snarl running on port 4444 on 'myhost', an example URL would be:
 `http://mysever:4444/v2/authorise`
 
+## Content
+All responses (except when calling the root endpoint) are formatted as JSON.  For `POST` requests, the body should be JSON.
 
+## Arguments
+With the exception of `/authorise`, every request must include `access_token` within the URL query.
 
+## Headers
+All `POST` requests must set `Content-Type` to `application/json`.  Other than that, no specific headers are required.
 
-## Requests
-`GET` requests are used to return information.  With the exception of `access_token`, they do not require any specific headers or arguments to be supplied.
-`POST` requests create new things like application registrations, events and notifications.  They must have `Content-Type` set to `application/json`, and provide JSON formatted content within the request body.  `POST` requests also require `access_token` to be included as an argument in the URL.
-`DELETE` requests unregister applications, remove events and hide notifications.
+## Methods
+
+* `GET` requests are used to return information.
+
+* `POST` requests create new things like application registrations, events and notifications.
+
+* `DELETE` requests unregister applications, remove events and hide notifications.
 
 ## Responses
-The response is always returned in JSON format and follows a similar pattern to that of (SNP/HTTP v1) responses.  Two objects can be returned: either `success` or `failed`, depending on how well things went.
+
+All responses follow a similar pattern to that of (SNP/HTTP v1) responses.  Two objects can be returned: either `success` or `failed`, depending on how well things went.
 
 # Objects
 
@@ -22,33 +32,26 @@ A `Notification` object describes an individual notification.
 
 ### Example
 
-	{
-	  "success": {
-		"notification": {
-			"id": "b31a5434-1ee5-4864-9e0c-749781f5c435",
-			"is_visible": false,
-			"created": "Thu, 30 Mar 2017 19:40:58 GMT",
-			"scheduled": "Thu, 30 Mar 2017 19:40:58 GMT",
-			"last_seen": "Thu, 30 Mar 2017 19:40:58 GMT",
-			"app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
-			"event_id": "",
-			"title": "Hello, world!",
-			"text": "",
-			"icon": "grampf.png",
-			"duration": 10,
-			"priority": 0
-		  }
-	  }
-	}
-
+    "notification": {
+      "id": "b31a5434-1ee5-4864-9e0c-749781f5c435",
+      "is_visible": false,
+      "created": "Thu, 30 Mar 2017 19:40:58 GMT",
+      "scheduled": "Thu, 30 Mar 2017 19:40:58 GMT",
+      "last_seen": "Thu, 30 Mar 2017 19:40:58 GMT",
+      "app_id": "c77cf0c7-3a18-4e11-81e7-969a957589d4",
+      "event_id": "",
+      "title": "Hello, world!",
+      "text": "",
+      "icon": "grampf.png",
+      "duration": 10,
+      "priority": 0
+    }
 
 ## `Notifications`
 A `Notifications` object contains an array of `Notification` objects.
 
 ### Example
 
-	{
-	  "success": {
 		"notifications": [
 		  {
 			"id": "b31a5434-1ee5-4864-9e0c-749781f5c435",
@@ -93,8 +96,6 @@ A `Notifications` object contains an array of `Notification` objects.
 			"priority": 0
 		  }
 		]
-	  }
-	}
 
 
 ## `Success`
