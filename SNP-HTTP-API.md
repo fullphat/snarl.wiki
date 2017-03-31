@@ -245,13 +245,10 @@ Possible reasons for failure include:
 
 
 ## `/authorise`
-This endpoint authenticates the caller so it can access the rest of the API.
+This endpoint manages authenticating clients.  At this time it only exposes a single function, the endpoint itself.
 
 ### `GET` `/authorise`
-Generates an `access_token`.
-
-#### Arguments
-None required.
+Generates an `access_token` so the calling application can access the rest of the API.
 
 #### Response
 If authentication was successful, you’ll get a [`success` object](#success) returned with the `access_token` included.
@@ -269,14 +266,23 @@ If authentication was successful, you’ll get a [`success` object](#success) re
 
 
 ## `/events`
+Manages notification event classes.
 
-### `POST' '/events`
+### `POST` `/events`
 Add an event, or updates it if it already exists.
 
-`DELETE /events/guid`
-Removes an event
+### `GET` `/events/{app-id}`
+Returns the events associated with registration `{app-id}`.
+
+
+### `DELETE` `/events/{app-id}/{event-id}`
+Removes the event with `{event-id}` from registration `{app-id}`.
+
+
+
 
 ## `/notifications`
+Manages notifications.
 
 ### `POST` `/notifications`
 Creates a new notification.
