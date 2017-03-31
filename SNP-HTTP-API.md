@@ -308,10 +308,10 @@ So long as Snarl is running, the following will be returned:
 
 |Name|Type|Description|
 |----|----|-----------|
-|api_version|Integer|The (API version) of Snarl|
-|beta_release|String|Details of the beta release of Snarl, or "" if general release|
-|release_number|String|The release of Snarl as a string|
-|snp_http_version|String|The maximum version of SNP/HTTP supported by the running instance of Snarl|
+|`api_version`|Integer|The (API version) of Snarl|
+|`beta_release`|String|Details of the beta release of Snarl, or "" if general release|
+|`release_number`|String|The release of Snarl as a string|
+|`snp_http_version`|String|The maximum version of SNP/HTTP supported by the running instance of Snarl|
 
 Example response:
 
