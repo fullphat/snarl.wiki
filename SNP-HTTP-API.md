@@ -36,18 +36,19 @@ A `Notification` object describes an individual notification.
 
 |Name|Type|Description|
 |----|----|-----------|
+|`app_id`|String|The unique identifier of the application that generated the notification|
+|`created`|String|Date and time when the notification was created in RFC1123 format|
+|`data-*`|String|Any `data-` values that were supplied when the notification was created|
+|`duration`|Integer|Number of seconds the notification was displayed for (or will be displayed for)|
+|`event_id`|String|The event class used to display the notification, can be `""` if no event class was specified|
+|`icon`|String|The path to the icon used, if one was specified|
 |`id`|String|The notification's unique identifier|
 |`is_visible`|Boolean|True if the notification is still visible on screen, False otherwise|
-|`created`|String|Date and time when the notification was created|
-|`scheduled`|String|Date and time the notification is/was scheduled for display|
-|`last_seen`|String|Date and time the notification was last displayed|
-|`app_id`|String|The unique identifier of the application that generated the notification|
-|`event_id`|String|The event class used to display the notification|
-|`title`|String|The notification title|
+|`last_seen`|String|Date and time the notification was last displayed in RFC1123 format - this can be `""` if the notification hasn't been displayed yet|
+|`priority`|Integer|A number between -63 and +63 where -63 is the lowest priority and 63 the highest - currently only priorities between -2 to +2 inclusive should be used, other values are reserved for future use|
+|`scheduled`|String|Date and time the notification is/was scheduled for display in RFC1123 format|
 |`text`|String|The notification text|
-|`icon`|String|The path to the icon used|
-|`duration`|Integer|Number of seconds the notification was/will be displayed for|
-|`priority`|Integer|A number between -63 and +63 where -63 is the lowest priority and 63 the highest|
+|`title`|String|The notification title|
 
 ### Example
 
