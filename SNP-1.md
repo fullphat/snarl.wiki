@@ -1,52 +1,49 @@
+1. [Overview](#overview)
+1. [Actions](#actions)
 
+# Overview
+SNP 1 provides very basic access to the Snarl API.  There are two variations: 1.0 and 1.1.  SNP 1.0 was introduced in Snarl 2.0 and SNP 1.1 added further functionality in Snarl 2.3.
 
-# Introduction
+> ![Warning](http://fullphat.net/docs/icons/warning.png)Development on SNP 1 has now ceased and both versions are considered deprecated, applications should be migrated to use SNP 2 wherever possible.
 
-SNP 1 was the initial version of SNP and provides basic access to the Snarl API.  SNP 1.0 was introduced in Snarl x.x and SNP 1.1 added further functionality in Snarl 2.3.  There are two variations: 1.0 and 1.1.
+## Message Structure
+SNP 1 defines two types of message: a _request _and a _response_.
 
-> ![Warning](http://fullphat.net/callback/icons/system/system-warning.png =32x)Development on SNP 1 has now ceased and both versions are considered deprecated, applications should be migrated to use SNP 2 wherever possible.
-
-# Message Structure
-
-## Request Structure
+### Request
 An SNP 1 request is a single line terminated by a `\r\n` pair.  The request consists of one or more _entries_, separated using a `#?` pair of characters.  Each entry is then split into a _key/value_ pair using a single `=`, as follows:
 
 `key=value#?key=value#?key=value\r\n`
 
-Each entry must contain a key and value; valueless keys are not permitted.  Case is also important, especially when it comes to key names and mandatory values.
-
-Each request must contain the following mandatory entries:
+Each entry must contain a key and value; valueless keys are not permitted.  Case is also important, especially when it comes to key names and mandatory values.  Each request must contain the following:
 
 |Entry|Details|
 |-----|-------|
-|type|The type of request (always “`SNP`”)|
-|version|The sub version number (either “`1.0`” or “`1.1`”)|
-|action|The action to perform|
+|`type`|The type of request (always `SNP`)|
+|`version`|The sub version number (either `1.0` or `1.1`)|
+|`action`|The action to perform|
 
 For all actions other than `version`, the following must also be included:
 
 |Entry|Details|
 |-----|-------|
-|app|The application the action refers to|
+|`app`|The application the action refers to|
 
-### Example
+#### Example
 
 `type=SNP#?version=1.1#?action=register#?app=My Cool App\r\n`
 
-
-## Response
+### Response
 An SNP 1 response is a single line of information separated by forward slashes:
 
 `SNP/{version}/{status code}/{status text}[/{data}]` 
 
-### Example
+#### Example
 The following indicates success with returned value of `404`:
 
 `SNP/1.1/0/OK/404` 
 
-
-
-
+## Utilities and Libraries
+(Snarl Net Cmd) is a small .net 2.0 command-line application that uses SNP 1.1 to communicate with Snarl.
 
 
 # Actions
@@ -110,8 +107,10 @@ Removes the registration of an application from Snarl.
 
 ### Required Entries
 
-action: must be unregister
-app: name of the application being unregistered
+|Entry|Details|
+|-----|-------|
+|`action`|Must be `unregister`|
+|`app`|Name of the application being unregistered|
 
 ### Example
 
@@ -122,7 +121,9 @@ Queries the version of Snarl running.  If successful, returns the API version of
 
 ### Required Entries
 
-action: must be version
+|Entry|Details|
+|-----|-------|
+|`action`|Must be `version`|
 
 ### Example
 
@@ -130,8 +131,3 @@ action: must be version
 
  
 
-Further Reading
-
-Snarl Net Cmd
-
-Snarl Net Cmd is a small .net 2.0 command-line application that uses SNP 1.1 to communicate with Snarl.
