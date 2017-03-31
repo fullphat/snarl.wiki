@@ -1,4 +1,9 @@
-# The Basics
+
+1. [Overview](#overview)
+1. [Objects](#objects)
+1. [Endpoints](#endpoints)
+
+# Overview
 
 ### Base URI
 The base URI for SNP/HTTP V2 is `/v2`.  For example, if Snarl is running on `ninja` listening for SNP/HTTP on port 4444, an example call would be:
@@ -183,6 +188,25 @@ Possible reasons for failure include:
 * Either of the `title` or `app-id` parameters were missing or invalid
 * No access token was provided
 * The application was registered using a different access token, or a different transport
+
+
+### `GET` `/apps`
+Retrieves information about all applications registered by the app.
+
+#### Arguments
+
+
+#### Response
+If successful, you'll get a `Success` object that contains an `Applications` object which lists all the registrations you've made.  If you've not made any registrations, you'll still get the `Applications` object, only it will be empty.
+
+If the request fails, you’ll get a (`failed`) response with suitable error information.  Possible reasons for failure include:
+
+* No access token was provided
+* An invalid access token was provided
+
+
+
+
 
 ### `GET` `/apps/{app-id}`
 Returns information about a previously registered application
