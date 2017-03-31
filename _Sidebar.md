@@ -6,10 +6,10 @@ Snarl Developer Docs
 
 SNP
 * [Overview](SNP-Overview)
-* SNP 1.0
-* SNP 2.0
-* SNP 3.0
-* SNP 4.0
+* [SNP 1](SNP-1)
+* SNP 2
+* SNP 3
+* SNP 4
 
 SNP/HTTP
 * [Developer Guide](SNP-HTTP-Developer-Guide)  
