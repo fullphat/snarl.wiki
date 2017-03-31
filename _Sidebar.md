@@ -5,6 +5,7 @@ Snarl Developer Docs
 * [Notification Guidelines](Notification-Guidelines)
 
 SNP
+* [Overview](SNP-Overview)
 * SNP 1.0
 * SNP 2.0
 * SNP 3.0
