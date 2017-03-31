@@ -160,7 +160,8 @@ The following endpoints are currently defined:
 
 | Endpoint|Description|
 | ------------- |-------------|
-| [`/apps`](#apps)| Manages application registrations| 
+| [`/apps`](#apps)|Manages application registrations|
+| [`/authorise`](#authorise)|Generates an `access_token` that allows access to the rest of the API|
 | [`/events`](#events)| Manages application event creations and deletions|
 | [`/notifications`](#notifications)|Manages notifications|
 | [`/info`](#info)|Returns information about the running instance of Snarl|
@@ -240,6 +241,30 @@ Possible reasons for failure include:
 * The application was registered with a different password
 * No access token was provided
 * The application was registered using a different access token, or a different transport
+
+
+
+## `/authorise`
+This endpoint authenticates the caller so it can access the rest of the API.
+
+### `GET` `/authorise`
+Generates an `access_token`.
+
+#### Arguments
+None required.
+
+#### Response
+If authentication was successful, you’ll get a [`success` object](#success) returned with the `access_token` included.
+
+#### Example
+
+    {
+      "success": {
+        "access_token": "3fd94a8e-3add-48ec-ac29-649c9a2576a4"
+      }
+    }
+
+
 
 
 
