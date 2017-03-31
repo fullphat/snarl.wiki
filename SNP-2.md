@@ -8,11 +8,7 @@ SNP 2 builds on SNP 1 by introducing a much easier request structure, dropping t
 Two types of message are defined: _Request_ and _Response_.
 
 ## Request
-A valid SNP 2 request must contain a _header_, a _command_, and the _terminating character_.  It may also contain one or more _arguments_, as follows:
-
-`snp://{command}[?key=value&key=value&key=value]\r`
-
-> Note the similarity between a SNP 2 request and a raw [Snarl API](Snarl-API-Reference) request.
+A valid SNP 2 request must contain a _header_, a _command_, and the _terminating character_.  It may also contain one or more _arguments_.
 
 ### Header
 Always `snp://`
@@ -26,8 +22,13 @@ Each argument must contain a _key_ and _value_ separated by an equals sign.  Mul
 ### Terminating Character
 Always `\r` (ASCII character 13)
 
-### Example Request
+### Synopsis
+`snp://{command}[?key=value&key=value&key=value]\r`
 
+> Note the similarity between a SNP 2 request and a raw [Snarl API](Snarl-API-Reference) request.
+
+
+### Example Request
 `snp://register?app-sig=foo&app-title=Bar\r`
 
 ## Response
