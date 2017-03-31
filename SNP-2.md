@@ -9,9 +9,20 @@ SNP 2 builds on SNP 1 by introducing a much easier request structure, dropping t
 Two types of message are defined: _Request_ and _Response_.
 
 ### Request
-A SNP 2 request begins with the header `snp://` and is terminated by a single `\r` (aka `CR`, `Chr(13)`, `0x0D`, etc.). A valid request must contain the header, a command, and the terminating character, as follows:
+A valid SNP 2request must contain the _header_, a _command_, and the _terminating character_, as follows:
 
 `snp://{command}[?key=value&key=value&key=value]\r`
+
+#### Header
+Always `snp://`
+
+#### Command
+Any valid [Snarl API](Snarl-API-Reference) command (see limitations below)
+
+#### Terminating Character
+Always `\r` (ASCII character 13)
+
+If a command requires additional arguments, they must follow
 
 Arguments may be included, but are dependant on the `command` issued.  Each argument must contain a _key_ and _value_; valueless keys are not permitted.  Case is also important.  Other than that, each SNP 2 request follows the standard [Snarl API format](Snarl-API-Reference).
 
