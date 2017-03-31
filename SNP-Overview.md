@@ -23,13 +23,11 @@ The client may choose to create a new socket for each request, or re-use an exis
 
 |Version|Details|
 |-------|-------|
-|SNP 1|SNP 1 covers two variations: 1.0 and 1.1.  See the documentation here for more details.  SNP 1 is no longer in development and is considered deprecated, however it will continue to be supported by Snarl for the time being.|
-|SNP 2|SNP 2 built on SNP 1 by using a more traditional URL format for each request.  A SNP 2.0 request begins with “snp://” and ends with a single 0x0D (CR, \r) character.  SNP 2.0 is also extensible in that you can issue any Snarl API command using the protocol.  See the documentation here for more details. Although SNP 2.0 is considered deprecated, Snarl will continue to support it for the foreseeable future.|
-
+|SNP 1|SNP 1 covers two variations: 1.0 and 1.1.  See (here) for more details.  Note that both SNP 1.0 and SNP 1.1 are no longer in development and are considered deprecated.  Any applications using SNP 1.x should be migrated to SNP 2.|
+|SNP 2|SNP 2 is similar to SNP 1.x but uses a more traditional URL format for each request, making it a lot more accessible and readable.  A SNP 2 request begins with `snp://` and ends with a single `0x0D` (`CR`, `\r`) character.  SNP 2 is also extensible in that you can issue any (Snarl API) command using the protocol.  See (here) for more details.|
 |SNP 3|SNP 3 is the current preferred variation of SNP.  SNP 3 is a slightly more complex protocol from a formatting perspective, but does allow for more advanced features compared to SNP 2 such as subscribing to, and forwarding of, notifications.  Both SNP 2 and SNP 3 are still considered viable protocols.  Read more about SNP 3 here.|
-
-|SNP 4|SNP 4.0 is currently in development.  We welcome ideas and suggestions on the definition of this version.|
-|SNP/HTTP|SNP/HTTP began as a browser-based variant of SNP 2.0 and remains supported by Snarl to this day.  It is currently under development as a more structured RESTful-based API that applications can use to target Snarl in a more structured and extensible way.  Read more – and contribute – to the development of SNP/HTTP here.  You can find out more about the current version of SNP/HTTP on the SNP 2.0 page.|
+|SNP 4|SNP 4.0 is currently in development.|
+|SNP/HTTP|This is a spin-off protocol designed for use with web-based applications.  There are three iterations of SNP/HTTP: v0, v1 and v2.  See [here](SNP-HTTP-Developer-Guide) for more details on SNP/HTTP.|
 
 
 
