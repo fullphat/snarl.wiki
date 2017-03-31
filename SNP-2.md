@@ -1,8 +1,8 @@
 # Introduction
 
-SNP 2 builds on SNP 1 by introducing a much easier request structure, dropping the need for awkward separator characters and introducing a more familiar URI-style approach.  Additionally, SNP 2 provides full access to the Snarl raw API (albeit with some [limitations](#limitations) making it - unlike SNP 1 - relatively future-proof.
+SNP 2 builds on SNP 1 by introducing a much easier request structure, dropping the need for awkward separator characters and introducing a more familiar URI-style approach.  Additionally, SNP 2 provides full access to the Snarl raw API (albeit with some [limitations](#limitations)) making it - unlike SNP 1 - relatively future-proof.
 
-> While superseded by later versions of SNP, SNP 2 is not considered deprecated.  No further development on the protocol is planned, however as the protocol allows access to the raw Snarl API, future additions to the Snarl API will usually automatically be available in SNP 2.
+> While superseded by later versions of SNP, SNP 2 is not considered deprecated.  No further development on the protocol is planned, however as the protocol allows access to the raw Snarl API, future additions to the Snarl API will usually automatically be available in SNP 2.  At present, there is no plan to retire SNP 2.
 
 # Message Structure
 Two types of message are defined: _Request_ and _Response_.
