@@ -7,7 +7,7 @@ SNP 1 provides very basic access to the Snarl API.  There are two variations: 1.
 > ![Warning](http://fullphat.net/docs/icons/warning.png)Development on SNP 1 has now ceased and both versions are considered deprecated, applications should be migrated to use SNP 2 wherever possible.
 
 ## Message Structure
-SNP 1 defines two types of message: a _request _and a _response_.
+SNP 1 defines two types of message: a _request_ and a _response_.
 
 ### Request
 An SNP 1 request is a single line terminated by a `\r\n` pair.  The request consists of one or more _entries_, separated using a `#?` pair of characters.  Each entry is then split into a _key/value_ pair using a single `=`, as follows:
