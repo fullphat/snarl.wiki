@@ -4,7 +4,7 @@
 
 SNP 1 was the initial version of SNP and provides basic access to the Snarl API.  SNP 1.0 was introduced in Snarl x.x and SNP 1.1 added further functionality in Snarl 2.3.  There are two variations: 1.0 and 1.1.
 
-> Development on SNP 1 has now ceased and both version are considered deprecated, applications should be migrated to use SNP 2 wherever possible.
+> ![Warning](http://fullphat.net/callback/icons/system/system-warning.png =32x)Development on SNP 1 has now ceased and both versions are considered deprecated, applications should be migrated to use SNP 2 wherever possible.
 
 # Message Structure
 
