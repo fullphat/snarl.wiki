@@ -1,6 +1,6 @@
 # Introduction
 
-SNP 2 builds on SNP 1 by introducing a much easier request structure, dropping the need for awkward separator characters and introducing a more familiar URI-style approach.  Additionally, SNP 2 provides full access to the Snarl raw API (albeit with some limitations - see later in this document) making it - unlike SNP 1 - relatively future-proof.
+SNP 2 builds on SNP 1 by introducing a much easier request structure, dropping the need for awkward separator characters and introducing a more familiar URI-style approach.  Additionally, SNP 2 provides full access to the Snarl raw API (albeit with some [limitations](#limitations) making it - unlike SNP 1 - relatively future-proof.
 
 > While superseded by later versions of SNP, SNP 2 is not considered deprecated.  No further development on the protocol is planned, however as the protocol allows access to the raw Snarl API, future additions to the Snarl API will usually automatically be available in SNP 2.
 
@@ -18,7 +18,7 @@ A valid SNP 2 request must contain a _header_, a _command_, and the _terminating
 Always `snp://`
 
 ### Command
-Any valid [Snarl API](Snarl-API-Reference) command (see limitations below)
+Any valid [Snarl API](Snarl-API-Reference) command (see [limitations](limitations) below)
 
 ### Arguments
 Each argument must contain a _key_ and _value_ separated by an equals sign.  Multiple arguments must be separated by ampersands.  Valueless arguments are not permitted.  If arguments are supplied, the first argument must be separated from the command by a question mark.
