@@ -34,9 +34,9 @@ Always `\r` (ASCII character 13)
 ## Response
 A SNP 2 response is a single line of information separated by forward slashes:
 
-`SNP/{version>}/{status code}/{status text}[/<data>]`
+`SNP/{version}/{status code}/{status text}[/<data>]`
 
-`Version` is the latest version of SNP 2 supported by the Snarl instance that communications are taking place with.  Communications with Snarl typically take place using an agreed protocol on an agreed port – there is currently no concept of a client being able to ‘version up’ - hence a client can determine what version of SNP is available on a certain port by issuing the `version` command, which will return a version-specific SNP error message.
+`version` is the latest version of SNP 2 supported by the Snarl instance that communications are taking place with.  Communications with Snarl typically take place using an agreed protocol on an agreed port – there is currently no concept of a client being able to ‘version up’ - hence a client can determine what version of SNP is available on a certain port by issuing the `version` command, which will return a version-specific SNP error message.
 
 ### Example Response
 
@@ -45,8 +45,8 @@ A SNP 2 response is a single line of information separated by forward slashes:
 
 # Limitations
 
-* SNP 2 does not support subscriptions or notification forwarding.  Attempting to issue a `subscribe` request will result in an error – typically `BadCommand` - although this may vary depending on individual implementation.
+SNP 2 does not support subscriptions or notification forwarding.  Attempting to issue a `subscribe` request will result in an error – typically `BadCommand` - although this may vary depending on individual implementation.
 
-* Argument values which contain ampersands and equals signs must be encoded before being sent to Snarl, otherwise the characters will be misinterpreted as argument and key/value breaks respectively.  Ampersands can be encoded as `&&` and equals signs can be encoded as `==`, or they can be URL-encoded (for example, `%26` and `%3D` respectively).
+Argument values which contain ampersands and equals signs must be encoded before being sent to Snarl, otherwise the characters will be misinterpreted as argument and key/value breaks respectively.  Ampersands can be encoded as `&&` and equals signs can be encoded as `==`, or they can be URL-encoded (for example, `%26` and `%3D` respectively).
 
 
