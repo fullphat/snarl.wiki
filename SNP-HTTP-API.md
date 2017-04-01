@@ -33,9 +33,54 @@ All `POST` requests must set `Content-Type` to `application/json`.  Other than t
 All responses follow a similar pattern to that of (SNP/HTTP v1) responses.  Two objects can be returned: either `success` or `failed`.
 
 # Objects
+Typically all responses will either contain a `success` object or a `failed` object. In the case of a `success` object being returned, this may contain other standard objects; in the case of a `failed` object being returned, this will contain details of exactly what went wrong.
 
-## `Notification`
-A `Notification` object describes an individual notification.
+|Object|Description|
+|------|-----------|
+|[`application`](#application)|Describes a particular application registration|
+|[`applications`](#applications)|Contains a list of [`application `](#application) objects
+|[`failed`](#failed)|General failure response|
+|[`notification`](#notification)|Describes a particular notification|
+|[`notifications`](#notifications)|Contains a list of [`notification`](#notification) objects
+|[`success`](#success)|General success response|
+
+
+## `application`
+
+
+
+
+## `applications`
+
+
+
+
+## `failed`
+A failed request returns a single `failed` object containing the following parameters:
+
+|Item|Description|
+|---------|---------|
+|`error_number`|the error code as an integer|
+|`error_text`|the error as human-readable text|
+|`hint`|further explanation of what went wrong|
+
+### Example
+
+    {
+      "failed": {
+        "error_number": 109,
+        "error_text": "ArgMissing",
+        "reason": "All calls to the v2 API (except /authorise) require an access token"
+      }
+    }
+
+
+
+
+
+
+## `notification`
+A `notification` object describes an individual notification.
 
 ### Parameters
 
@@ -134,24 +179,8 @@ A successful request returns a single `success` object.  This object will contai
       }
     }
 
-## `Failed`
-A failed request returns a single `failed` object containing the following parameters:
 
-|Item|Description|
-|---------|---------|
-|`error_number`|the error code as an integer|
-|`error_text`|the error as human-readable text|
-|`hint`|further explanation of what went wrong|
 
-### Example
-
-    {
-      "failed": {
-        "error_number": 109,
-        "error_text": "ArgMissing",
-        "reason": "All calls to the v2 API (except /authorise) require an access token"
-      }
-    }
 
 
 
@@ -172,14 +201,19 @@ This endpoint manages application registrations.  Your application can register 
 ### `POST` `/apps`
 Registers an Application
 
-#### Arguments
+#### Required Arguments
 
-|Name|Required|Description|
-|----|--------|-----------|
-|`icon`|Optional|The icon to use, this can be any of the standard (Snarl API icon types).|
-|`password`|Optional|The password to use if the registration should be password-protected.  Password protecting applications is highly recommended - see the (security) documentation for more details.|
-|`app-id`|Required|The application id to use.  See (application id guidelines) for more details on creating suitable application identifiers.|
-|`title`|Required|The application’s name as displayed to the end user.|
+|Name|Description|
+|----|-----------|
+|`app-id`|The application identifier to use.  See (application identifier guidelines) for more details on creating suitable application identifiers.|
+|`title`|The application’s name as displayed to the end user.|
+
+#### Optional Arguments
+
+|Name||Description|
+|----|-----------|
+|`icon`|The icon to use, this can be any of the standard (Snarl API icon types).|
+|`password`|The password to use if the registration should be password-protected.  Password protecting applications is highly recommended - see the (security) documentation for more details.|
 
 #### Response
 If the application was registered successfully, you’ll get a [`success`](SNP-HTTP-Developer-Guide#success) response with the application’s identifier included.  If the application wasn’t registered successfully, you’ll get a (`failed`) response with suitable error information.
