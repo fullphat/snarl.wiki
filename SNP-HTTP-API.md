@@ -199,7 +199,7 @@ The following endpoints are currently defined:
 This endpoint manages application registrations.  Your application can register multiple applications with Snarl, however typically it would only ever register one.
 
 ### `POST` `/apps`
-Registers an Application
+Registers an application with Snarl.
 
 #### Required Arguments
 
@@ -210,13 +210,13 @@ Registers an Application
 
 #### Optional Arguments
 
-|Name||Description|
+|Name|Description|
 |----|-----------|
 |`icon`|The icon to use, this can be any of the standard (Snarl API icon types).|
 |`password`|The password to use if the registration should be password-protected.  Password protecting applications is highly recommended - see the (security) documentation for more details.|
 
 #### Response
-If the application was registered successfully, you’ll get a [`success`](SNP-HTTP-Developer-Guide#success) response with the application’s identifier included.  If the application wasn’t registered successfully, you’ll get a (`failed`) response with suitable error information.
+If the application was registered successfully, you’ll get a [`success`](#success) response with the application’s identifier included.  If the application wasn’t registered successfully, you’ll get a [`failed`](#failed) response with suitable error information.
 
 Possible reasons for failure include:
 * An application with the same identifier is already registered with a different password
