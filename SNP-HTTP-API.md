@@ -226,16 +226,16 @@ Possible reasons for failure include:
 
 #### Example
 
-`curl http://localhost:8080/v2/apps?access_token=3e420fe7-ac68-4354-9f1c-c81fd090382c -d "{ 'app-id': 'test23b',  'title': 'Test 23b' }"`
+`curl http://localhost:8080/v2/apps?access_token=3e420fe7-ac68-4354-9f1c-c81fd090382c -d "{ 'app-id': 'myapp',  'title': 'My App' }"`
 
     {
       "success": {
-        "app-id": "test23b"
+        "app-id": "myapp"
       }
     }
 
 
-### `DELETE` `/apps`
+### `DELETE` `/apps/{app-id}`
 Unregisters an application.
 
 #### Required Arguments
@@ -245,10 +245,7 @@ Unregisters an application.
 |`app-id`|The application identifier for the registration to delete.|
 
 #### Optional Arguments
-
-|Name|Description|
-|----|-----------|
-|`password`|The password used for the previous registration.  Password protecting applications is (highly recommended).|
+None.
 
 #### Response
 If the application was unregistered successfully, you’ll get a [`success`](#success) response with the application’s identifier included.  If the application wasn’t unregistered successfully, you’ll get a [`failed`](#failed) response with suitable error information.
@@ -261,11 +258,11 @@ Possible reasons for failure include:
 
 #### Example
 
-`curl -X DELETE http://localhost:8080/v2/apps?access_token=3e420fe7-ac68-4354-9f1c-c81fd090382c -d "{ 'app-id': 'test23b' }"`
+`curl -X DELETE http://localhost:8080/v2/apps/myapp?access_token=3e420fe7-ac68-4354-9f1c-c81fd090382c`
 
     {
       "success": {
-        "app-id": "test23b"
+        "app-id": "my app"
       }
     }
 
