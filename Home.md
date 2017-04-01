@@ -1,4 +1,4 @@
-# Welcome!
+![Hello, World](http://fullphat.net/docs/snphttp/hello_world_basic.png)
 
 This is the starting point if you’re setting out on developing for Snarl.  Snarl provides extensive support for all sorts of different languages (we tend to prefer VB6, Python and C# but we’re weird like that) and platforms.
 
@@ -30,4 +30,3 @@ At the moment we have no formal method of accepting patches to the Snarl codebas
 
 ## Source Code
 The source code for Snarl is hosted on Github.  This link will take you to the landing page which allows you to browse the source tree and provides instructions on how to check the source code out.
-
