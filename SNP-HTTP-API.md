@@ -205,7 +205,7 @@ Registers an application with Snarl.
 
 |Name|Description|
 |----|-----------|
-|`app-id`|The application identifier to use.  See (application identifier guidelines) for more details on creating suitable application identifiers.|
+|`app-id`|The (application identifier) to use.|
 |`title`|The application’s name as displayed to the end user.|
 
 #### Optional Arguments
