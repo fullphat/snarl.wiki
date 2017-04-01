@@ -224,6 +224,16 @@ Possible reasons for failure include:
 * No access token was provided
 * The application was registered using a different access token, or a different transport
 
+#### Example
+
+`curl http://localhost:8080/v2/apps?access_token=3e420fe7-ac68-4354-9f1c-c81fd090382c -d "{ 'app-id': 'test23b',  'title': 'Test 23b' }"`
+
+    {
+      "success": {
+        "app-id": "test23b"
+      }
+    }
+
 
 ### `DELETE` `/apps`
 Unregisters an application.
@@ -247,6 +257,16 @@ Possible reasons for failure include:
 * The application was registered with a different password
 * The `app-id` parameter was missing or invalid
 * No access token was provided
+
+#### Example
+
+`curl -X DELETE http://localhost:8080/v2/apps?access_token=3e420fe7-ac68-4354-9f1c-c81fd090382c -d "{ 'app-id': 'test23b' }"`
+
+    {
+      "success": {
+        "app-id": "test23b"
+      }
+    }
 
 
 ### `GET` `/apps`
