@@ -6,17 +6,17 @@
 # Overview
 
 ### Base URI
-The base URI for SNP/HTTP V2 is `/v2`.  For example, if Snarl is running on `ninja` listening for SNP/HTTP on port 4444, an example call would be:
+The base URI for SNP/HTTP V2 is `/v2`.  So, if Snarl is running on host `ninja`, and it's listening for SNP/HTTP on port 4444, an example call would be:
 
 `http://ninja:4444/v2/authorise`
 
 ### Content
-All responses (except when calling the root endpoint) are formatted as JSON.  For `POST` requests, the body should also be JSON.
+`POST` requests require a request body that is formatted as JSON.  All responses (except when calling the root endpoint) are formatted as JSON.
 
 ### Arguments
 With the exception of `/authorise`, every request must include an `access_token` as an argument within the URL query.  For example:
 
-`GET` `http://mysever:4444/v2/notifications?access_token=a1b2c3d4e5`
+`GET` `http://ninja:4444/v2/notifications?access_token=00000000-0000-0000-0000-000000000001`
 
 ### Headers
 All `POST` requests must set `Content-Type` to `application/json`.  Other than that, no specific headers are required.
@@ -212,21 +212,20 @@ Registers an application with Snarl.
 
 |Name|Description|
 |----|-----------|
+|`hint`|Free-form hint text that describes the application to the end user.|
 |`icon`|The icon to use, this can be any of the standard (Snarl API icon types).|
-|`password`|The password to use if the registration should be password-protected.  Password protecting applications is highly recommended - see the (security) documentation for more details.|
 
 #### Response
 If the application was registered successfully, you’ll get a [`success`](#success) response with the application’s identifier included.  If the application wasn’t registered successfully, you’ll get a [`failed`](#failed) response with suitable error information.
 
 Possible reasons for failure include:
-* An application with the same identifier is already registered with a different password
+* An application with the same identifier is already registered with a different `access_token`
 * Either of the `title` or `app-id` parameters were missing or invalid
 * No access token was provided
-* The application was registered using a different access token, or a different transport
 
 #### Example
 
-`curl http://localhost:8080/v2/apps?access_token=3e420fe7-ac68-4354-9f1c-c81fd090382c -d "{ 'app-id': 'myapp',  'title': 'My App' }"`
+`curl http://ninja:4444/v2/apps?access_token=00000000-0000-0000-0000-000000000001 -d "{ 'app-id': 'myapp',  'title': 'My App' }"`
 
     {
       "success": {
@@ -252,13 +251,13 @@ If the application was unregistered successfully, you’ll get a [`success`](#su
 
 Possible reasons for failure include:
 * The application isn't registered
-* The application was registered with a different password
+* The application was registered with a different `access_token`
 * The `app-id` parameter was missing or invalid
 * No access token was provided
 
 #### Example
 
-`curl -X DELETE http://localhost:8080/v2/apps/myapp?access_token=3e420fe7-ac68-4354-9f1c-c81fd090382c`
+`curl -X DELETE http://ninja:4444/v2/apps/myapp?access_token=00000000-0000-0000-0000-000000000001`
 
     {
       "success": {
@@ -268,10 +267,10 @@ Possible reasons for failure include:
 
 
 ### `GET` `/apps`
-Retrieves information about all applications registered by the app.
+Retrieves a list of all applications registered using the provided `access_token`.
 
 #### Arguments
-
+None.
 
 #### Response
 If successful, you'll get a `Success` object that contains an `Applications` object which lists all the registrations you've made.  If you've not made any registrations, you'll still get the `Applications` object, only it will be empty.
@@ -289,22 +288,13 @@ If the request fails, you’ll get a (`failed`) response with suitable error inf
 Returns information about a previously registered application
 
 #### Example
-`curl http://host:4444/v2/apps/misc.example?access_token=nnnn`
+`curl http://ninja:4444/v2/apps/myapp?access_token=00000000-0000-0000-0000-000000000001`
 
 #### Response
-If the application is registered, you’ll get a [`success`](SNP-HTTP-Developer-Guide#success) response with the following detail about the application:
-
-|Name|Type|Description|
-|----|----|-----------|
-|`x`|x|x|
-
-If the application wasn’t registered successfully, you’ll get a (`failed`) response with suitable error information.  Possible reasons for failure include:
+If the application is registered, you’ll get a [`success`](#success) response that contains an [`application`](#application) object which describes the application.  If the application wasn’t registered successfully, you’ll get a (`failed`) response with suitable error information.  Possible reasons for failure include:
 * The application isn't registered
 * No access token was provided
 * The application was registered using a different access token, or a different transport
-
-
-
 
 
 
