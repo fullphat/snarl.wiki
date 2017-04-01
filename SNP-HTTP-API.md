@@ -225,6 +225,30 @@ Possible reasons for failure include:
 * The application was registered using a different access token, or a different transport
 
 
+### `DELETE` `/apps`
+Unregisters an application.
+
+#### Required Arguments
+
+|Name|Description|
+|----|-----------|
+|`app-id`|The application identifier for the registration to delete.|
+
+#### Optional Arguments
+
+|Name|Description|
+|----|-----------|
+|`password`|The password used for the previous registration.  Password protecting applications is (highly recommended).|
+
+#### Response
+If the application was unregistered successfully, you’ll get a [`success`](#success) response with the application’s identifier included.  If the application wasn’t unregistered successfully, you’ll get a [`failed`](#failed) response with suitable error information.
+
+Possible reasons for failure include:
+* The application was registered with a different password
+* The `app-id` parameter was missing or invalid
+* No access token was provided
+
+
 ### `GET` `/apps`
 Retrieves information about all applications registered by the app.
 
