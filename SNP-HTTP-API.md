@@ -198,6 +198,15 @@ The following endpoints are currently defined:
 ## `/apps`
 This endpoint manages application registrations.  Your application can register multiple applications with Snarl, however typically it would only ever register one.
 
+|Method|Function|Description|
+|-------------|-------------|
+|`POST`|[`/apps`](#post-apps)|Registers an application|
+|`DELETE`|[`/apps/{#delete-apps}`](#authorise)|Unregisters an application|
+|`GET`|[`/apps`](#get-apps)|Returns a list of all applications registered with the `access_token`|
+|`GET`|[`/apps/{app-id}`](#notifications)|Returns information about a particular application|
+
+
+
 ### `POST` `/apps`
 Registers an application with Snarl.
 
