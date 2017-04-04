@@ -53,15 +53,8 @@ Points to note:
 * Subscriptions are considered to be between computers, not applications
 * There is no need for the server to register with Snarl; a successful `subscribe` is sufficient
 * Both client and server must deal with the other ending the connection unexpectedly
-
-
-
-
-
-
-
-
-
+* Notifications may be received by the client at any time
+* The client does not need to acknowledge receipt of forwarded notifications
 
 
 
