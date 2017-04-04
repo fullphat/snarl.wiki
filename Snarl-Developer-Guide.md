@@ -24,9 +24,9 @@ There are certain limitations on what can be used to create application identifi
 
 For example: if your company's domain is `acmeproducts.net` and your application is called "Hello, World!", then the application identifier could be any of the following:
 
-`net.acmeproducts.hello_world`
-`net.acmeproducts.hello-world`
-`net.acmeproducts.helloworld`
+`net.acmeproducts.hello_world`  
+`net.acmeproducts.hello-world`  
+`net.acmeproducts.helloworld`  
 
 The identifier is not usually displayed to the end user but it should remain the same unless there's a particular need for it to change.  You might, for example, want to include a version number within it if there's a chance the user could be running different versions of your application concurrently and there's a need to distinguish between notifications from each version.
 
