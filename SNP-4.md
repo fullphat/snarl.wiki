@@ -23,8 +23,9 @@ A SNP 4 request comprises of a _header_, some _content_, and a _terminator_.  Ea
 ### Example Request
 
     SNP/4.0 NOTIFY
-    token: 000000-0000-0000-00000001
+    access_token: ace557-0c3n-4efe-00000001
     app-id: test.hello_world
+    event-id: helloevent
     title: SNP 4.0 demo
     text: Hello, world!
     icon: system-info
