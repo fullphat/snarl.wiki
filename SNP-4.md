@@ -8,7 +8,7 @@
 # Introduction
 SNP 4 adds authorisation and a slightly modified request format to SNP 3.  It continues to support subscriptions and notification forwarding, however removes the ability to issue multiple commands in a single request.
 
-> _This is a proposed specification only.  While we welcome contributions to SNP 4 in terms of suggestions and feedback, applications should not attempt to implement the SNP 4 protocol, except for testing purposes._
+> ![Warning](http://fullphat.net/docs/icons/warning.png) _This is a proposed specification only.  While we welcome contributions to SNP 4 in terms of suggestions and feedback, applications should not attempt to implement the SNP 4 protocol, except for testing purposes._
 
 # Overview
 
