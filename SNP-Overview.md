@@ -24,7 +24,7 @@ The client may choose to create a new socket for each request, or re-use an exis
 |Version|Details|
 |-------|-------|
 |[SNP 1](SNP-1)|The original version of the protocol. It is no longer in development and should be considered deprecated.  Any applications using SNP 1.x should be migrated to [SNP 2](SNP-2).|
-|[SNP 2](SNP-2)|SNP 2 is similar to SNP 1.x but uses a more traditional URL format for each request, making it a lot more accessible and readable.  A SNP 2 request begins with `snp://` and ends with a single `0x0D` (`CR`, `\r`) character.  SNP 2 is also extensible in that you can issue any (Snarl API) command using the protocol.  See (here) for more details.|
+|[SNP 2](SNP-2)|SNP 2 enhances SNP 1 by using a more traditional URL format for each request.  SNP 2 also allows for full access (with some limitations) to the raw Snarl API, making it largely future-proof.|
 |SNP 3|SNP 3 is the current preferred variation of SNP.  SNP 3 is a slightly more complex protocol from a formatting perspective, but does allow for more advanced features compared to SNP 2 such as subscribing to, and forwarding of, notifications.  Both SNP 2 and SNP 3 are still considered viable protocols.  Read more about SNP 3 here.|
 |SNP 4|SNP 4.0 is the next iteration of the protocol and is currently in development.|
 |[SNP/HTTP](SNP-HTTP-Developer-Guide)|This is a spin-off protocol designed for use with web-based applications.  There are three iterations of SNP/HTTP: v0, v1 and v2.|
