@@ -6,17 +6,14 @@
 1. [Security](security)
 
 # Introduction
-
 SNP 4 adds authorisation and a slightly modified request format to SNP 3.  It continues to support subscriptions and notification forwarding, however removes the ability to issue multiple commands in a single request.
 
 > _This is a proposed specification only.  While we welcome contributions to SNP 4 in terms of suggestions and feedback, applications should not attempt to implement the SNP 4 protocol, except for testing purposes._
-
 
 # Overview
 
 ## Port
 SNP 4 is not bound to any specific port.
-
 
 # Message Structure
 
@@ -83,10 +80,7 @@ The response terminator is always: `END` followed by a `CRLF` pair.
 ### Examples
 The following indicates a previous request was processed successfully.  The request included a single command which also completed successfully:
 
-    SNP/3.0 OK
-    command-notify: 0,Ok
-    command-bleh: 102,BadCommand
-    command-notify: 109,ArgMissing
+    SNP/4.0 OK
     sender: GANYMEDE
     timestamp: Sun, 31 Jul 2016 14:30:02 GMT
     time-local: Sun, 31 Jul 2016 15:30:02
@@ -98,7 +92,7 @@ The following indicates a previous request was processed successfully.  The requ
 
 Example failure response, in this case indicating no requests were actually supplied:
 
-    SNP/3.0 FAILED
+    SNP/4.0 FAILED
     error-code: 132
     error-name: NothingToDo
     sender: GANYMEDE
