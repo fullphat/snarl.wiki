@@ -21,6 +21,12 @@ The default port for SNP 3 is 5233 (earlier implementations used 9887).  SNP 3 i
 ## Request Structure
 A SNP 3 request comprises of a _header_, one or more _commands_, and a _terminator_.  Unlike earlier iterations of SNP, a SNP 3 request spans multiple lines and can be a variable number of lines (although, of course, the minimum is three).
 
+### Example Request
+
+    SNP/3.0\r\n
+    notify?title=Testing...&text=Hello, world!&icon=!system-info\r\n
+    END\r\n
+
 ### Header
 The header describes the nature of the request:
 
@@ -38,11 +44,6 @@ Each command is a standard Snarl API request, formatted in the traditional way, 
 
 The terminator is always: `END\r\n`
 
-### Example
-
-    SNP/3.0\r\n
-    notify?title=Testing...&text=Hello, world!&icon=!system-info\r\n
-    END\r\n
 
 ## Response Structure
 
