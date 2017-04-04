@@ -14,6 +14,19 @@
 
 ## Application Identifiers
 
+Each application that registers with Snarl must have a unique identifier.  The recommended way to create a suitable application identifier is to use reverse domain notation and include your company (or personal) name.  For example, if your company's domain is `acmeproducts.net` and your application is called "Hello, World!", then the application identifier would be:
+
+`net.acmeproducts.hello_world'
+
+Key points to note:
+
+* Do not include punctuation
+* Use only ASCII characters (codes 32-127)
+* Don't use spaces - use hyphens or underscores instead
+
+
+
+
 
 ## Callbacks
 
@@ -28,7 +41,7 @@ Applications can send notifications to Snarl by using a subscription and forward
 * Server accepts or rejects the request
 * Server then issues notifications as `forward` packets
 
-### Points to note
+Points to note:
 
 * The server may run on any valid TCP port
 * The client and server can be on the same or different hosts
