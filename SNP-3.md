@@ -43,11 +43,11 @@ A SNP 3 response is received by a client from Snarl and consists of a _header_, 
 
 The header, all content lines, and the terminator all end with a `CRLF` pair.  Unlike a SNP 3 request, a SNP 3 response follows a MIME style format with each line of content being a key/value pair separated with a colon and a space character.  There are currently three types of SNP 3 response:
 
-* Success
-* Failure
-* Callback
+* `success`
+* `failure`
+* `callback`
 
-Success and Failure responses are received immediately after a request has been processed by the server; Callback responses can be received at any time.
+`success` and `failure` responses are received immediately after a request has been processed by the server; `callback` responses can be received at any time.
 
 ### Header
 
