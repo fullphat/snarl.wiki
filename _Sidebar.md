@@ -8,7 +8,7 @@ SNP
 * [Overview](SNP-Overview)
 * [SNP 1](SNP-1)
 * [SNP 2](SNP-2)
-* SNP 3
+* [SNP 3](SNP-3)
 * SNP 4
 
 SNP/HTTP
