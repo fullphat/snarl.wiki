@@ -21,7 +21,7 @@ SNP 4 is not bound to any specific port.
 # Message Structure
 
 ## Request Structure
-A SNP 4 request comprises of a _header_, one or more _commands_, and a _terminator_.  Each line must end with a `CRLF` (`\r\n`) pair.
+A SNP 4 request comprises of a _header_, some _content_, and a _terminator_.  Each line must end with a `CRLF` (`\r\n`) pair.
 
 ### Example Request
 
@@ -36,24 +36,26 @@ A SNP 4 request comprises of a _header_, one or more _commands_, and a _terminat
 ### Header
 The header describes the nature of the request:
 
-`SNP/{version} [request_type [hash_type:key_hash.salt [cypher_type:key]]]\r\n`
+`SNP/{version} {request_type [hash_type:key_hash.salt [cypher_type:key]]}`
 
-`version` is always `3.0`
+`version` is always `4.0`
 
-`request_type` is optional in most cases, but can be either `NOTIFY` or `FORWARD`.  If the request type is omitted, it is assumed to be `NOTIFY`.  If the request uses encryption and/or authorisation, then `request_type` must be specified.
+`request_type` is required and can be any of the following:
 
-### Commands
-Each command is a standard Snarl API request, formatted in the traditional way, with a trailing `CRLF` pair.  For example:
+|`request_type`|Description|
+|--------------|-----------|
+|`AUTHORISE`|Authorises the client to send requests|
+|`REGISTER`|Registers an application|
+|`NOTIFY`|Creates a notification|
+|`FORWARD`|Indicates a forwarded notification|
 
-`notify?title=Hello, world!\r\n`
+### Content
+The request content varies depending on the request type.  For all requests other than `AUTHORISE`, the content must include the `access_token` returned by a successful `AUTHORISE` request.
 
 ### Terminator
-
-The terminator is always: `END\r\n`
-
+The terminator is always: `END` followed by a `CRLF`.
 
 ## Response Structure
-
 A SNP 3 response is received by a client from Snarl and consists of a _header_, zero or more lines of _content_, and a _terminator_.
 
 The header, all content lines, and the terminator all end with a `CRLF` pair.  Unlike a SNP 3 request, a SNP 3 response follows a MIME style format with each line of content being a key/value pair separated with a colon and a space character.  There are currently three types of SNP 3 response:
@@ -65,7 +67,6 @@ The header, all content lines, and the terminator all end with a `CRLF` pair.  U
 `success` and `failure` responses are received immediately after a request has been processed by the server; `callback` responses can be received at any time.
 
 ### Header
-
 The SNP 3 response header is as follows:
 
 `{id/version} {success=OK|FAILED|CALLBACK} [hash_type:hash]\r\n`
@@ -74,15 +75,12 @@ The SNP 3 response header is as follows:
 `success` indicates whether the previous request completed successfully or not, or whether this is a callback in response to the user taking some action on a previously generated notification.  It will either be `OK` (if the request completed), `FAILED` (if not), or `CALLBACK` – see Callbacks below for more details about the callback response.
 
 ### Content
-
 TBA
 
 ### Terminator
-
-The response terminator is always: `END\r\n`
+The response terminator is always: `END` followed by a `CRLF` pair.
 
 ### Examples
-
 The following indicates a previous request was processed successfully.  The request included a single command which also completed successfully:
 
     SNP/3.0 OK
@@ -164,7 +162,6 @@ Multiple notifications forwards should be grouped together into a single message
 SNP 3.0 also supports notification subscriptions.  A subscription is a formal request from a computer running Snarl to receive notifications sent to it from a remote computer.  The notifications will be sent as forwarded messages, however because this is a formal agreement between the two computers, they will be handled by Snarl, rather than as unsolicited notifications from an anonymous source.
 
 ### Examples
-
 Straightforward request:
 
     SNP/3.0
