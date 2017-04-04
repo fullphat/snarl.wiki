@@ -18,11 +18,11 @@ Each application that registers with Snarl must have a unique identifier.  The r
 
 There are certain limitations on what can be used to create application identifiers:
 
-* Do not include punctuation
-* Use only ASCII characters (codes 32-127)
-* Don't use spaces - use hyphens or underscores instead
+* Use only alphanumeric characters, underscores and hyphens
+* Avoid using characters outside of the 7 bit ASCII range
+* Don't use spaces
 
-For example: if your company's domain is `acmeproducts.net` and your application is called "Hello, World!", then the application identifier could be any of the following:
+For example: if your company's web domain is `acmeproducts.net` and your application is called "Hello, World!", then the application identifier could be any of the following:
 
 `net.acmeproducts.hello_world`  
 `net.acmeproducts.hello-world`  
