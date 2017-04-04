@@ -32,7 +32,8 @@ The header describes the nature of the request:
 
 `SNP/{version} [request_type [hash_type:key_hash.salt [cypher_type:key]]]\r\n`
 
-`version` is always `3.0`.  
+`version` is always `3.0`
+
 `request_type` is optional in most cases, but can be either `NOTIFY` or `FORWARD`.  If the request type is omitted, it is assumed to be `NOTIFY`.  If the request uses encryption and/or authorisation, then `request_type` must be specified.
 
 ### Commands
