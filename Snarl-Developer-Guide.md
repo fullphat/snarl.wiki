@@ -14,7 +14,9 @@
 
 ## Application Identifiers
 
-Each application that registers with Snarl must have a unique identifier.  The recommended way to create a suitable application identifier is to use reverse domain notation and include your company (or personal) name.  For example, if your company's domain is `acmeproducts.net` and your application is called "Hello, World!", then the application identifier would be:
+Each application that registers with Snarl must have a unique identifier.  The recommended way to create a suitable application identifier is to use reverse domain notation and include your company (or personal) name to ensure the identifier is suitably unique.
+
+For example, if your company's domain is `acmeproducts.net` and your application is called "Hello, World!", then the application identifier would be:
 
 `net.acmeproducts.hello_world'
 
