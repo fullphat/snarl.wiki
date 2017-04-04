@@ -23,7 +23,7 @@
 
 Applications can send notifications to Snarl by using a subscription and forwarding mechanism.  The general steps are:
 
-* Client connects to notification server (this can be a remote or local computer)
+* Client connects to notification server
 * Client issues a `subscribe` request
 * Server accepts or rejects the request
 * Server then issues notifications as `forward` packets
@@ -31,8 +31,10 @@ Applications can send notifications to Snarl by using a subscription and forward
 ### Points to note
 
 * The server may run on any valid TCP port
+* The client and server can be on the same or different hosts
 * The transport/protocol used must support subscriptions
 * The server may reject the `subscribe` request, in which case the client should fail gracefully
+* Subscriptions are considered to be between computers, not applications
 * There is no need for the server to register with Snarl; a successful `subscribe` is sufficient
 * Both client and server must deal with the other ending the connection unexpectedly
 
