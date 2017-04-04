@@ -1,9 +1,9 @@
-[Introduction](introduction)
-[Overview](overview)
-[Message Structure](message-structure)
-[Callbacks](callbacks)
-[Forwarding and Subscribing](forwarding-and-subscribing)
-[Security](security)
+1. [Introduction](introduction)
+1. [Overview](overview)
+1. [Message Structure](message-structure)
+1. [Callbacks](callbacks)
+1. [Forwarding and Subscribing](forwarding-and-subscribing)
+1. [Security](security)
 
 # Introduction
 
