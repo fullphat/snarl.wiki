@@ -62,7 +62,7 @@ An `event` object describes a single event class.  These are typically used when
 |---------|----|-----------|
 |`action`|String|The "When..." action description to display when this event class is used in a rule|
 |`app-id`|String|The application identifier this event class relates to|
-|`defaults`|`defaults` Object|A `defaults` object containing notification defaults to use when applicable|
+|`defaults`|Object|A `defaults` object containing notification defaults to use when applicable|
 |`event-id`|String|The internal identifier of the event class|
 |`name`|String|The name of the event class as presented to the end user|
 
