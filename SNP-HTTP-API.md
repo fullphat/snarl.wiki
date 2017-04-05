@@ -195,9 +195,11 @@ A `Notifications` object contains an array of `Notification` objects.
 
 
 ## `Success`
-A successful request returns a single `success` object.  This object will contain content relevant to the function that was called.
+A successful request returns a single `success` object.  This object will contain content relevant to the function that was called.  Note that the object will _always_ be present, but may be empty.
 
 ### Example
+
+Success with `id` integer 528:
 
     {
       "success": {
@@ -205,9 +207,11 @@ A successful request returns a single `success` object.  This object will contai
       }
     }
 
+Success, but nothing to return:
 
-
-
+    {
+      "success": {}
+    }
 
 
 # Endpoints
@@ -351,8 +355,6 @@ If authentication was successful, you’ll get a [`success` object](#success) re
 
 
 
-
-
 ## `/events`
 Manages notification event classes.
 
@@ -381,8 +383,7 @@ Possible reasons for failure include:
 `x`
 
     {
-      "success": {
-      }
+      "success": {}
     }
 
 
@@ -393,16 +394,16 @@ Returns the events associated with registration `{app-id}`.
 
 |Name|Description|
 |----|-----------|
-|`a`|A.|
+|`app-id`|The application identifier to retrieve information on.|
 
 #### Optional Arguments
 None.
 
 #### Response
-N.
+If the information was retrieved a [`success`](#success) object with an [`application`](#application) object included.  If an error occurs, a [`failed`](#failed) object will be returned.
 
 Possible reasons for failure include:
-* N
+* The specified application wasn't registered using the provided `access_token`.
 
 #### Example
 
@@ -422,7 +423,8 @@ Removes the event with `{event-id}` from registration `{app-id}`.
 
 |Name|Description|
 |----|-----------|
-|`a`|A.|
+|`app-id`|The application identifier to retrieve information on.|
+|`event-id`|The event identifier to retrieve information on.|
 
 #### Optional Arguments
 None.
