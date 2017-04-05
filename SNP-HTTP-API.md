@@ -357,22 +357,24 @@ If authentication was successful, you’ll get a [`success` object](#success) re
 Manages notification event classes.
 
 ### `POST` `/events`
-Add an event, or updates it if it already exists.
+Adds one or more events.  If a particular event exists, it will be updated with any new information provided.
 
 #### Required Arguments
 
 |Name|Description|
 |----|-----------|
-|`a`|A.|
+|`events`|A completed [`events`](#events) object containing the event classes to add or update.|
 
 #### Optional Arguments
 None.
 
 #### Response
-N.
+An empty [`success`](#success) object if all the event classes were added successfully.  If an error occurs, a [`failed`](#failed) object will be returned.  Note that any classes that were added will remain, but processing of further events will stop.
 
 Possible reasons for failure include:
-* N
+* The application isn't registered
+* The `access_token` provided isn't valid
+* An `event` object is invalid
 
 #### Example
 
@@ -380,7 +382,6 @@ Possible reasons for failure include:
 
     {
       "success": {
-        "app-id": "my app"
       }
     }
 
