@@ -1,4 +1,4 @@
-
+> ![Warning](http://fullphat.net/docs/icons/warning.png) _This is provisional documentation.  Applications should not attempt to implement any features listed in this document, other than for development or testing purposes._
 
 # Subscriptions
 SNP/HTTP v2 supports the ability to subscribe to notifications from Snarl, or any other server that supports SNP/HTTP v2.  The concept of subscribing to notifications is detailed in the (main Snarl Developer Guide) but, in summary, an application can act as a source of notifications and other applications can subscribe to receive notifications from it.
@@ -16,7 +16,6 @@ SNP/HTTP v2 supports subscribing using the `/subscriptions` endpoint.  The follo
 When subscribing, you must provide a URL that subsequent notifications will be sent to.  This URL should be supplied in the `forward-to` argument.  SNP/HTTP v2 servers will then `POST` the content of any forwarded notifications to this URL.
 
 # Forwarding
-
 
 
 
