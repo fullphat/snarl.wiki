@@ -56,6 +56,7 @@ Typically all responses will either contain a `success` object or a `failed` obj
 
 
 ## `event`
+An `event` object describes a single event class.  These are typically used when calling `POST` `/events` to add one or more events to an application registration.
 
 |Parameter|Type|Description|
 |---------|----|-----------|
@@ -66,11 +67,11 @@ Typically all responses will either contain a `success` object or a `failed` obj
 |`defaults`|`defaults` Object|A `defaults` object containing notification defaults to use when applicable|
 
 ## `events`
+An `events` object describes one or more event classes.  This object is passed to `POST` `/events` when adding events to an application registration.
 
 |Parameter|Type|Description|
 |---------|----|-----------|
 |`events`|Array|Array of [`event`](#event) Objects|
-
 
 ## `failed`
 A failed request returns a single `failed` object containing the following parameters:
