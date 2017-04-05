@@ -359,13 +359,88 @@ Manages notification event classes.
 ### `POST` `/events`
 Add an event, or updates it if it already exists.
 
+#### Required Arguments
+
+|Name|Description|
+|----|-----------|
+|`a`|A.|
+
+#### Optional Arguments
+None.
+
+#### Response
+N.
+
+Possible reasons for failure include:
+* N
+
+#### Example
+
+`x`
+
+    {
+      "success": {
+        "app-id": "my app"
+      }
+    }
+
+
 ### `GET` `/events/{app-id}`
 Returns the events associated with registration `{app-id}`.
+
+#### Required Arguments
+
+|Name|Description|
+|----|-----------|
+|`a`|A.|
+
+#### Optional Arguments
+None.
+
+#### Response
+N.
+
+Possible reasons for failure include:
+* N
+
+#### Example
+
+`x`
+
+    {
+      "success": {
+        "app-id": "my app"
+      }
+    }
 
 
 ### `DELETE` `/events/{app-id}/{event-id}`
 Removes the event with `{event-id}` from registration `{app-id}`.
 
+#### Required Arguments
+
+|Name|Description|
+|----|-----------|
+|`a`|A.|
+
+#### Optional Arguments
+None.
+
+#### Response
+N.
+
+Possible reasons for failure include:
+* N
+
+#### Example
+
+`x`
+
+    {
+      "success": {
+        "app-id": "my app"
+      }
+    }
 
 
 
@@ -410,8 +485,60 @@ Creates a new notification.
 ### `GET` `/notifications/{guid}`
 Returns information about a previously created notification
 
+#### Required Arguments
+
+|Name|Description|
+|----|-----------|
+|`a`|A.|
+
+#### Optional Arguments
+None.
+
+#### Response
+N.
+
+Possible reasons for failure include:
+* N
+
+#### Example
+
+`x`
+
+    {
+      "success": {
+        "app-id": "my app"
+      }
+    }
+
+
 ### `DELETE` `/notifications/{guid}`
 Removes a notification from the screen
+
+#### Required Arguments
+
+|Name|Description|
+|----|-----------|
+|`a`|A.|
+
+#### Optional Arguments
+None.
+
+#### Response
+N.
+
+Possible reasons for failure include:
+* N
+
+#### Example
+
+`x`
+
+    {
+      "success": {
+        "app-id": "my app"
+      }
+    }
+
 
 ## `/info`
 This endpoint provides information about Snarl itself.
@@ -419,8 +546,11 @@ This endpoint provides information about Snarl itself.
 ### `GET` `/info/version`
 Returns Snarl version information.
 
-#### Example
-`curl http://host:4444/v2/info/version?access_token=nnnn`
+#### Required Arguments
+None.
+
+#### Optional Arguments
+None.
 
 #### Response
 So long as Snarl is running, the following will be returned:
@@ -432,7 +562,8 @@ So long as Snarl is running, the following will be returned:
 |`release_number`|String|The release of Snarl as a string|
 |`snp_http_version`|String|The maximum version of SNP/HTTP supported by the running instance of Snarl|
 
-Example response:
+#### Example
+`curl http://host:4444/v2/info/version?access_token=00000001`
 
     {
       "success": {
