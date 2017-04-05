@@ -260,7 +260,7 @@ Possible reasons for failure include:
 
 #### Example
 
-`curl http://ninja:4444/v2/apps?access_token=00000000-0000-0000-0000-000000000001 -d "{ 'app-id': 'myapp',  'title': 'My App' }"`
+`curl http://ninja:4444/v2/apps?access_token=00000001 -d "{ 'app-id': 'myapp',  'title': 'My App' }"`
 
     {
       "success": {
@@ -292,7 +292,7 @@ Possible reasons for failure include:
 
 #### Example
 
-`curl -X DELETE http://ninja:4444/v2/apps/myapp?access_token=00000000-0000-0000-0000-000000000001`
+`curl -X DELETE http://ninja:4444/v2/apps/myapp?access_token=00000001`
 
     {
       "success": {
@@ -323,7 +323,7 @@ If the request fails, you’ll get a (`failed`) response with suitable error inf
 Returns information about a previously registered application
 
 #### Example
-`curl http://ninja:4444/v2/apps/myapp?access_token=00000000-0000-0000-0000-000000000001`
+`curl http://ninja:4444/v2/apps/myapp?access_token=00000001`
 
 #### Response
 If the application is registered, you’ll get a [`success`](#success) response that contains an [`application`](#application) object which describes the application.  If the application wasn’t registered successfully, you’ll get a (`failed`) response with suitable error information.  Possible reasons for failure include:
