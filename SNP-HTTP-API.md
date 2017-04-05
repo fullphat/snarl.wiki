@@ -217,7 +217,7 @@ The following endpoints are currently defined:
 | ------------- |-------------|
 | [`/apps`](#apps)|Manages application registrations|
 | [`/authorise`](#authorise)|Generates an `access_token` that allows access to the rest of the API|
-| [`/events`](#events)| Manages application event creations and deletions|
+| [`/events`](#events-1)| Manages application event creations and deletions|
 | [`/notifications`](#notifications)|Manages notifications|
 | [`/info`](#info)|Returns information about the running instance of Snarl|
 
