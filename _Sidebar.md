@@ -13,5 +13,6 @@ SNP
 
 SNP/HTTP
 * [Developer Guide](SNP-HTTP-Developer-Guide)  
-* [API Reference](https://github.com/fullphat/snarl/wiki/SNP-HTTP-API)
+* [API Reference](SNP-HTTP-API)
+* [Advanced Topics](SNP-HTTP-Advanced-Topics)
 * Previous versions
