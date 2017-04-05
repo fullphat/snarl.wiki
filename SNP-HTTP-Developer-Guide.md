@@ -40,7 +40,7 @@ We're talking to Snarl running on `localhost` and on port 8080.  See (here) for 
 
 Now the housekeeping is done, the first step is to authorise ourselves.  We do this with:
 
-`>curl http://localhost:8080/v2/authorise`
+**`curl http://localhost:8080/v2/authorise`**
 
 And Snarl responds with:
 
@@ -52,7 +52,7 @@ And Snarl responds with:
 
 This returns our all-important access token, which we need to use to talk to the other SNP/HTTP endpoints.  We can now generate a notification:
 
-`>curl http://localhost:8080/v2/notifications?access_token=3fd94a8e-3add-48ec-ac29-649c9a2576a4 -d "{ 'title': 'Hello, world!' }"`
+**`curl http://localhost:8080/v2/notifications?access_token=3fd94a8e-3add-48ec-ac29-649c9a2576a4 -d "{ 'title': 'Hello, world!' }"`**
 
 You can see we've used the access token in the URL, and we've made a HTTP `POST` request (using the `-d` switch) with the following JSON:
 
@@ -74,7 +74,7 @@ And the following appears on screen:
 
 This generates probably one of the most simplest notifications you can create, but it shows just how easy it is to talk to Snarl.  Let's really crank things up a notch and change the icon:
 
-`>curl http://localhost:8080/v2/notifications?access_token=3fd94a8e-3add-48ec-ac29-649c9a2576a4 -d "{ 'title': 'Hello, world!', 'icon': '!misc-hammer' }"`
+**`curl http://localhost:8080/v2/notifications?access_token=3fd94a8e-3add-48ec-ac29-649c9a2576a4 -d "{ 'title': 'Hello, world!', 'icon': '!misc-hammer' }"`**
 
 Gives us this back from Snarl:
 
@@ -98,7 +98,7 @@ All calls to SNP/HTTP v2 must use a valid access token.  You can obtain an acces
 
 ### Example
 
-`curl http://host:4444/v2/authorise`
+**`curl http://host:4444/v2/authorise`**
 
 You do not need to supply any further information.  Assuming Snarl is running, you should receive the following response:
 
