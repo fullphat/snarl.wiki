@@ -228,9 +228,8 @@ This endpoint manages application registrations.  Your application can register 
 |------|--------|-----------|
 |`POST`|[`/apps`](#post-apps)|Registers an application|
 |`DELETE`|[`/apps/{app-id}`](#delete-apps)|Unregisters an application|
-|`GET`|[`/apps`](#get-apps)|Returns a list of all applications registered with the `access_token`|
-|`GET`|[`/apps/{app-id}`](#notifications)|Returns information about a particular application|
-
+|`GET`|[`/apps`](#get-apps)|Returns an [`applications`](#applications) object that lists all apps registered with the supplied `access_token`|
+|`GET`|[`/apps/{app-id}`](#notifications)|Returns an [`application`](#application) which contains information about the specified application|
 
 
 ### `POST` `/apps`
