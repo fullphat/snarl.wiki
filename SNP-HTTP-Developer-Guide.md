@@ -15,7 +15,7 @@ Most applications will use an existing wrapper library in the language of your c
 
 There's no easier way to get started than by using Curl, so let's dive straight in and get Snarl to display a notification:
 
-`>curl http://localhost:8080/v2/authorise`
+**`curl http://localhost:8080/v2/authorise`**
 
     {
       "success": {
@@ -24,7 +24,7 @@ There's no easier way to get started than by using Curl, so let's dive straight 
     }
 
 
-`>curl http://localhost:8080/v2/notifications?access_token=3fd94a8e-3add-48ec-ac29-649c9a2576a4 -d "{ 'title': 'Hello, world!' }"`
+**`curl http://localhost:8080/v2/notifications?access_token=3fd94a8e-3add-48ec-ac29-649c9a2576a4 -d "{ 'title': 'Hello, world!' }"`**
 
     {
       "success": {
