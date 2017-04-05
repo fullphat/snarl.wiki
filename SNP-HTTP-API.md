@@ -38,7 +38,9 @@ Typically all responses will either contain a `success` object or a `failed` obj
 |Object|Description|
 |------|-----------|
 |[`application`](#application)|Describes a particular application registration|
-|[`applications`](#applications)|Contains a list of [`application `](#application) objects
+|[`applications`](#applications)|Contains an array of [`application`](#application) objects
+|[`event`](#event)|Describes a single event class|
+|[`events`](#events)|Contains an array of [`event`](#event) objects
 |[`failed`](#failed)|General failure response|
 |[`notification`](#notification)|Describes a particular notification|
 |[`notifications`](#notifications)|Contains a list of [`notification`](#notification) objects
@@ -53,6 +55,21 @@ Typically all responses will either contain a `success` object or a `failed` obj
 ## `applications`
 
 
+## `event`
+
+|Parameter|Type|Description|
+|---------|----|-----------|
+|`app-id`|String|The application identifier this event class relates to|
+|`event-id`|String|The internal identifier of the event class|
+|`name`|String|The name of the event class as presented to the end user|
+|`action`|String|The "When..." action description to display when this event class is used in a rule|
+|`defaults`|`defaults` Object|A `defaults` object containing notification defaults to use when applicable|
+
+## `events`
+
+|Parameter|Type|Description|
+|---------|----|-----------|
+|`events`|Array|Array of [`event`](#event) Objects|
 
 
 ## `failed`
