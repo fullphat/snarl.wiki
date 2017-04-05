@@ -16,7 +16,7 @@ The base URI for SNP/HTTP V2 is `/v2`.  So, if Snarl is running on host `ninja`,
 ### Arguments
 With the exception of `/authorise`, every request must include an `access_token` as an argument within the URL query.  For example:
 
-`GET` `http://ninja:4444/v2/notifications?access_token=00000000-0000-0000-0000-000000000001`
+`GET` `http://ninja:4444/v2/notifications?access_token=00000001`
 
 ### Headers
 All `POST` requests must set `Content-Type` to `application/json`.  Other than that, no specific headers are required.
@@ -76,11 +76,11 @@ An `events` object describes one or more event classes.  This object is passed t
 ## `failed`
 A failed request returns a single `failed` object containing the following parameters:
 
-|Item|Description|
-|---------|---------|
-|`error_number`|the error code as an integer|
-|`error_text`|the error as human-readable text|
-|`hint`|further explanation of what went wrong|
+|Item|Type|Description|
+|----|----|-----------|
+|`error_number`|Int|the error code as an integer|
+|`error_text`|String|the error as human-readable text|
+|`hint`|String|further explanation of what went wrong|
 
 ### Example
 
