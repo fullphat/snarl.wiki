@@ -357,7 +357,15 @@ If authentication was successful, you’ll get a [`success` object](#success) re
 
 
 ## `/events`
-Manages notification event classes.
+Manages notification event classes.  The following functions are defined:
+
+|Method|Function|Description|
+|------|--------|-----------|
+|`POST`|[`/events`](#post-events)|Adds one or more events to an application|
+|`DELETE`|[`/events/{app-id}/{event-id}`](#delete-events)|Removes a specific event class from an application|
+|`DELETE`|[`/events/{app-id}`](#delete-events)|Removes all events from the specified application|
+|`GET`|[`/events/{app-id}`](#get-events)|Returns an [`events`](#events) object which contains details of the event classes assigned to the specified application|
+
 
 ### `POST` `/events`
 Adds one or more events.  If a particular event exists, it will be updated with any new information provided.
