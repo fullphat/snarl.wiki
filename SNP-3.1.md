@@ -23,24 +23,25 @@ SNP 3.1 adds a number of improvements to SNP 3.0 while maintaining several of th
 
 
 # Overview
+## Communication Cycle
+A SNP 3.1 conversation is held between a _client_ and a _server_ with the client initiating the request, and the server responding to the request appropriately.  The process is as follows:
+
+1. Client opens a connection to the server
+1. Client issues a request
+1. Server takes action and issues an appropriate response
+1. Client either closes the connection or repeats step 2
+
+The client and server may be on the same physical machine, or they may be on different machines.  If a client wishes to send a request and then close, it _must_ wait until it has received the response from the server, even if it does not plan to do anything with it.
+
+Callbacks _may_ be received on the port used by the client to issue the requests, however this is not recommended as it requires more complex logic within the client to distinguish between an expected response and an out-of-cycle callback message.  The recommendation is for the client application to create a separate listening socket and pass the port number of that socket when creating notifications.  This then allows the client to run a tight send/receive message loop.
 
 ## Port
-
 SNP 3.1 is not bound to any specific port.
 
 
 # Message Structure
-
 ## Request Structure
 A SNP 3.1 request comprises of a _header_, one or more lines of _content_, and a _terminator_.  Unlike earlier iterations of SNP, a SNP 3.1 request spans multiple lines and can be a variable number of lines (although, of course, the minimum is three).
-
-### Example Request
-
-    SNP/3.1 NOTIFY
-    title: Testing...
-    text: Hello, world!
-    icon: !system-info
-    END
 
 ### Header
 The header describes the nature of the request:
@@ -51,7 +52,6 @@ The header describes the nature of the request:
 
 `action` must be specified, and can be `NOTIFY`, `REGISTER`, `SUBSCRIBE` or `FORWARD`.
 
-
 ### Content
 Each line of content is formatted in the same way as an HTTP request header with a trailing `CRLF` pair.  That is, each line of content being a key/value pair separated with a colon and a space character.  For example:
 
@@ -61,6 +61,13 @@ Each line of content is formatted in the same way as an HTTP request header with
 
 The terminator is always: `END\r\n`
 
+### Example Request
+
+    SNP/3.1 NOTIFY
+    title: Testing...
+    text: Hello, world!
+    icon: !system-info
+    END
 
 ## Response Structure
 
