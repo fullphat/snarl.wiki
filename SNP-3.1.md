@@ -44,7 +44,7 @@ All content should be encoded as UTF-8.
 # Message Structure
 
 ## Request Structure
-A SNP 3.1 request comprises of a _header_, one or more lines of _content_, and a _terminator_.  Like SNP 3.0, a SNP 3.1 request spans multiple lines and can be a variable number of lines (although, of course, the minimum is three).  Each line must end with a **`CRLF`**.
+A SNP 3.1 request comprises of a _header_, one or more lines of _content_, and a _terminator_.  Like SNP 3.0, a SNP 3.1 request spans multiple lines and can be a variable number of lines (although, of course, the minimum is three).  Each line, including the terminator, must end with a **`CRLF`**.
 
 ### Header
 The header describes the nature of the request:
@@ -77,10 +77,10 @@ The terminator is always: `END`
 ## Response Structure
 A SNP 3.1 response is received by a client from Snarl and consists of a _header_, zero or more lines of _content_, and a _terminator_.  Each line, including the terminator, ends with a **`CRLF`**.
 
-There are currently two types of SNP 3 response: `SUCCESS` and `FAILED`.
+There are currently two types of response: `SUCCESS` and `FAILED`.
 
 ### Header
-The SNP 3 response header is as follows:
+The response header is as follows:
 
 `{id/version} {status} [hash_type:hash]`
 
