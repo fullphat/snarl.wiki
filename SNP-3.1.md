@@ -38,19 +38,24 @@ The client and server may be on the same physical machine, or they may be on dif
 ## Port
 SNP 3.1 is not bound to any specific port.
 
+## Encoding
+All content should be encoded as UTF-8.
 
 # Message Structure
+
 ## Request Structure
-A SNP 3.1 request comprises of a _header_, one or more lines of _content_, and a _terminator_.  Unlike earlier iterations of SNP, a SNP 3.1 request spans multiple lines and can be a variable number of lines (although, of course, the minimum is three).
+A SNP 3.1 request comprises of a _header_, one or more lines of _content_, and a _terminator_.  Like SNP 3.0, a SNP 3.1 request spans multiple lines and can be a variable number of lines (although, of course, the minimum is three).  Each line must end with a **`CRLF`**.
 
 ### Header
 The header describes the nature of the request:
 
-`SNP/{version} {action} [auth_type:key_hash.salt [encryption_type:key]]]\r\n`
+`SNP/{version} {action} [auth_type:key_hash.salt [encryption_type:key]]`
 
 `version` is always `3.1`
 
 `action` must be specified, and can be `NOTIFY`, `REGISTER`, `SUBSCRIBE` or `FORWARD`.
+
+`auth_type` and `encryption_type` are optional and define the authorisation and encryption types (if used) respectively.  See the [security](security) section for more details.
 
 ### Content
 Each line of content is formatted in the same way as an HTTP request header with a trailing `CRLF` pair.  That is, each line of content being a key/value pair separated with a colon and a space character.  For example:
@@ -223,5 +228,4 @@ A cryptographically secure 8 to 32 byte array encoded as ASCII hexadecimal used 
     source: SecureBot
     text:Hello, world!
     END
-
 
