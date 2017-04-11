@@ -9,7 +9,7 @@ SNP
 * [SNP 1](SNP-1)
 * [SNP 2](SNP-2)
 * [SNP 3](SNP-3)
-* [SNP 3.1](SNP-31)
+* [SNP 3.1](SNP-3.1)
 
 SNP/HTTP
 * [Developer Guide](SNP-HTTP-Developer-Guide)  
