@@ -165,6 +165,18 @@ The server will use the client's IP address to help identify the source of the f
     icon: !system-info
     END
 
+### Limitations
+Unlike standard notifications, forwarded notifications may be sent to a server without prior registration of the source application.  While this may seem to be a way to circumnavigate registering an application, developers should be aware of limitations around forwarded notifications:
+
+* Forwarded notifications are handled by the Snarl built-in `ForwardedNotification` event class.  This may be disabled by the end user to prevent any client from forwarding notifications;
+
+* The listener used by the client to transmit the forwarded notification to Snarl may be configured to reject forwarded notifications;
+
+* The listener used by the client to transmit the forwarded notification to Snarl may be configured to require authorisation before accepting the message;
+
+* Forwarded notifications displayed by Snarl receive a specific badge icon and application icon which cannot be changed by the client application (although the notification icon itself can).
+
+
 ## Subscribing
 
 SNP 3.0 also supports notification subscriptions.  A subscription is a formal request from a computer running Snarl to receive notifications sent to it from a remote computer.  The notifications will be sent as forwarded messages, however because this is a formal agreement between the two computers, they will be handled by Snarl, rather than as unsolicited notifications from an anonymous source.
