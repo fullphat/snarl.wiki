@@ -219,7 +219,9 @@ A cryptographically secure 8 to 32 byte array encoded as ASCII hexadecimal used 
 
 ### Example
 
-SNP/3.1 FORWARD MD5:123456789ABCDEF.9876543210\r\n
-source: SecureBot
-text:Hello, world!
-END
+    SNP/3.1 FORWARD MD5:123456789ABCDEF.9876543210\r\n
+    source: SecureBot
+    text:Hello, world!
+    END
+
+
