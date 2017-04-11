@@ -55,7 +55,7 @@ The header describes the nature of the request:
 
 `action` must be specified, and can be `NOTIFY`, `REGISTER`, `SUBSCRIBE` or `FORWARD`.
 
-`auth_type` and `encryption_type` are optional and define the authorisation and encryption types (if used) respectively.  See the [security](security) section for more details.
+`auth_type` and `encryption_type` are optional and define the authorisation and encryption types (if used) respectively.  See the [security](#security) section for more details.
 
 ### Content
 Each line of content is formatted in the same way as an HTTP request header with a trailing `CRLF` pair.  That is, each line of content being a key/value pair separated with a colon and a space character.  For example:
