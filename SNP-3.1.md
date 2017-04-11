@@ -68,40 +68,35 @@ The terminator is always: `END`
 
 ### Example Request
 
-    SNP/3.1 NOTIFY**CRLF**
+    SNP/3.1 NOTIFY
     title: Testing...
     text: Hello, world!
     icon: !system-info
     END
 
 ## Response Structure
+A SNP 3.1 response is received by a client from Snarl and consists of a _header_, zero or more lines of _content_, and a _terminator_.  Each line, including the terminator, ends with a **`CRLF`**.
 
-A SNP 3 response is received by a client from Snarl and consists of a _header_, zero or more lines of _content_, and a _terminator_.
-
-The header, all content lines, and the terminator all end with a `CRLF` pair.  Unlike a SNP 3 request, a SNP 3 response follows a MIME style format with each line of content being a key/value pair separated with a colon and a space character.  There are currently three types of SNP 3 response:
-
-* `success`
-* `failure`
-* `callback`
-
-`success` and `failure` responses are received immediately after a request has been processed by the server; `callback` responses can be received at any time.
+There are currently two types of SNP 3 response: `SUCCESS` and `FAILED`.
 
 ### Header
-
 The SNP 3 response header is as follows:
 
-`{id/version} {success=OK|FAILED|CALLBACK} [hash_type:hash]\r\n`
+`{id/version} {status} [hash_type:hash]`
 
-`id/version` is always `SNP/3.0`
-`success` indicates whether the previous request completed successfully or not, or whether this is a callback in response to the user taking some action on a previously generated notification.  It will either be `OK` (if the request completed), `FAILED` (if not), or `CALLBACK` – see Callbacks below for more details about the callback response.
+`id/version` is always `SNP/3.1`
+
+`status` indicates whether the previous request completed successfully or not and will either be `OK` or `FAILED`.
 
 ### Content
+An `OK` response will contain...
 
-TBA
+A `FAILED` response will contain...
+
+
 
 ### Terminator
-
-The response terminator is always: `END\r\n`
+The response terminator is always: `END`
 
 ### Examples
 
