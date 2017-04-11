@@ -1,9 +1,9 @@
-1. [Introduction](introduction)
-1. [Overview](overview)
-1. [Message Structure](message-structure)
-1. [Callbacks](callbacks)
-1. [Forwarding and Subscribing](forwarding-and-subscribing)
-1. [Security](security)
+1. [Introduction](#introduction)
+1. [Overview](#overview)
+1. [Message Structure](#message-structure)
+1. [Callbacks](#callbacks)
+1. [Forwarding and Subscribing](#forwarding-and-subscribing)
+1. [Security](#security)
 
 # Introduction
 
@@ -145,7 +145,7 @@ The following callback message indicates that a notification was closed by the e
 ## Forwarding
 SNP 3.1 supports the concept of forwarded notifications.  A forwarded notification will have originated from somewhere other than the instance of Snarl that is displaying it, however to all intents and purposes, it will appear no different to the end user.
 
-Forwards are asynchronous in nature and therefore can arrive at any time.  Forwards must _not_ be acknowledged by the receiving client.
+> Forwards are asynchronous in nature and therefore can arrive at any time.  Forwards must _not_ be acknowledged by the receiving client.
 
 ### Message Format
 A forwarded message is similar to a standard NOTIFY request, with the following differences:
