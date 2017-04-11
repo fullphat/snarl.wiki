@@ -102,37 +102,20 @@ The response terminator is always: `END\r\n`
 
 The following indicates a previous request was processed successfully.  The request included a single command which also completed successfully:
 
-    SNP/3.0 OK
-    command-notify: 0,Ok
-    command-bleh: 102,BadCommand
-    command-notify: 109,ArgMissing
-    sender: GANYMEDE
-    timestamp: Sun, 31 Jul 2016 14:30:02 GMT
-    time-local: Sun, 31 Jul 2016 15:30:02
-    platform: Windows
-    platform-version: 6.1.7601
-    agent: Snarl 5.0
-    agent-version: 47
+    SNP/3.1 OK
     END
 
 Example failure response, in this case indicating no requests were actually supplied:
 
-    SNP/3.0 FAILED
+    SNP/3.1 FAILED
     error-code: 132
     error-name: NothingToDo
-    sender: GANYMEDE
-    timestamp: Sun, 07 Aug 2016 08:20:56 GMT
-    time-local: Sun, 7 Aug 2016 09:20:56
-    platform: Windows
-    platform-version: 6.1.7601
-    agent: Snarl 5.0
-    agent-version: 47
     END
 
 # Callbacks
-Snarl will send a callback to an application when the user takes some action on a notification, or the notification disappears without any user interaction.  Callbacks take the form of a standard response message, with additional information included that explains the nature of the callback, and to help the receiving application identify the notification the callback refers to.
+Snarl will send a callback message to a client when the user takes some action on a notification, or the notification disappears without any user interaction and a callback has been requested.  Callbacks take the form of a standard response message with additional information included that explains the nature of the callback, and to help the receiving application identify the notification to which the callback refers.
 
-Callbacks are asynchronous in nature and therefore can arrive at any time.  Callbacks do not need to be acknowledged by the receiving application.
+Callbacks are asynchronous in nature and therefore can arrive at any time.  Callbacks must _not_ be acknowledged by the receiving client.
 
 ## Notes
 
@@ -159,21 +142,27 @@ The following callback message indicates that a notification was closed by the e
     END
 
 # Forwarding and Subscribing
-
 ## Forwarding
-SNP 3.0 supports the concept of forwarded notifications.  A forwarded notification will have originated from somewhere other than the instance of Snarl that is displaying it, however to all intents and purposes, it will appear no different to the end user.
+SNP 3.1 supports the concept of forwarded notifications.  A forwarded notification will have originated from somewhere other than the instance of Snarl that is displaying it, however to all intents and purposes, it will appear no different to the end user.
+
+Forwards are asynchronous in nature and therefore can arrive at any time.  Forwards must _not_ be acknowledged by the receiving client.
 
 ### Message Format
-A forwarded message is similar to a standard request, however the descriptor is required and must be set to `FORWARD`.  A forwarded message may contain any number of notify requests (note that only notify requests are allowed, other requests may be ignored or cause the entire message to be rejected).  The receiving machine will use the sending machine’s IP address to identify the source of the forwarded message.
+A forwarded message is similar to a standard NOTIFY request, with the following differences:
 
-Multiple notifications forwards should be grouped together into a single message, rather than sent as multiple messages, as this is a more efficient use of the protocol.
+* The header action must be `FORWARD`;
+* It must include a `source:` parameter in the request content;
+* It must not include `app-id:` or `event-id` parameters;
+
+The server will use the client's IP address to help identify the source of the forwarded message.
 
 ### Example
 
-    SNP/3.0 FORWARD
-    notify?title=Daily Notice&text=The fire alarm will be tested at 11am&icon=!system-info&priority=0
-    notify?title=Message of the Day&text=Today is bring-your-pet-to-work day!&priority=0
-    notify?title=Project Update&text=Building 806 has been earmarked for demolition W/C 12 Dec&priority=0
+    SNP/3.1 FORWARD
+    source: My App
+    title: Daily Notice
+    text: The fire alarm will be tested at 11am today
+    icon: !system-info
     END
 
 ## Subscribing
@@ -199,27 +188,26 @@ Subscribe using authorisation:
 ## Authentication
 Authentication can be applied such that the sender of any message and the receiver of the message share a common secret – specifically a password – that isn’t communicated directly between the two.
 
-To authenticate a message, the header must contain a valid descriptor, authentication algorithm and associated key hash and salt.  The header therefore looks thus:
+To authenticate a message, the header must contain a valid authentication algorithm and associated key hash and salt.  The header therefore looks thus:
 
-`SNP/3.0 [FORWARD|NOTIFY] <algorithm:key_hash.salt>`
+`SNP/3.1 {action} {algorithm:key_hash.salt}`
 
-Algorithm
-
+### Algorithm
 Defines the algorithm used to create the key hash. Supported algorithms are:
 
-MD5
-SHA512
-SHA256
-Key Hash
+* MD5
+* SHA512
+* SHA256
 
+### Key Hash
 TBC – a hash of the key basis created by hashing the password and salt.
 
-Salt
+### Salt
+A cryptographically secure 8 to 32 byte array encoded as ASCII hexadecimal used to generate the key hash.
 
-A cryptographically secure 8-32 byte array encoded as ASCII hexadecimal used to generate the key hash.
+### Example
 
-Example
-
-SNP/3.0 FORWARD MD5:123456789ABCDEF.9876543210\r\n
-notify?text=Hello, world!\r\n
-END\r\n
+SNP/3.1 FORWARD MD5:123456789ABCDEF.9876543210\r\n
+source: SecureBot
+text:Hello, world!
+END
