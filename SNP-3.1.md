@@ -58,17 +58,17 @@ The header describes the nature of the request:
 `auth_type` and `encryption_type` are optional and define the authorisation and encryption types (if used) respectively.  See the [security](#security) section for more details.
 
 ### Content
-Each line of content is formatted in the same way as an HTTP request header with a trailing `CRLF` pair.  That is, each line of content being a key/value pair separated with a colon and a space character.  For example:
+Each line of content is formatted as a key/value pair separated with a colon and a space character:
 
-`title: Hello, world!\r\n`
+    title: Hello, world!
+    text: Hello, world!
 
 ### Terminator
-
-The terminator is always: `END\r\n`
+The terminator is always: `END`
 
 ### Example Request
 
-    SNP/3.1 NOTIFY
+    SNP/3.1 NOTIFY**CRLF**
     title: Testing...
     text: Hello, world!
     icon: !system-info
@@ -228,4 +228,3 @@ A cryptographically secure 8 to 32 byte array encoded as ASCII hexadecimal used 
     source: SecureBot
     text:Hello, world!
     END
-
