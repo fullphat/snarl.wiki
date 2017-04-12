@@ -89,15 +89,18 @@ The response header is as follows:
 `status` indicates whether the previous request completed successfully or not and will either be `OK` or `FAILED`.
 
 ### Content
-An `OK` response will contain...
+An `OK` response may contain additional information, however this will be relevant to the request the response pertains to.  Note that servers may include additional information in the form of `x-` header entries.  Servers should not return `data-` entries however. 
 
-A `FAILED` response will contain...
+A `FAILED` response will contain the following parameters:
 
 |Name|Requirement|Description|
 |----|-----------|-----------|
-|error-number|Mandatory|The Snarl status code of the error as a positive integer|
-|error-name|Mandatory|The Snarl status code as a string|
-|reason|Mandatory|Further context or supporting information explaining the error.  Must be included, but may be blank|
+|`error-number`|Mandatory|The Snarl status code of the error as a positive integer|
+|`error-name`|Mandatory|The Snarl status code as a string|
+|`reason`|Mandatory|Further context or supporting information explaining the error.  Must be included, but may be blank|
+
+Note that servers may include additional information in the form of `x-` header entries.  Servers should not return `data-` entries however. 
+
 
 ### Terminator
 The response terminator is always: `END`
@@ -115,8 +118,6 @@ Example failure response, in this case indicating the requested application isn'
     error-name: NotRegistered
     reason:
     END
-
-Note that servers may include additional information in the form of `x-` header entries.  Servers should not return `data-` entries however. 
 
 # Callbacks
 Snarl will send a callback message to a client when the user takes some action on a notification, or the notification disappears without any user interaction and a callback has been requested.  Callbacks take the form of a standard response message with additional information included that explains the nature of the callback, and to help the receiving application identify the notification to which the callback refers.
