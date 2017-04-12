@@ -93,24 +93,30 @@ An `OK` response will contain...
 
 A `FAILED` response will contain...
 
-
+|Name|Requirement|Description|
+|----|-----------|-----------|
+|error-number|Mandatory|The Snarl status code of the error as a positive integer|
+|error-name|Mandatory|The Snarl status code as a string|
+|reason|Mandatory|Further context or supporting information explaining the error.  Must be included, but may be blank|
 
 ### Terminator
 The response terminator is always: `END`
 
 ### Examples
-
-The following indicates a previous request was processed successfully.  The request included a single command which also completed successfully:
+The following indicates a previous request was processed successfully, and there is no further information to supply:
 
     SNP/3.1 OK
     END
 
-Example failure response, in this case indicating no requests were actually supplied:
+Example failure response, in this case indicating the requested application isn't registered:
 
     SNP/3.1 FAILED
-    error-code: 132
-    error-name: NothingToDo
+    error-number: 202
+    error-name: NotRegistered
+    reason:
     END
+
+Note that servers may include additional information in the form of `x-` header entries.  Servers should not return `data-` entries however. 
 
 # Callbacks
 Snarl will send a callback message to a client when the user takes some action on a notification, or the notification disappears without any user interaction and a callback has been requested.  Callbacks take the form of a standard response message with additional information included that explains the nature of the callback, and to help the receiving application identify the notification to which the callback refers.
