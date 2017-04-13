@@ -70,7 +70,7 @@ If successful, Snarl will forward any notifications it displays to port 5000 on 
     icon: clock.png
     END
 
-## Worked example
+## Worked Example
 
 To test this out, try the following:
 
@@ -94,8 +94,7 @@ To test this out, try the following:
     END
     ]
 
-* You should see the following appear in the netcat Command Prompt window:
-  
+You should see the following appear in the netcat Command Prompt window:
 
     SNP/3.1 FORWARD
     source:
