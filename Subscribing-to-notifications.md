@@ -87,7 +87,6 @@ To test this out, try the following:
 * Generate a notification using SNP31send:
 
 **`SNP31send.exe . 8521 -N -t "Hello, world!"`**
-
     [
     SNP/3.1 OK
     guid: e30e0d1f-18e1-4d21-b5a5-e11186f83370
