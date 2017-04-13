@@ -2,7 +2,7 @@
 
 This document provides guidance on how to subscribe to notifications using either of the SNP 3.1 or SNP/HTTP (v2) Snarl transports.  Both of these transports are included in Snarl 5.0 Beta 2 (or later).
 
-Earlier versions of these transports can support subscriptions, however there are some limitations and complexities to be aware of.  It is recommended that you use only SNP 3.1 or SNP/HTTP v2 for subscriptions.
+> Earlier versions of these transports can support subscriptions, however there are some limitations and complexities to be aware of.  It is recommended that you use only SNP 3.1 or SNP/HTTP v2 for subscriptions.
 
 ## Re-cap
 
