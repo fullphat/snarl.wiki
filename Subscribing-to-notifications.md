@@ -23,11 +23,11 @@ This can be particularly useful if the client wants to act only as the initiator
     password: password
     END
 
-This could be issued by [SNP31send](https://sourceforge.net/projects/snarlwin/files/Extras/snp31send/) or (pySNP31send) as follows:
+This could be issued by [SNP31send](https://sourceforge.net/projects/snarlwin/files/Extras/snp31send/) or [pySNP31send](https://sourceforge.net/projects/snarlwin/files/Extras/pySNP31send/) as follows:
 
 **`SNP31send.exe snarlserver 8521 -S -f "http://myserver:4444/some/custom/path" -w password`**
 
-From this point on, Snarl will forward any notifications it displays to `http://myserver:4444/some/custom/path` as an HTTP `POST` request.  The URL could equally be an external address, or one that uses TLS (SSL).
+From this point on, Snarl will forward any notifications it displays to `http://myserver:4444/some/custom/path` as an HTTP `POST` request.  The URL could equally be to a Internet resource, and/or one that uses TLS (SSL).
 
 An example forwarded request would appear as follows:
 
@@ -55,7 +55,7 @@ This can be useful for simple application which do not (or cannot) implement a w
     password: password
     END
 
-Which could be issued by [SNP31send](https://sourceforge.net/projects/snarlwin/files/Extras/snp31send/) or pySNP31send as follows:
+Which could be issued by SNP31send or pySNP31send as follows:
 
 **`SNP31send.exe snarlserver 8521 -S -r 5000 -w password`**
 
@@ -80,11 +80,11 @@ To test this out, try the following:
 
 **`nc -L -p 5000`**
 
-* On the same computer, open another Command Prompt window and run [SNP31send](https://sourceforge.net/projects/snarlwin/files/Extras/snp31send/) to subscribe to notifications:
+* On the same computer, open another Command Prompt window and run **SNP31send** to subscribe to notifications:
 
 **`SNP31send.exe . 8521 -S -r 5000 -w password`**
 
-* Generate a notification using SNP31send:
+* Generate a notification using **SNP31send**:
 
 **`SNP31send.exe . 8521 -N -t "Hello, world!"`**
 
@@ -104,4 +104,3 @@ You should see the following appear in the netcat Command Prompt window:
     END
 
 END
-
