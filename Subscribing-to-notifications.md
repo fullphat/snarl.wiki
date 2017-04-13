@@ -4,11 +4,11 @@ This document provides guidance on how to subscribe to notifications using eithe
 
 Earlier versions of these transports can support subscriptions, however there are some limitations and complexities to be aware of.  It is recommended that you use only SNP 3.1 or SNP/HTTP v2 for subscriptions.
 
-## Subscription Re-cap
+## Subscription Re-Cap
 
-A subscription is a request from a client to receive notifications from a server.  The client subscribes by issuing a subscribe request, and the server accepts or rejects the request.  If the request is accepted, the client should expect to start receiving notifications immediately.
+A subscription is a request from a client to receive notifications from a server.  The client subscribes by issuing a `subscribe` request, which the server either accepts or rejects.  If the request is accepted, the client should expect to start receiving notifications immediately.
 
-Notifications will be sent to the destination supplied by the client as FORWARD messages.  The nature and format of these messages will be specific to the transport used.  The client should not attempt to acknowledge receipt of the forwarded notification, other than whatever the underlying protocol provides.
+Notifications will be sent to the destination supplied by the client as `FORWARD` messages.  The nature and format of these messages will be specific to the transport used.  The client should not attempt to acknowledge receipt of the forwarded notification, other than what is required by the underlying protocol.
 
 # Using SNP 3.1
 
