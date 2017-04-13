@@ -223,7 +223,7 @@ Request which asks for notifications to be sent to `http://mysever:4444/bucket/`
 
 ## Unsubscribing
 
-If the client no longer wants to receive notifications, it should unsubscribe.  It can do this by issuing an UNSUBSCRIBE request from the same IP address that was used for the initial subscription.  It must also include the password that was used in the initial subscription.
+If the client no longer wants to receive notifications, it should unsubscribe.  It can do this by issuing an `UNSUBSCRIBE` request from the same IP address that was used for the initial subscription.  It must also include the password that was used in the initial subscription.
 
 Once a client is unsubscribed, it may resubscribe using either the same or a different password.
 
