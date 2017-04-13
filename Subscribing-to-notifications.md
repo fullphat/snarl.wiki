@@ -4,7 +4,7 @@ This document provides guidance on how to subscribe to notifications using eithe
 
 Earlier versions of these transports can support subscriptions, however there are some limitations and complexities to be aware of.  It is recommended that you use only SNP 3.1 or SNP/HTTP v2 for subscriptions.
 
-## Subscription Re-Cap
+## Subscription re-cap
 
 A subscription is a request from a client to receive notifications from a server.  The client subscribes by issuing a `subscribe` request, which the server either accepts or rejects.  If the request is accepted, the client should expect to start receiving notifications immediately.
 
@@ -12,7 +12,7 @@ Notifications will be sent to the destination supplied by the client as `FORWARD
 
 # Using SNP 3.1
 
-SNP 3.1 allows for notifications to be either forwarded to a specific URL as HTTP POST requests, or to a particular port on the machine that issued the subscription request.
+SNP 3.1 allows for notifications to be either forwarded to a specific URL as HTTP `POST` requests, or to a particular port on the machine that issued the subscription request.
 
 ## Forwarding to a URL
 
@@ -61,13 +61,47 @@ Which could be issued by [SNP31send](https://sourceforge.net/projects/snarlwin/f
 
 > Note that, although the receiver of the notifications must be on the same computer as the client issuing the request, Snarl can be on a different computer (in this case `snarlserver` on port 8521).
 
+If successful, Snarl will forward any notifications it displays to port 5000 on the machine that originated the request.  An example forwarded request would appear as follows:
+
+    SNP/3.1 FORWARD
+    source:
+    title: It's now 1pm
+    text: Thu, 13 Apr 2017
+    icon: clock.png
+    END
+
+## Worked example
+
+To test this out, try the following:
+
+* Make sure Snarl is running and listening for SNP 3.1 on port 8521
+
+* On the same computer, open a Command Prompt window and run [netcat](https://eternallybored.org/misc/netcat/) to listen on port 5000:
+
+**`nc -L -p 5000`**
+
+* On the same computer, open another Command Prompt window and run [SNP31send](https://sourceforge.net/projects/snarlwin/files/Extras/snp31send/) to subscribe to notifications:
+
+**`SNP31send.exe . 8521 -S -r 5000 -w password`**
+
+* Generate a notification using SNP31send:
+
+**`SNP31send.exe . 8521 -N -t "Hello, world!"`**
+
+    [
+    SNP/3.1 OK
+    guid: e30e0d1f-18e1-4d21-b5a5-e11186f83370
+    END
+    ]
+
+* You should see the following appear in the netcat Command Prompt window:
+
+    SNP/3.1 FORWARD
+    source:
+    title: Hello, world!
+    text:
+    icon: unknown-app.png
+    END
 
 
 
-
-
-
-
-
-
-Using SNP 3.1
