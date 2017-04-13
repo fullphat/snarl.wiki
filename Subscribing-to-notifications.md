@@ -96,7 +96,6 @@ To test this out, try the following:
 
 * You should see the following appear in the netcat Command Prompt window:
 
-
     SNP/3.1 FORWARD
     source:
     title: Hello, world!
@@ -104,5 +103,5 @@ To test this out, try the following:
     icon: unknown-app.png
     END
 
-
+END
 
