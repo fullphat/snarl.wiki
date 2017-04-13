@@ -186,11 +186,11 @@ Unlike standard notifications, forwarded notifications may be sent to a server w
 
 ## Subscribing
 
-SNP 3.1 also supports subscriptions.  A subscription is a request sent by a client to a server where the client asks to receive notifications from the server.  The notifications will be sent as forwarded messages, rather than traditional notifications.
+A subscription is a request sent by a client to a server where the client asks to receive notifications from the server.  The notifications will be sent as forwarded messages, rather than traditional notifications.
 
-A subscription can take two forms: notifications can be forwarded to a URL as an HTTP `POST` request, or they can be sent as an SNP 3.1 `FORWARD` message to a port on the same computer as the client.
+Subscriptions can take two forms: notifications can be forwarded to a URL as an HTTP `POST` request, or they can be sent as an SNP 3.1 `FORWARD` message to a port on the same computer as the client.
 
-Subscriptions must also include a password/secret to protect the subscription.  This can be any suitable string of any number of characters.  The password is passed in the `password:` parameter.
+Subscriptions must also include a password to protect the subscription.  This can be any suitable string of any number of characters.  The password is passed in the `password:` parameter.
 
 The server may require authentication - if so, the authentication details must be included in the request header in the normal way.  See the [Security](security) section for further information.
 
@@ -219,6 +219,18 @@ Request which asks for notifications to be sent to `http://mysever:4444/bucket/`
     SNP/3.1 SUBSCRIBE
     password: drowssap
     forward-to: http://mysever:4444/bucket/
+    END
+
+## Unsubscribing
+
+If the client no longer wants to receive notifications, it should unsubscribe.  It can do this by issuing an UNSUBSCRIBE request from the same IP address that was used for the initial subscription.  It must also include the password that was used in the initial subscription.
+
+Once a client is unsubscribed, it may resubscribe using either the same or a different password.
+
+### Example
+
+    SNP/3.1 UNSUBSCRIBE
+    password: drowssap
     END
 
 # Security
