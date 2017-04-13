@@ -186,20 +186,39 @@ Unlike standard notifications, forwarded notifications may be sent to a server w
 
 ## Subscribing
 
-SNP 3.0 also supports notification subscriptions.  A subscription is a formal request from a computer running Snarl to receive notifications sent to it from a remote computer.  The notifications will be sent as forwarded messages, however because this is a formal agreement between the two computers, they will be handled by Snarl, rather than as unsolicited notifications from an anonymous source.
+SNP 3.1 also supports subscriptions.  A subscription is a request sent by a client to a server where the client asks to receive notifications from the server.  The notifications will be sent as forwarded messages, rather than traditional notifications.
+
+A subscription can take two forms: notifications can be forwarded to a URL as an HTTP `POST` request, or they can be sent as an SNP 3.1 `FORWARD` message to a port on the same computer as the client.
+
+Subscriptions must also include a password/secret to protect the subscription.  This can be any suitable string of any number of characters.  The password is passed in the `password:` parameter.
+
+The server may require authentication - if so, the authentication details must be included in the request header in the normal way.  See the [Security](security) section for further information.
+
+> Note: subscription servers _should_ handle both types of forwarding, however they are not obligated to do so.  When sending a `SUBSCRIBE` request, the client _must_ check the returned status to ensure the server accepted the request.
+
+See [this guide](Subscribing-to-notifications) for more detail - and a worked example - on subscriptions.
 
 ### Examples
 
-Straightforward request:
+Straightforward request which asks for notifications to be sent to port 5000:
 
-    SNP/3.0
-    subscribe
+    SNP/3.1 SUBSCRIBE
+    password: drowssap
+    reply-port: 5000
     END
 
-Subscribe using authorisation:
+Same, but using authentication:
 
-    SNP/3.0 NOTIFY MD5:ABCDEF1234.9876543210
-    subscribe
+    SNP/3.1 SUBSCRIBE MD5:ABCDEF1234.9876543210
+    password: drowssap
+    reply-port: 5000
+    END
+
+Request which asks for notifications to be sent to `http://mysever:4444/bucket/`:
+
+    SNP/3.1 SUBSCRIBE
+    password: drowssap
+    forward-to: http://mysever:4444/bucket/
     END
 
 # Security
