@@ -95,13 +95,14 @@ To test this out, try the following:
     ]
 
 * You should see the following appear in the netcat Command Prompt window:
+  
 
-`SNP/3.1 FORWARD`
-`source:`
-`title: Hello, world!`
-`text:`
-`icon: unknown-app.png`
-`END`
+    SNP/3.1 FORWARD
+    source:
+    title: Hello, world!
+    text:
+    icon: unknown-app.png
+    END
 
 END
 
