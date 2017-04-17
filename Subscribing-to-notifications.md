@@ -8,7 +8,7 @@ This document provides guidance on how to subscribe to notifications using eithe
 
 A subscription is a request from a client to receive notifications from a server.  The client subscribes by issuing a `subscribe` request, which the server either accepts or rejects.  If the request is accepted, the client should expect to start receiving notifications immediately.
 
-Notifications will be sent to the destination supplied by the client as `FORWARD` messages.  The nature and format of these messages will be specific to the transport used.  The client should not attempt to acknowledge receipt of the forwarded notification, other than what is required by the underlying protocol.
+Notifications will be sent to the destination supplied by the client as `FORWARD` messages.  The nature and format of these messages will be specific to the transport used, however the client must always acknowledge receipt of the forwarded notification, and may choose to reply with a suitable [failure response](SNP-3.1#failed-response) if appropriate.
 
 # Using SNP 3.1
 
