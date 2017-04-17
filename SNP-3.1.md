@@ -4,8 +4,8 @@
    i. [Requests](#request-structure)  
    ii. [Responses](#response-structure)
 4. [Callbacks](#callbacks)
-5. [Forwarding and Subscribing](#forwarding-and-subscribing)
-   i. [Forwarding](#Forwarding)
+5. [Forwarding and Subscribing](#forwarding-and-subscribing)  
+   i. [Forwarding](#Forwarding)  
    ii. [Subscribing](#Subscribing)
 6. [Security](#security)
 
