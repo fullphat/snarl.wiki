@@ -55,7 +55,7 @@ The header describes the nature of the request:
 
 `action` must be specified, and can be `NOTIFY`, `REGISTER`, `SUBSCRIBE` or `FORWARD`.
 
-`auth_type` and `encryption_type` are optional and define the authorisation and encryption types (if used) respectively.  See the [security](#security) section for more details.
+`auth_type` and `encryption_type` are optional and define the authorisation and encryption types respectively.  See the [security](#security) section for more details.
 
 ### Content
 Each line of content is formatted as a key/value pair separated with a colon and a space character:
@@ -275,3 +275,13 @@ The cryptographically secure salt byte array used to generate the key hash.  Lik
     source: SecureBot
     text:Hello, world!
     END
+
+## Encryption
+
+
+To authenticate a message, the header must contain a valid authentication algorithm and associated key hash and salt plus a valid encryption algorithm and initialisation value (iv).  The header therefore looks thus:
+
+`SNP/3.1 {action} {hash_algorithm}:{key_hash}.{salt} {encryption_algorithm}:{iv}`
+
+
+
