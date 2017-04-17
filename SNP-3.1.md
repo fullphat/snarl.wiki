@@ -103,7 +103,7 @@ A `FAILED` response will contain the following parameters:
 
 |Name|Requirement|Description|
 |----|-----------|-----------|
-|`error—number`|Mandatory|The Snarl status code of the error as a positive integer|
+|`error&#8209;number`|Mandatory|The Snarl status code of the error as a positive integer|
 |`error-name`|Mandatory|The Snarl status code as a string|
 |`reason`|Mandatory|Further context or supporting information explaining the error.  Must be included, but may be blank|
 
