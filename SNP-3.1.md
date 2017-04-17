@@ -152,7 +152,7 @@ The following callback message indicates that a notification was closed by the e
 ## Forwarding
 SNP 3.1 supports the concept of forwarded notifications.  A forwarded notification will have originated from somewhere other than the instance of Snarl that is displaying it, however to all intents and purposes, it will appear no different to the end user.
 
-> Forwards are asynchronous in nature and therefore can arrive at any time.  Forwards must _not_ be acknowledged by the receiving client.
+Forwards _must_ be acknowledged by the receiving client and the sender _should_ review the returned status code and act on it (for example, stop forwarding notifications if an error is returned).
 
 ### Message Format
 A forwarded message is similar to a standard NOTIFY request, with the following differences:
