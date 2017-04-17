@@ -1,11 +1,11 @@
 1. [Introduction](#introduction)
-1. [Overview](#overview)
-1. [Message Structure](#message-structure)  
+2. [Overview](#overview)
+3. [Message Structure](#message-structure)  
   1. [Requests](#request-structure)  
   2. [Responses](#response-structure)
-1. [Callbacks](#callbacks)
-1. [Forwarding and Subscribing](#forwarding-and-subscribing)
-1. [Security](#security)
+4. [Callbacks](#callbacks)
+5. [Forwarding and Subscribing](#forwarding-and-subscribing)
+6. [Security](#security)
 
 # Introduction
 
