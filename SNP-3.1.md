@@ -267,11 +267,11 @@ This is the hash of the result of hashing the password with a cryptographically 
 * The _key hash_ is then produced by computing the hash of the key (using the same hashing algorithm) and hex-encoding as a string
 
 ### Salt
-A cryptographically secure 8 to 32 byte array encoded as hexadecimal used to generate the key hash.
+The cryptographically secure salt byte array used to generate the key hash.  Like the key hash, this should be encoded as a hexadecimal string.
 
 ### Example
 
-    SNP/3.1 FORWARD MD5:123456789ABCDEF.9876543210\r\n
+    SNP/3.1 FORWARD MD5:123456789ABCDEF.CA53559F21004566\r\n
     source: SecureBot
     text:Hello, world!
     END
