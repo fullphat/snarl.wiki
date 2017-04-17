@@ -53,7 +53,7 @@ The header describes the nature of the request:
 
 `version` is always `3.1`
 
-`action` must be specified, and can be `NOTIFY`, `REGISTER`, `SUBSCRIBE` or `FORWARD`.
+`action` must be specified, and can be `FORWARD`, `NOTIFY`, `REGISTER`, `SUBSCRIBE` or `UNSUBSCRIBE`.
 
 `auth_type` and `encryption_type` are optional and define the authorisation and encryption types respectively.  See the [security](#security) section for more details.
 
@@ -90,16 +90,30 @@ The response header is as follows:
 |`encryption_type`|The encryption algorithm used to secure the message content if encryption was used|
 
 ### Content
+There are currently four types of response: `CALLBACK`, `FAILED`, `GOODBYE` and `SUCCESS`:
 
-There are currently two types of response: `SUCCESS` and `FAILED`:
+#### Callback Response
+See [callbacks](Callbacks) for more details.
+
+#### Goodbye Response
+Sent by a subscription server when it is closing.  This can be used to notify subscribers that they should no longer expect to received forwarded notifications.  The subscriber is free to attempt to reconnect (as the server may be restarting), but should wait a short period of time (at least 30 seconds) before doing so.
+
+> TBC: Response should include the `UID` of the subscription.
+
+    SNP/3.1 GOODBYE
+    uid: some_uid
+    END
 
 #### Success Response
+An success response may contain additional information, however this will be relevant to the request the response pertains to.  Note that servers may include additional information in the form of `x-` header entries.  Servers should not return `data-` entries however.
 
-An success response may contain additional information, however this will be relevant to the request the response pertains to.  Note that servers may include additional information in the form of `x-` header entries.  Servers should not return `data-` entries however. 
+    SNP/3.1 SUCCESS
+    data-example: some data here
+    data-value: 23
+    END
 
 #### Failed Response
-
-A `FAILED` response will contain the following parameters:
+A `FAILED` response indicates the request could not be processed by the server for some reason.  The response will contain the following parameters, and may contain additional information:
 
 |Name|Requirement|Description|
 |----|-----------|-----------|
@@ -107,7 +121,7 @@ A `FAILED` response will contain the following parameters:
 |`error-name`|Mandatory|The Snarl status code as a string|
 |`reason`|Mandatory|Further context or supporting information explaining the error.  Must be included, but may be blank|
 
-Note that servers may include additional information in the form of `x-` header entries.  Servers should not return `data-` entries however. 
+> Note that servers may include additional information in the form of `x-` header entries.  Servers _must not_ return `data-` entries however. 
 
 
 ### Terminator
@@ -282,6 +296,4 @@ The cryptographically secure salt byte array used to generate the key hash.  Lik
 To authenticate a message, the header must contain a valid authentication algorithm and associated key hash and salt plus a valid encryption algorithm and initialisation value (iv).  The header therefore looks thus:
 
 `SNP/3.1 {action} {hash_algorithm}:{key_hash}.{salt} {encryption_algorithm}:{iv}`
-
-
 
