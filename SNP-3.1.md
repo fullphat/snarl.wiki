@@ -86,18 +86,15 @@ The response header is as follows:
 
 |Item|Description|
 |----|-----------|
-|`id/version`|Returns the highest version of the protocol supported.  Always `SNP/3.1`|
-|`response_type`|Indicates whether the previous request completed successfully or not.  Either `SUCCESS` or `FAILED` respectively|
-|`hash_type`|The hashing algorithm used to generate the key hash if authentication was used|
-|`encryption_type`|The encryption algorithm used to secure the message content if encryption was used|
+|`id/version`|Returns the highest version of the protocol supported.  Always `SNP/3.1`.|
+|`response_type`|Indicates the response type.  There are currently four types of response: `CALLBACK`, `FAILED`, `GOODBYE` and `SUCCESS`.|
+|`hash_type`|The hashing algorithm used to generate the key hash if authentication was used.|
+|`encryption_type`|The encryption algorithm used to secure the message content if encryption was used.|
 
-### Content
-There are currently four types of response: `CALLBACK`, `FAILED`, `GOODBYE` and `SUCCESS`:
-
-#### Callback Response
+### Callback Response
 See [callbacks](Callbacks) for more details.
 
-#### Goodbye Response
+### Goodbye Response
 Sent by a subscription server when it is closing.  This can be used to notify subscribers that they should no longer expect to received forwarded notifications.  The subscriber is free to attempt to reconnect (as the server may be restarting), but should wait a short period of time (at least 30 seconds) before doing so.
 
 > TBC: Response should include the `UID` of the subscription.
@@ -106,15 +103,22 @@ Sent by a subscription server when it is closing.  This can be used to notify su
     uid: some_uid
     END
 
-#### Success Response
+### Success Response
 An success response may contain additional information, however this will be relevant to the request the response pertains to.  Note that servers may include additional information in the form of `x-` header entries.  Servers should not return `data-` entries however.
+
+Example returning some data:
 
     SNP/3.1 SUCCESS
     data-example: some data here
     data-value: 23
     END
 
-#### Failed Response
+Example returning no extra data:
+
+    SNP/3.1 OK
+    END
+
+### Failed Response
 A `FAILED` response indicates the request could not be processed by the server for some reason.  The response will contain the following parameters, and may contain additional information:
 
 |Name|Requirement|Description|
@@ -125,23 +129,16 @@ A `FAILED` response indicates the request could not be processed by the server f
 
 > Note that servers may include additional information in the form of `x-` header entries.  Servers _must not_ return `data-` entries however. 
 
-
-### Terminator
-The response terminator is always: `END`
-
-### Examples
-The following indicates a previous request was processed successfully, and there is no further information to supply:
-
-    SNP/3.1 OK
-    END
-
-Example failure response, in this case indicating the requested application isn't registered:
-
     SNP/3.1 FAILED
     error-number: 202
     error-name: NotRegistered
     reason:
     END
+
+### Terminator
+The response terminator is always: `END`
+
+
 
 # Callbacks
 Snarl will send a callback message to a client when the user takes some action on a notification, or the notification disappears without any user interaction and a callback has been requested.  Callbacks take the form of a standard response message with additional information included that explains the nature of the callback, and to help the receiving application identify the notification to which the callback refers.
@@ -298,4 +295,3 @@ The cryptographically secure salt byte array used to generate the key hash.  Lik
 To authenticate a message, the header must contain a valid authentication algorithm and associated key hash and salt plus a valid encryption algorithm and initialisation value (iv).  The header therefore looks thus:
 
 `SNP/3.1 {action} {hash_algorithm}:{key_hash}.{salt} {encryption_algorithm}:{iv}`
-
