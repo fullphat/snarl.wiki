@@ -16,3 +16,6 @@ SNP/HTTP
 * [API Reference](SNP-HTTP-API)
 * [Advanced Topics](SNP-HTTP-Advanced-Topics)
 * Previous versions
+
+Tutorials
+* [Subscribing to notifications](Subscribing-to-notifications)
