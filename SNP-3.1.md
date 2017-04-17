@@ -55,7 +55,13 @@ The header describes the nature of the request:
 
 `version` is always `3.1`
 
-`action` must be specified, and can be `FORWARD`, `NOTIFY`, `REGISTER`, `SUBSCRIBE` or `UNSUBSCRIBE`.
+`action` must be specified, and can be one of:
+
+* `FORWARD`
+* `NOTIFY`
+* `REGISTER`
+* `SUBSCRIBE`
+* `UNSUBSCRIBE`.
 
 `auth_type` and `encryption_type` are optional and define the authorisation and encryption types respectively.  See the [security](#security) section for more details.
 
