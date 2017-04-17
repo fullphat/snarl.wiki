@@ -77,19 +77,27 @@ The terminator is always: `END`
 ## Response Structure
 A SNP 3.1 response is received by a client from Snarl and consists of a _header_, zero or more lines of _content_, and a _terminator_.  Each line, including the terminator, ends with a **`CRLF`**.
 
-There are currently two types of response: `SUCCESS` and `FAILED`.
-
 ### Header
 The response header is as follows:
 
-`{id/version} {status} [hash_type:hash]`
+`{id/version} {response_type} [hash_type:key_hash.salt [encryption_type:iv_value]]`
 
-`id/version` is always `SNP/3.1`
-
-`status` indicates whether the previous request completed successfully or not and will either be `OK` or `FAILED`.
+|Item|Description|
+|----|-----------|
+|`id/version`|Returns the highest version of the protocol supported.  Always `SNP/3.1`|
+|`response_type`|Indicates whether the previous request completed successfully or not.  Either `SUCCESS` or `FAILED` respectively|
+|`hash_type`|The hashing algorithm used to generate the key hash if authentication was used|
+|`encryption_type`|The encryption algorithm used to secure the message content if encryption was used|
 
 ### Content
-An `OK` response may contain additional information, however this will be relevant to the request the response pertains to.  Note that servers may include additional information in the form of `x-` header entries.  Servers should not return `data-` entries however. 
+
+There are currently two types of response: `SUCCESS` and `FAILED`:
+
+#### Success Response
+
+An success response may contain additional information, however this will be relevant to the request the response pertains to.  Note that servers may include additional information in the form of `x-` header entries.  Servers should not return `data-` entries however. 
+
+#### Failed Response
 
 A `FAILED` response will contain the following parameters:
 
