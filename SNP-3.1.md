@@ -51,7 +51,7 @@ A SNP 3.1 request comprises of a _header_, one or more lines of _content_, and a
 ### Header
 The header describes the nature of the request:
 
-`SNP/{version} {action} [auth_type:key_hash.salt [encryption_type:key]]`
+**`SNP/{version} {action} [auth_type:key_hash.salt [encryption_type:iv]]`**
 
 `version` is always `3.1`
 
