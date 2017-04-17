@@ -5,6 +5,8 @@
    ii. [Responses](#response-structure)
 4. [Callbacks](#callbacks)
 5. [Forwarding and Subscribing](#forwarding-and-subscribing)
+   i. [Forwarding](#Forwarding)
+   ii. [Subscribing](#Subscribing)
 6. [Security](#security)
 
 # Introduction
@@ -22,7 +24,6 @@ SNP 3.1 adds a number of improvements to SNP 3.0 while maintaining several of th
 * **Flexibility:** callbacks may be directed to a separate port created specifically for receiving out-of-cycle messages, or POSTed to a URL;
 
 * **More descriptive errors:** in addition to returning the code and name of the error that occurred, SNP 3.1 also defines a further parameter that allows the server to return more context around why the error occurred.
-
 
 # Overview
 ## Communication Cycle
@@ -66,7 +67,7 @@ The header describes the nature of the request:
 `auth_type` and `encryption_type` are optional and define the authorisation and encryption types respectively.  See the [security](#security) section for more details.
 
 ### Content
-Each line of content is formatted as a key/value pair separated with a colon and a space character:
+Each line of content is formatted in a similar way to MIME and HTTP headers, as a key/value pair separated with a colon and a space character:
 
     title: Hello, world!
     text: Hello, world!
@@ -298,6 +299,10 @@ The cryptographically secure salt byte array used to generate the key hash.  Lik
 ## Encryption
 
 
-To authenticate a message, the header must contain a valid authentication algorithm and associated key hash and salt plus a valid encryption algorithm and initialisation value (iv).  The header therefore looks thus:
+To encrypt a message, the header must contain a valid authentication algorithm and associated key hash and salt plus a valid encryption algorithm and initialisation value (iv).  The header therefore looks thus:
 
 `SNP/3.1 {action} {hash_algorithm}:{key_hash}.{salt} {encryption_algorithm}:{iv}`
+
+The encrypted message still has a header and terminating line, however the content is encrypted into a byte array which is then encoded as a hexadecimal string.
+
+
