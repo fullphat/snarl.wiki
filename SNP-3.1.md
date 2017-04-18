@@ -214,11 +214,11 @@ Unlike standard notifications, forwarded notifications may be sent to a server w
 
 ## Subscribing
 
-A subscription is a request sent by a client to a server where the client asks to receive notifications from the server.  The notifications will be sent as forwarded messages, rather than traditional notifications.
+A subscription is a request from a client to a server where the client asks to receive notifications from the server.  The notifications will be sent as forwarded messages, rather than traditional notifications.  The client can request all notifications, or only certain notifications, however the server ultimately decides which notifications it will forward.
 
 Subscriptions can take two forms: notifications can be forwarded to a URL as an HTTP `POST` request, or they can be sent as an SNP 3.1 `FORWARD` message to a port on the same computer as the client.
 
-Subscriptions must also include a password to protect the subscription.  This can be any suitable string of any number of characters.  The password is passed in the `password:` parameter.
+Subscriptions must include a unique identifier (uid) which is used when unsubscribing and should also be sent by the server when it needs to issue a `GOODBYE` response.  The uid should be a string of alphanumeric characters (a [GUID](https://msdn.microsoft.com/en-us/library/system.guid(v=vs.110).aspx) is a good example).  The uid is passed in the `uid:` parameter.
 
 The server may require authentication - if so, the authentication details must be included in the request header in the normal way.  See the [Security](security) section for further information.
 
