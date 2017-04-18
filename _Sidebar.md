@@ -3,6 +3,7 @@ Snarl Developer Docs
 * [Developer Guide](Snarl-Developer-Guide)
 * [Snarl API Reference](Snarl-API-Reference)
 * [Notification Guidelines](Notification-Guidelines)
+* [Services API](Services-API)
 
 SNP
 * [Overview](SNP-Overview)
