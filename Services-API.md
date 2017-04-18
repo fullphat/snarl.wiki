@@ -1,55 +1,55 @@
 
 
-> Note: This is a draft specification for review and comment.
+> _Note: This is a draft specification for review and comment._
 
 
 ## Proposed Approach
 
-Services provide a class that implements libSnarlServices.Service
+* Services provide a class that implements `libSnarlServices.Service`
+* Snarl loads each service and calls `Service.Init()` passing a `ServiceInfo` object
+* Service populates the `ServiceInfo` object with its details and the schemes it provides
+* Returns `True` to `Init()` if all ok, `False` otherwise
+* If service is enabled and `ServiceInfo` object completed ok, Snarl calls `Open()`
+* Snarl then calls `Send()` each time it needs the service to handle a notification
+* `Send()` is called on a separate thread
+* Service can return status/error information via `ServiceInfo` object
 
 ## Defined Functions
 
 ### Init()
-
-Called when service is loaded by Snarl.
+Called when the service is loaded by Snarl.  If the service returns `False` here, Snarl doesn't make the service available to the end user, although debug info will be available via the console.
 
 ```C#
-bool Init(serviceInfo info)
+bool Init(ServiceInfo info)
 ```
 
 ### Open()
-
-Called when service is enabled.
+Called when the service is enabled by the user.
 
 ```C#
 void Open()
 ```
 
 ### Close()
-
-Called when service is disabled.
+Called when service is disabled by the user.
 
 ```C#
 void Close()
 ```
 
 ### Tidyup()
-
-Called when Snarl closes.
+Called when Snarl closes.  The service can release resources at this point.
 
 ```C#
 void TidyUp()
 ```
 
-
 ### Send()
-
 Called when the service should handle a notification.
 
 ```C#
 void Send(NotificationInfo info)
 ```
-
 
 ## Objects
 
@@ -59,6 +59,18 @@ void Send(NotificationInfo info)
 * Contains details about the service.
 * Contains schemes the service provides.
 
+### NotificationInfo
+
+Contains:
+
+|Parameter|Type|Description|
+|---------|----|-----------|
+|`title`|||
+|`text`|||
+|`icon`|||
+|`priority`|||
+|`source`|||
+|`data-*`|||
 
 
 ## Notes
