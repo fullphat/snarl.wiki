@@ -1,9 +1,20 @@
 
-
 > ![Warning](http://fullphat.net/docs/icons/warning.png) _Note: This is a draft specification for review and comment._
 
+## Overview
+
+Previous releases of Snarl introduced the concept of _redirects_ - small modules that can process the notifications Snarl generates.  Redirects can do anything they like with the notification content, for example:
+
+* Forward it via a push notification service
+* Write it to a log file
+* Speak it
+* Display it using an attached device
+
+Snarl 5.0 renames redirects to _services_, however everything else remains the same.
 
 ## Proposed Approach
+
+Previous versions of Snarl used the Windows ActiveX/COM subsystem to handle the modules.  Snarl 5.0 will use .net DLLs instead.  The following provides a prospective view of how this may be implemented:
 
 * Services provide a class that implements `fullphat.snarl.Service`
 * Snarl loads each service and calls `Service.Init()` passing a `ServiceInfo` object
