@@ -80,7 +80,7 @@ All requests will return a status code, with a status code of zero usually indic
 
 > _**It's up to the specific transport as to how it handles returned status codes:**_  The Win32 IPC transport is, by its own nature, limited to returning a Uint32 value so it will return the raw API value.  Other transports - for example - SNP/HTTP are not as limited and will therefore not only return the error value, but may also return additional human-readable content to make debugging easier.
 
-> _**Status code convention:**_ although errors are returned as negative values, the recommendation is to convert these into positive numbers before presenting them to the user.  The transport must therefore provide a mechanism for distinguishing between success (a positive status code) and failure (a negative status code).
+> _**Status code convention:**_ although errors are returned as negative values, convention is to convert these into positive numbers before presenting them to the user.  The transport must therefore provide a mechanism for distinguishing between success (a positive status code) and failure (a negative status code).
 
 Status codes are grouped into a series of blocks:
 
@@ -94,33 +94,33 @@ Status codes are grouped into a series of blocks:
 
 |Name|Code|Description|
 |--------|---------|--------|
-|SNARL_ERROR_FAILED|101|General failure of some sort|
-|SNARL_ERROR_UNKNOWN_COMMAND|102|The command was not recognised|
-|SNARL_ERROR_TIMED_OUT|103|Snarl took too long to respond|
-|SNARL_ERROR_BAD_SOCKET|106|The communication socket was closed unexpectedly|
-|SNARL_ERROR_BAD_PACKET|107|Badly formed SNP request|
-|SNARL_ERROR_INVALID_ARG|108|An invalid parameter was provided|
-|SNARL_ERROR_ARG_MISSING|109|A required argument was missing|
-|SNARL_ERROR_SYSTEM|110|Internal system error|
-|SNARL_ERROR_ACCESS_DENIED|121|The command was not allowed (applies to the Snarl Framework only)|
+|`SNARL_ERROR_FAILED`|101|General failure of some sort|
+|`SNARL_ERROR_UNKNOWN_COMMAND`|102|The command was not recognised|
+|`SNARL_ERROR_TIMED_OUT`|103|Snarl took too long to respond|
+|`SNARL_ERROR_BAD_SOCKET`|106|The communication socket was closed unexpectedly|
+|`SNARL_ERROR_BAD_PACKET`|107|Badly formed SNP request|
+|`SNARL_ERROR_INVALID_ARG`|108|An invalid parameter was provided|
+|`SNARL_ERROR_ARG_MISSING`|109|A required argument was missing|
+|`SNARL_ERROR_SYSTEM`|110|Internal system error|
+|`SNARL_ERROR_ACCESS_DENIED`|121|The command was not allowed|
 
 ## Application Errors
 
 |Name|Code|Description|
 |--------|---------|--------|
-|SNARL_ERROR_NOT_RUNNING|201|Snarl isn't running on the local (or, in the case of a network request, remote) computer|
-|SNARL_ERROR_NOT_REGISTERED|202|An attempt was made to create a notification before the application was registered|
-|SNARL_ERROR_ALREADY_REGISTERED|203|The application is already registered|
-|SNARL_ERROR_CLASS_ALREADY_EXISTS|204|The class specified is already registered|
-|SNARL_ERROR_CLASS_BLOCKED|205|The user has disabled notifications from this class|
-|SNARL_ERROR_CLASS_NOT_FOUND|206|The specified class was not found|
-|SNARL_ERROR_NOTIFICATION_NOT_FOUND|207|The specified notification was not found|
-|SNARL_ERROR_FLOODING|208|The notification was not displayed as it would cause flooding of the display|
-|SNARL_ERROR_DO_NOT_DISTURB|209|The user has enabled Do Not Disturb mode|
-|SNARL_ERROR_COULD_NOT_DISPLAY|210|No enough screen space exists to display the notification|
-|SNARL_ERROR_AUTH_FAILURE|211|Password mismatch|
-|SNARL_ERROR_DISCARDED|212|The notification was discarded, usually because the sending application was in the foreground|
-|SNARL_ERROR_NOT_SUBSCRIBED|213|Subscriber does not exist
+|`SNARL_ERROR_NOT_RUNNING`|201|Snarl isn't running on the local (or, in the case of a network request, remote) computer|
+|`SNARL_ERROR_NOT_REGISTERED`|202|An attempt was made to create a notification before the application was registered|
+|`SNARL_ERROR_ALREADY_REGISTERED`|203|The application is already registered|
+|`SNARL_ERROR_CLASS_ALREADY_EXISTS`|204|The class specified is already registered|
+|`SNARL_ERROR_CLASS_BLOCKED`|205|The user has disabled notifications from this class|
+|`SNARL_ERROR_CLASS_NOT_FOUND`|206|The specified class was not found|
+|`SNARL_ERROR_NOTIFICATION_NOT_FOUND`|207|The specified notification was not found|
+|`SNARL_ERROR_FLOODING`|208|The notification was not displayed as it would cause flooding of the display|
+|`SNARL_ERROR_DO_NOT_DISTURB`|209|The user has enabled Do Not Disturb mode|
+|`SNARL_ERROR_COULD_NOT_DISPLAY`|210|No enough screen space exists to display the notification|
+|`SNARL_ERROR_AUTH_FAILURE`|211|Password mismatch|
+|`SNARL_ERROR_DISCARDED`|212|The notification was discarded, usually because the sending application was in the foreground|
+|`SNARL_ERROR_NOT_SUBSCRIBED`|213|Subscriber does not exist
 
 ## Events
 
@@ -128,14 +128,14 @@ Event codes are used when Snarl notifies the sending that something has happened
 
 |Name|Code|Description|
 |----|----|-----------|
-|SNARL_NOTIFY_GONE|301|Reserved for future use|
-|SNARL_NOTIFY_CLICK|302|Deprecated: notification was right-clicked|
-|SNARL_NOTIFY_EXPIRED|303|Notification timed out|
-|SNARL_NOTIFY_INVOKED|304|Notification was clicked by the user|
-|SNARL_NOTIFY_MENU|305|Deprecated: item was selected from the notification's menu|
-|SNARL_NOTIFY_EX_CLICK|306|Deprecated: user clicked the middle mouse button on the notification|
-|SNARL_NOTIFY_CLOSED|307|User clicked the notification's Close gadget|
-|SNARL_NOTIFY_ACTION|308|User selected an action from the notification's Actions menu|
+|`SNARL_NOTIFY_GONE`|301|Reserved for future use|
+|`SNARL_NOTIFY_CLICK`|302|Deprecated: notification was right-clicked|
+|`SNARL_NOTIFY_EXPIRED`|303|Notification timed out|
+|`SNARL_NOTIFY_INVOKED`|304|Notification was clicked by the user|
+|`SNARL_NOTIFY_MENU`|305|Deprecated: item was selected from the notification's menu|
+|`SNARL_NOTIFY_EX_CLICK`|306|Deprecated: user clicked the middle mouse button on the notification|
+|`SNARL_NOTIFY_CLOSED`|307|User clicked the notification's Close gadget|
+|`SNARL_NOTIFY_ACTION`|308|User selected an action from the notification's Actions menu|
 
 # Command Reference
 
