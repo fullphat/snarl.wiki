@@ -82,7 +82,7 @@ The terminator is always: `END`
     SNP/3.1 NOTIFY
     title: Testing...
     text: Hello, world!
-    icon: !system-info
+    icon: stock:system-info
     END
 
 ## Response Structure
@@ -163,19 +163,7 @@ Callbacks are asynchronous in nature and therefore can arrive at any time.  Call
 ## Example
 The following callback message indicates that a notification was closed by the end user.  The notification was created with a `UID` of `testing...` and included some additional `data-` parameters:
 
-    SNP/3.0 CALLBACK
-    event-code: 307
-    event-name: WasClosed
-    uid: testing...
-    data-400: 400
-    data-abc: abc
-    sender: GANYMEDE
-    timestamp: Sun, 31 Jul 2016 14:08:58 GMT
-    time-local: Sun, 31 Jul 2016 15:08:58
-    platform: Windows
-    platform-version: 6.1.7601
-    agent: Snarl 5.0
-    agent-version: 47
+    SNP/3.1 CALLBACK
     END
 
 # Forwarding and Subscribing
@@ -199,7 +187,7 @@ The server will use the client's IP address to help identify the source of the f
     source: My App
     title: Daily Notice
     text: The fire alarm will be tested at 11am today
-    icon: !system-info
+    icon: stock:system-info
     END
 
 ### Limitations
@@ -212,7 +200,6 @@ Unlike standard notifications, forwarded notifications may be sent to a server w
 * The listener used by the client to transmit the forwarded notification to Snarl may be configured to require authorisation before accepting the message;
 
 * Forwarded notifications displayed by Snarl receive a specific badge icon and application icon which cannot be changed by the client application (although the notification icon itself can).
-
 
 ## Subscribing
 
