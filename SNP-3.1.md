@@ -7,7 +7,7 @@
 5. [Forwarding and Subscribing](#forwarding-and-subscribing)  
    i. [Forwarding](#forwarding)  
    ii. [Subscribing](#subscribing)
-6. [Security](#security)
+6. [Security](#security)  
    i. [Authentication](#authentication)  
    ii. [Encryption](#encryption)
 
