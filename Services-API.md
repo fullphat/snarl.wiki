@@ -65,12 +65,15 @@ Contains:
 
 |Parameter|Type|Description|
 |---------|----|-----------|
-|`title`|||
-|`text`|||
-|`icon`|||
-|`priority`|||
-|`source`|||
-|`data-*`|||
+|`data-*`|Dictionary<string,string>|Dictionary of any `data-` values passed with the notification.|
+|`guid`|String|Globally unique identifier.|
+|`icon`|String|Icon.  URL if possible, or name of stock icon.  Service can request Url of icon.|
+|`priority`|Int|Range -2 to +2.|
+|`source`|String|If notification was forwarded, the source of the forward.|
+|`text`|String|Notification body text.|
+|`title`|String|Notification title.|
+|`uid`|String|Unique identifier as provided by the app.|
+|`x-*`|Dictionary<string,string>|Dictionary of any `x-` headers passed with the notification. Snarl will add some as well.|
 
 
 ## Notes
