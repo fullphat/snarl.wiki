@@ -5,7 +5,7 @@
 
 ## Proposed Approach
 
-* Services provide a class that implements `libSnarlServices.Service`
+* Services provide a class that implements `fullphat.snarl.Service`
 * Snarl loads each service and calls `Service.Init()` passing a `ServiceInfo` object
 * Service populates the `ServiceInfo` object with its details and the schemes it provides
 * Returns `True` to `Init()` if all ok, `False` otherwise
