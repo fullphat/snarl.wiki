@@ -2,11 +2,11 @@
 1. [Introduction](#introduction)
 1. [Status Codes](#status-codes)
 1. [Command Reference](#command-reference)  
-   (#addaction)  
-   (#addevent)  
-   (#clearevents)  
-   (#hello)  
-   (#hide)  
+   [`addaction`](#addaction)  
+   [`addevent`](#addevent)  
+   [`clearevents`](#clearevents)  
+   [`hello`](#hello)  
+   [`hide`](#hide)  
 
 
 # Introduction
