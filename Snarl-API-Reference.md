@@ -1,7 +1,12 @@
 
 1. [Introduction](#introduction)
 1. [Status Codes](#status-codes)
-1. [Command Reference](#command-reference)
+1. [Command Reference](#command-reference)  
+   [addaction]  
+   [addevent]  
+   [clearevents]  
+   [hello]  
+   [hide]  
 
 
 # Introduction
@@ -113,15 +118,16 @@ Status codes are grouped into a series of blocks:
 
 Event codes are used when Snarl notifies the sending that something has happened.  Typically this will be due to some element of user interaction, or lack thereof.  Each transport defines its own methods for communicating an event, and not all transports support events - hence the documentation for the particular transport in use should be consulted for further information.
 
-Name 	Code 	Description
-SNARL_NOTIFY_GONE	301	Reserved for future use 
-SNARL_NOTIFY_CLICK 	302	Deprecated: notification was right-clicked
-SNARL_NOTIFY_EXPIRED 	303	Notification timed out
-SNARL_NOTIFY_INVOKED 	304	Notification was clicked by the user
-SNARL_NOTIFY_MENU 	305	Deprecated: item was selected from the notification's menu
-SNARL_NOTIFY_EX_CLICK 	306	Deprecated: user clicked the middle mouse button on the notification
-SNARL_NOTIFY_CLOSED 	307	User clicked the notification's Close gadget 
-SNARL_NOTIFY_ACTION 	308	User selected an action from the notification's Actions menu
+|Name|Code|Description|
+|----|----|-----------|
+|SNARL_NOTIFY_GONE|301|Reserved for future use|
+|SNARL_NOTIFY_CLICK|302|Deprecated: notification was right-clicked|
+|SNARL_NOTIFY_EXPIRED|303|Notification timed out|
+|SNARL_NOTIFY_INVOKED|304|Notification was clicked by the user|
+|SNARL_NOTIFY_MENU|305|Deprecated: item was selected from the notification's menu|
+|SNARL_NOTIFY_EX_CLICK|306|Deprecated: user clicked the middle mouse button on the notification|
+|SNARL_NOTIFY_CLOSED|307|User clicked the notification's Close gadget|
+|SNARL_NOTIFY_ACTION|308|User selected an action from the notification's Actions menu|
 
 # Command Reference
 
