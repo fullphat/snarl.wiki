@@ -1,6 +1,6 @@
 
 
-> _Note: This is a draft specification for review and comment._
+> ![Warning](http://fullphat.net/docs/icons/warning.png) _Note: This is a draft specification for review and comment._
 
 
 ## Proposed Approach
