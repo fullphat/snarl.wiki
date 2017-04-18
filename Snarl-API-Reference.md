@@ -204,6 +204,9 @@ Returns `SNARL_SUCCESS` if the notification was successfully hidden (or removed 
 ## clearactions
 Removes all actions associated with the specified notification.
 
+### Aliases
+None
+
 ### Arguments
 
 Parameter	Requirement	Description
@@ -217,21 +220,24 @@ Returns `SNARL_SUCCESS` if the successfully removed, `SNARL_ERROR_NOTIFICATION_N
 ### Notes
 Consideration should be taken when using this command as it will undoubtedly be confusing for an end-user if the actions assigned to a notification are removed while it is still visible on-screen.
 
-## clearclasses
-Removes all classes associated with a particular application.
+## `clearevents`
+Removes all event classes associated with a particular application.
+
+### Aliases
+`clearclasses`
 
 ### Arguments
 
 |Parameter|Requirement|Description|
+|---------|-----------|-----------|
 |`app-sig`|Required|The application's signature|
 |`password`|Optional|Password used during registration|
 
 ### Return Value
-
 Returns `SNARL_SUCCESS` if the events were successfully removed, `SNARL_ERROR_NOT_REGISTERED` if the application wasn't found, or `SNARL_ERROR_AUTH_FAILURE` if an incorrect password was supplied.
 
-Notes
-*This is a more convenient way of doing `remclass?app-sig=some/app&all=1`
+### Notes
+This is a more convenient way of doing `remclass?app-sig=some/app&all=1`
 
 ## `hello`
 Effectively a no-op.  It can be useful however to:
