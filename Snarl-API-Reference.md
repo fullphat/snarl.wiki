@@ -5,8 +5,16 @@
    [`addaction`](#addaction)  
    [`addevent`](#addevent)  
    [`clearevents`](#clearevents)  
+   [`forward`](#forward) (V47)  
    [`hello`](#hello)  
    [`hide`](#hide)  
+   [`isvisible`](#isvisible)  
+   [`notify`](#notify)  
+   [`register`](#register)  
+   [`remevent`](#remevent)  
+   [`subscribe`](#subscribe) (V47)  
+   [`unregister`](#unregister)  
+   [`unsubscribe`](#unsubscribe) (V47)  
 
 
 # Introduction
