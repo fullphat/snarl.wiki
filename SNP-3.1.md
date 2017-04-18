@@ -8,6 +8,8 @@
    i. [Forwarding](#forwarding)  
    ii. [Subscribing](#subscribing)
 6. [Security](#security)
+   i. [Authentication](#authentication)  
+   ii. [Encryption](#encryption)
 
 # Introduction
 
@@ -231,51 +233,64 @@ See [this guide](Subscribing-to-notifications) for more detail - and a worked ex
 Straightforward request which asks for notifications to be sent to port 5000:
 
     SNP/3.1 SUBSCRIBE
-    password: drowssap
+    uid: my_lame_uid
     reply-port: 5000
     END
 
 Same, but using authentication:
 
     SNP/3.1 SUBSCRIBE MD5:ABCDEF1234.9876543210
-    password: drowssap
+    uid: my_lame_uid
     reply-port: 5000
     END
 
 Request which asks for notifications to be sent to `http://mysever:4444/bucket/`:
 
     SNP/3.1 SUBSCRIBE
-    password: drowssap
+    uid: my_lame_uid
     forward-to: http://mysever:4444/bucket/
     END
 
 ## Unsubscribing
 
-If the client no longer wants to receive notifications, it should unsubscribe.  It can do this by issuing an `UNSUBSCRIBE` request from the same IP address that was used for the initial subscription.  It must also include the password that was used in the initial subscription.
+If the client no longer wants to receive notifications, it should unsubscribe.  It can do this by issuing an `UNSUBSCRIBE` request from the same IP address that was used for the initial subscription.  It must also include the `uid` that was used in the initial subscription.
 
 Once a client is unsubscribed, it may resubscribe using either the same or a different password.
 
 ### Example
 
     SNP/3.1 UNSUBSCRIBE
-    password: drowssap
+    uid: my_lame_uid
     END
+
+## Handling Subscribers
+
+A server may need to stop serving notifications (for example, it may need to restart after updating).  In this instance it _must_ notify any existing subscribers that it is stopping by issuing a `GOODBYE` response to each connected subscriber.  The `GOODBYE` response must be sent to the `reply-port` or `forward-to` URL and must include the `uid` included in the individual subscription.
+
+### Example
+
+    SNP/3.1 GOODBYE
+    uid: my_lame_uid
+    END
+
+On receiving a `GOODBYE` response, a client should assume it will no longer receive any further forwarded notifications from the server.  The client may choose to resubscribe, however it should wait a small amount of time (no less than 30 seconds) before doing so.
+
 
 # Security
 
 ## Authentication
-Authentication can be applied such that the sender of any message and the receiver of the message share a common secret – specifically a password – that isn’t communicated directly between the two.
+Authentication ensures that only trusted clients can communicate with a server as they both will share a common secret - specifically a password - that isn't communicated directly between the two.  Listeners may be password protected, meaning only clients that know the password can successfully issued requests.  Subscriptions can also be password protected so only trusted subscribers are allowed.
 
-To authenticate a message, the header must contain a valid authentication algorithm and associated key hash and salt.  The header therefore looks thus:
+To authenticate a message, the password must be translated into a _key hash_ using a supported _hash algorithm_ and and _salt_.  This is included in the header, as follows:
 
-`SNP/3.1 {action} {algorithm}:{key_hash}.{salt}`
+**`SNP/3.1 {action} {hash algorithm}:{key_hash}.{salt}`**
 
 ### Algorithm
 Defines the algorithm used to create the key hash. Supported algorithms are:
 
-* MD5
-* SHA512
-* SHA256
+* `MD5`
+* `SHA256`
+* `SHA512`
 
 ### Key Hash
 This is the hash of the result of hashing the password with a cryptographically secure salt.  The following steps describe how to translate a password into a key hash:
@@ -301,7 +316,7 @@ The cryptographically secure salt byte array used to generate the key hash.  Lik
 
 To encrypt a message, the header must contain a valid authentication algorithm and associated key hash and salt plus a valid encryption algorithm and initialisation value (iv).  The header therefore looks thus:
 
-`SNP/3.1 {action} {hash_algorithm}:{key_hash}.{salt} {encryption_algorithm}:{iv}`
+**`SNP/3.1 {action} {hash_algorithm}:{key_hash}.{salt} {encryption_algorithm}:{iv}`**
 
 The encrypted message still has a header and terminating line, however the content is encrypted into a byte array which is then encoded as a hexadecimal string.
 
