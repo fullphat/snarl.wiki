@@ -1,15 +1,15 @@
 
 
-1. [Introduction](introduction)  
+1. [Introduction](#introduction)  
 
-1. [The Basics](the-basics)  
+1. [The Basics](#the-basics)  
    i. Registering and unregistering  
-   ii. [Displaying notifications](displaying-notifications)  
-   iii. [Icons](icons)  
-   iv. [Callbacks](callbacks)
+   ii. [Displaying notifications](#displaying-notifications)  
+   iii. [Icons](#icons)  
+   iv. [Callbacks](#callbacks)
 
-1. Advanced Topics  
-   i. [Application identifiers](application-identifiers)  
+1. [Advanced Topics](advanced-topics)  
+   i. [Application identifiers](#application-identifiers)  
 
 
 # Introduction
