@@ -14,7 +14,7 @@
 # Introduction
 The Win32 transport is the original transport shipped with the earliest releases of Snarl.  This transport is the most flexible, however does have certain limitations.  Key points to note are:
 
-* The transport uses the Windows messaging subsystem rather than the network stack.  This avoids issues with local firewall rules, snooping of network traffic, and implementation of complex protocols.
+* The transport uses the [Windows messaging subsystem](https://msdn.microsoft.com/en-us/library/windows/desktop/ms644950(v=vs.85).aspx) rather than the network stack.  This avoids issues with local firewall rules, snooping of network traffic, and implementation of complex protocols.
 
 * The Win32 Messaging subsystem can only return a single `int32` value, which significantly limits the amount of useful information Snarl can return.  The Win32 transport uses the return value to hold either the Snarl status code or a token value.
 
