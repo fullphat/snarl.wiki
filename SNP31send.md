@@ -40,3 +40,21 @@ SNP31send is a .net application so can only be used on Windows.  For non-Windows
 |`-w`|Password|(F,N,R)|
 |`-x`|`x-*` header|(F,N)|
 
+# Examples
+
+## Registering
+
+
+## Notifying
+
+
+## Forwarding
+
+
+## Subscribing and unsubscribing
+
+
+
+
+
+
