@@ -1,5 +1,19 @@
 
+
+1. Introduction  
+
+1. The Basics  
+   i. Registering and unregistering  
+   ii. Displaying notifications  
+   iii. Icons  
+   iv. Callbacks
+
+1. Advanced Topics
+   i. Application identifiers  
+
+
 # Introduction
+
 
 
 # The Basics
@@ -128,6 +142,6 @@ The cryptographically secure salt byte array used to generate the key hash.  Lik
 
 ## Encryption
 
-To encrypt a message, the header must contain a valid authentication algorithm and associated key hash and salt plus a valid encryption algorithm and initialisation value (iv).  
+To encrypt a message, the header must contain a valid authentication algorithm and associated key hash and salt plus a valid encryption algorithm and initialisation value (iv).  Not all transports support encryption - refer to the individual transport documentation for details.
 
 
