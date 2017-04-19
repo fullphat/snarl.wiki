@@ -134,22 +134,35 @@ The response header is as follows:
 
 ### Required Entries
 
+|Name|Description|
+|----|-----------|
+|forward-to|The URL to send subsequent forwarded notifications to.|
+|reply-port|The port to send subsequent forwarded notifications to.|
+|uid|A unique identifier for the subscription.|
 
 ### Optional Entries
 
+|Name|Description|
+|----|-----------|
+|filter|One or more application identifiers separated by semicolons.|
+|filter-type|Either `inclusive` or `exclusive`.|
+
 ### Notes
 
-A subscription is a request from a client to a server where the client asks to receive notifications from the server.  The notifications will be sent as forwarded messages, rather than traditional notifications.  The client can request all notifications, or only certain notifications, however the server ultimately decides which notifications it will forward.
+* The client can request all notifications, or only certain notifications, however the server ultimately decides which notifications it will forward;
+* The server may require authentication - if so, the authentication details must be included in the request header in the normal way.  See the [Security](security) section for further information;
+* Subscription servers _should_ handle both types of forwarding, however they are not obligated to do so.  When sending a `SUBSCRIBE` request, the client _must_ check the returned status to ensure the server accepted the request;
+* The uid should be a string of alphanumeric characters (a [GUID](https://msdn.microsoft.com/en-us/library/system.guid(v=vs.110).aspx) is a good example);
+* Supplying both `reply-port` and `forward-to` is invalid and will return an error;
+* See [this guide](Subscribing-to-notifications) for more detail - and a worked example - on subscriptions.
+
+
+A subscription is a request from a client to a server where the client asks to receive notifications from the server.  The notifications will be sent as forwarded messages, rather than traditional notifications.  
 
 Subscriptions can take two forms: notifications can be forwarded to a URL as an HTTP `POST` request, or they can be sent as an SNP 3.1 `FORWARD` message to a port on the same computer as the client.
 
-Subscriptions must include a unique identifier (uid) which is used when unsubscribing and should also be sent by the server when it needs to issue a `GOODBYE` response.  The uid should be a string of alphanumeric characters (a [GUID](https://msdn.microsoft.com/en-us/library/system.guid(v=vs.110).aspx) is a good example).  The uid is passed in the `uid:` parameter.
+Subscriptions must include a unique identifier (uid) which is used when unsubscribing and should also be sent by the server when it needs to issue a `GOODBYE` response.  
 
-The server may require authentication - if so, the authentication details must be included in the request header in the normal way.  See the [Security](security) section for further information.
-
-> Note: subscription servers _should_ handle both types of forwarding, however they are not obligated to do so.  When sending a `SUBSCRIBE` request, the client _must_ check the returned status to ensure the server accepted the request.
-
-See [this guide](Subscribing-to-notifications) for more detail - and a worked example - on subscriptions.
 
 ### Examples
 
