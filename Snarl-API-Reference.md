@@ -358,39 +358,47 @@ password	Optional 	Password used during registration
 id 	Optional 	The identifier of the class to remove 
 all 	Optional 	If 1, removes all classes associated with the specified application 
 
-Return Value
-
+### Return Value
 Return value is SNARL_SUCCESS if the class was removed okay, SNARL_ERROR_CLASS_NOT_FOUND if the specified class doesn't exist, SNARL_ERROR_NOT_REGISTERED if the application wasn't found, SNARL_ERROR_ARG_MISSING if neither all nor id is supplied, or SNARL_ERROR_AUTH_FAILURE if an incorrect password was supplied.
 
-## subscribe
+## `subscribe`
+Requests to subscribe to all notifications or notifications from specific applications.  Multiple application identifiers can be provided and the filter can be set to include notifications from only those applications (inclusive), or all applications _except_ those applications (exclusive).  A unique identifier must be supplied, which is used in subsequent `unsubscribe` requests.
 
-Subscribes to all notifications or notifications from specific applications.  Any number of app-sig entries can be provided and these applications need not already be registered with Snarl.  At present password is optional, however it is good practice to supply a strong password and it is likely the requirement for a password will be mandatory in future revisions of the API.
+### Aliases
+None.
 
-Arguments
+### Arguments
 
-Parameter	Requirement	Description
-app-sig	Optional	Zero or more signatures of applications to subscribe to.  If no signatures are supplied, notifications from all applications will be received. 
-password	Optional 	Password used for the subscription. 
+|Parameter|Requirement|Description|
+|---------|-----------|-----------|
+|`filter`|Optional|One or more application identifiers to subscribe to, separated by semi-colons.|
+|`filter-type`|Optional|Either `inclusive` or `exclusive`.  If not supplied, `inclusive` is assumed.|
+|`forward-to`|Optional*|Url to forward notifications to.  One of `forward-to` or `reply-port` must be provided.|
+|'reply-port'|Optional*|Local TCP port to forward notifications to.  One of `forward-to` or `reply-port` must be provided.|
+|`uid`|Required|The unique identifier for the subscription.|
+
+### Return Value
+Returns `SUCCESS` if ok, `ALREADY_SUBSCRIBED` if already subscribed, `ARG_MISSING` if neither `reply-port` or `forward-to` provided, `INVALID_ARGS` if both `reply-port` and `forward-to` provided and `NOT_IMPLEMENTED` if the transport doesn't support it.
+
+### Notes
+* Requires Snarl 5.0 or later
+* One of `reply-port` or `forward-to` must be supply, however both should not be supplied
+* Not all transports support this request
 
 
-Return Value
-
-Clients can issue any number of further subscribe requests, however they must supply the same password each time otherwise the request will fail with SNARL_ERROR_AUTH_FAILURE.
-
-Notes
-Requires Snarl V43;
-This action can only be issued via SNP 3.0; attempting to send it via an other transport protocol will result in a SNARL_ERROR_BAD_SOCKET response.
-test
-
+## `test`
 Displays a notification if Snarl is running in Debug Mode.
 
-Arguments
+### Aliases
+None.
 
+### Arguments
 None.
 
 ### Return Value
+Returns `SNARL_SUCCESS` if Snarl is running in debug mode and the test notification was displayed successfully, `SNARL_UNKNOWN_COMMAND` if Snarl is running but is not in debug mode.
 
-Returns `SNARL_SUCCESS` if Snarl is running in debug mode and the test notification was displayed sucessfully, `SNARL_UNKNOWN_COMMAND` if Snarl is running but is not in debug mode.
+
 
 ## `unregister`
 Unregisters an application
