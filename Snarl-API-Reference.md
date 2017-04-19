@@ -374,7 +374,7 @@ None.
 |`filter`|Optional|One or more application identifiers to subscribe to, separated by semi-colons.|
 |`filter-type`|Optional|Either `inclusive` or `exclusive`.  If not supplied, `inclusive` is assumed.|
 |`forward-to`|Optional*|Url to forward notifications to.  One of `forward-to` or `reply-port` must be provided.|
-|'reply-port`|Optional*|Local TCP port to forward notifications to.  One of `forward-to` or `reply-port` must be provided.|
+|`reply-port`|Optional*|Local TCP port to forward notifications to.  One of `forward-to` or `reply-port` must be provided.|
 |`uid`|Required|The unique identifier for the subscription.|
 
 ### Return Value
