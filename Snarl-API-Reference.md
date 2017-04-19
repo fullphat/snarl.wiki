@@ -45,10 +45,11 @@ A transport can be likened to a device driver and an operating system kernel, wi
 
 Like a device driver, a transport handler must be robust and efficient and, also like device drivers, they run at a privileged level of execution (in this case, running in Snarl's process space).
 
-Currently, Snarl supports three transports:
+Currently, Snarl supports four transports:
 
 * Win32 IPC
 * Snarl Network Protocol (SNP)
+* SNP over HTTP (SNP/HTTP)
 * Growl Notification Transport Protocol (GNTP)
 
 ### Win32 IPC
@@ -57,19 +58,15 @@ The Win32 IPC transport uses Windows messages to direct the notification content
 (Read more about the Win32 IPC transport).
 
 ### SNP
-SNP (pronounced _"Snap"_) is a TCP/IP based protocol which can direct notifications to both the local computer or to a remote computer.  (Read more about SNP here).
+SNP (pronounced _"Snap"_) is a TCP/IP based protocol which can direct notifications to both the local computer or to a remote computer.  [Read more about SNP here](SNP-Overview).
 
 ### SNP/HTTP
-SNP/HTTP (pronounced _"Snap over HTTP"_) is an extension to SNP which allows applications to communicate with Snarl using HTTP.  This can be particularly useful for browser-based applications which do not have access to the local computer's IP sockets.  While not a transport in its own right, it acts in a very similar way to one by translating incoming HTTP requests and then passing them to Snarl using the Win32 IPC transport.
-
-[SNP-HTTP-Developer-Guide](Read more about SNP/HTTP here).
+SNP/HTTP (pronounced _"Snap over HTTP"_) provides access to the Snarl API using RESTful HTTP model.  [Read more about SNP/HTTP here](SNP-HTTP-Developer-Guide).
 
 ### GNTP
 GNTP is a TCP/IP based protocol defined by the Growl notification application.  It follows a format similar to email MIME.  (Read more about GNTP here).
 
-
 # Status Codes
-
 All requests will return a status code, with a status code of zero usually indicating success, greater than zero indicating success and some returned data (the status code is the returned data), and less than zero indicating an error.
 
 > _**It's up to the specific transport as to how it handles returned status codes:**_  The Win32 IPC transport is, by its own nature, limited to returning a Uint32 value so it will return the raw API value.  Other transports - for example - SNP/HTTP are not as limited and will therefore not only return the error value, but may also return additional human-readable content to make debugging easier.
@@ -79,10 +76,9 @@ All requests will return a status code, with a status code of zero usually indic
 Status codes are grouped into a series of blocks:
 
 * Success (0)
-* Communication errors (-100 to -199)
-* Application errors (-200 to -299)
-* Event identifiers (-300 to -399)
-
+* Communication errors (100 to 199)
+* Application errors (200 to 299)
+* Event identifiers (300 to 399)
 
 ## Communication Errors
 
@@ -117,8 +113,7 @@ Status codes are grouped into a series of blocks:
 |`SNARL_ERROR_NOT_SUBSCRIBED`|213|Subscriber does not exist
 
 ## Events
-
-Event codes are used when Snarl notifies the sending that something has happened.  Typically this will be due to some element of user interaction, or lack thereof.  Each transport defines its own methods for communicating an event, and not all transports support events - hence the documentation for the particular transport in use should be consulted for further information.
+Event identifiers are used when Snarl notifies the sending that something has happened.  Typically this will be due to some element of user interaction, or lack thereof.  Each transport defines its own methods for communicating an event, and not all transports support events - hence the documentation for the particular transport in use should be consulted for further information.
 
 |Name|Code|Description|
 |----|----|-----------|
@@ -128,8 +123,8 @@ Event codes are used when Snarl notifies the sending that something has happened
 |`SNARL_NOTIFY_INVOKED`|304|Notification was clicked by the user|
 |`SNARL_NOTIFY_MENU`|305|Deprecated: item was selected from the notification's menu|
 |`SNARL_NOTIFY_EX_CLICK`|306|Deprecated: user clicked the middle mouse button on the notification|
-|`SNARL_NOTIFY_CLOSED`|307|User clicked the notification's Close gadget|
-|`SNARL_NOTIFY_ACTION`|308|User selected an action from the notification's Actions menu|
+|`SNARL_NOTIFY_CLOSED`|307|User clicked the notification's close gadget|
+|`SNARL_NOTIFY_ACTION`|308|User selected an action from the notification's actions menu|
 
 # Command Reference
 The following sections describe the various commands supported by Snarl.  Not all versions of Snarl support all commands, as newer iterations introduce new features.  Where commands are only supported by certain versions of Snarl, this is called out separately.
