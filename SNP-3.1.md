@@ -43,7 +43,7 @@ The client and server may be on the same physical machine, or they may be on dif
 ## Other Metrics
 
 |Metric|Description|
-|------|-----------|
+|---------------------------|-----------|
 |Port|SNP 3.1 does not define a standard port.  The end user (or system administrator) is free create listeners on any port.|
 |Text encoding|Content values should be encoded as UTF-8.|
 
