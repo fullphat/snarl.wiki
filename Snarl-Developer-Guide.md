@@ -8,7 +8,7 @@
    iii. [Icons](#icons)  
    iv. [Callbacks](#callbacks)
 
-1. [Advanced Topics](advanced-topics)  
+1. [Advanced Topics](#advanced-topics)  
    i. [Application identifiers](#application-identifiers)  
 
 
