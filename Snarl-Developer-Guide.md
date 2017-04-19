@@ -66,9 +66,10 @@ A forwarded notification is one that is sent from a source of notifications to S
 * Forwarded notifications displayed by Snarl receive a specific badge icon and application icon which cannot be changed by the client application (although the notification icon itself can).
 
 
-## Subscribing
+## Subscriptions
 A subscription is a request from a client to a server where the client asks to receive notifications from the server.  The notifications will be sent as forwarded messages, rather than traditional notifications.  The client can request all notifications, or only certain notifications, however the server ultimately decides which notifications it will forward.
 
+### Subscribing
 Subscriptions can take two forms: notifications can be forwarded to a URL as an HTTP `POST` request, or they can be sent as a message to a network port on the same computer as the client.
 
 Subscriptions must include a unique identifier (uid) which is used when unsubscribing and should also be sent by the server when it needs to issue a `GOODBYE` response.  The uid should be a string of alphanumeric characters (a [GUID](https://msdn.microsoft.com/en-us/library/system.guid(v=vs.110).aspx) is a good example).  The uid is passed in the `uid` parameter.
@@ -79,21 +80,21 @@ The server may require authentication - if so, the authentication details must b
 
 See [this guide](Subscribing-to-notifications) for more detail - and a worked example - on subscriptions.
 
-## Unsubscribing
+### Unsubscribing
 If the client no longer wants to receive notifications, it should unsubscribe.  It can do this by issuing an `unsubscribe` request from the same source that was used for the initial subscription.  It must also include the `uid` that was used in the initial subscription.
 
 Once a client is unsubscribed, it may resubscribe using either the same or a different password.
 
-## Handling Subscribers
+### Handling Subscribers
 A server may provide Snarl subscription handling functionality.  If it does so, it should follow these requirements:
 
-* The server _should_ support both `reply-port` and `forward-to` subscriptions.  If it doesn't support both, it should gracefully reject the request with a `NOT_IMPLEMENTED` response
+* The server _should_ support both `reply-port` and `forward-to` subscriptions.  If it doesn't support both, it should gracefully reject the request with a `NOT_IMPLEMENTED` failure response
 * The server _must_ support multiple subscribers.  How it manages different subscribers is down to the server implementation itself
 * The server _should_ support authentication
 
-Lastly, a server may need to stop serving notifications (for example, it may need to restart after being updated, or if the session it's running on is ending).  In this instance it _must_ notify any existing subscribers that it is stopping by issuing a `goodbye` response to each connected subscriber.  The `goodbye` response must be sent to the `reply-port` or `forward-to` URL and must include the `uid` included in the individual subscription.
+Lastly, a server may need to stop serving notifications (for example, it may need to restart after being updated, or if the session it's running on is ending).  In this instance it _must_ notify any existing subscribers that it is stopping by issuing a `Goodbye` response to each connected subscriber.  The `Goodbye` response must be sent to the `reply-port` or `forward-to` URL and must include the `uid` included in the individual subscription.
 
-On receiving a `goodbye` response, a client should assume it will no longer receive any further forwarded notifications from the server.  The client may choose to resubscribe, however it should wait a small amount of time (no less than 30 seconds) before doing so.
+On receiving a `Goodbye` response, a client should assume it will no longer receive any further forwarded notifications from the server.  The client may choose to resubscribe, however it should wait a small amount of time (no less than 30 seconds) before doing so.
 
 
 
