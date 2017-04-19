@@ -21,7 +21,9 @@
 
 
 # Introduction
-This document provides an in-depth guide to using the Snarl API.  It is mainly targeted at developers who wish to add low-level support for Snarl into their applications, or those who are creating an intermediary library which provides Snarl support for a particular programming language or environment; however there's no better way to understand how Snarl works than by understanding its API.
+This document provides an in-depth guide to using the Snarl API.  It is mainly targeted at developers who wish to add low-level support for Snarl into their applications, or those who are creating an intermediary library which provides Snarl support for a particular programming language or environment.
+
+Whatever the reason, there's no better way to understand how Snarl works than by understanding its API.
 
 The [Transports](#transports) section provides details about the built-in transports which Snarl supports, and how to interface directly with them; the [Command Reference](#command-reference) includes the various commands Snarl supports, and the arguments and responses associated with them.
 
