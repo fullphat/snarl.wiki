@@ -40,11 +40,12 @@ The client and server may be on the same physical machine, or they may be on dif
 
 > Callbacks _may_ be received on the port used by the client to issue the requests, however this is not recommended as it requires more complex logic within the client to distinguish between an expected response and an out-of-cycle callback message.  The recommendation is for the client application to create a separate listening socket and pass the port number of that socket when creating notifications.  This then allows the client to run a tight send/receive message loop.
 
-## Port
-SNP 3.1 is not bound to any specific port.
+## Other Metrics
 
-## Encoding
-All content should be encoded as UTF-8.
+|Metric|Description|
+|------|-----------|
+|Port|SNP 3.1 does not define a standard port.  The end user (or system administrator) is free create listeners on any port.|
+|Text encoding|Content values should be encoded as UTF-8.|
 
 # Message Structure
 A SNP 3.1 request comprises of a _header_, zero or more lines of _content_, and a _terminator_.  Like SNP 3.0, a SNP 3.1 message spans multiple lines and can be a variable number of lines.  The terminator is always: `END`.  Each line, including the terminator, must end with a **`CRLF`**.
