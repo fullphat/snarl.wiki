@@ -115,6 +115,8 @@ Status codes are grouped into a series of blocks:
 ## Events
 Event identifiers are used when Snarl notifies the sending that something has happened.  Typically this will be due to some element of user interaction, or lack thereof.  Each transport defines its own methods for communicating an event, and not all transports support events - hence the documentation for the particular transport in use should be consulted for further information.
 
+** MOVE THESE INTO THE WIN32 TRANSPORT PAGE **
+
 |Name|Code|Description|
 |----|----|-----------|
 |`SNARL_NOTIFY_GOODBYE`|301|Sent to subscribers when the server they're subscribed to is closing|
