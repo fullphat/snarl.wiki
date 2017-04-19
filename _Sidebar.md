@@ -5,6 +5,9 @@ Snarl Developer Docs
 * [Notification Guidelines](Notification-Guidelines)
 * [Services API](Services-API)
 
+Win32 Transport
+* [Overview](Win32-Transport-Overview)
+
 SNP
 * [Overview](SNP-Overview)
 * [SNP 1](SNP-1)
