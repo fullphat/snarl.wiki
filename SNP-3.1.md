@@ -106,13 +106,13 @@ The response header is as follows:
 
 ## `FORWARD`
 
-### Required Parameters
+### Required Entries
 
 |Name|Description|
 |----|-----------|
 |`source`|The name of the application sending the forwarded notification|
 
-### Optional Values
+### Optional Entries
 
 
 ### Notes
@@ -131,6 +131,13 @@ The response header is as follows:
 
 
 ## `SUBSCRIBE`
+
+### Required Entries
+
+
+### Optional Entries
+
+### Notes
 
 A subscription is a request from a client to a server where the client asks to receive notifications from the server.  The notifications will be sent as forwarded messages, rather than traditional notifications.  The client can request all notifications, or only certain notifications, however the server ultimately decides which notifications it will forward.
 
@@ -169,9 +176,19 @@ Request which asks for notifications to be sent to `http://mysever:4444/bucket/`
 
 ## `UNSUBSCRIBE`
 
-If the client no longer wants to receive notifications, it should unsubscribe.  It can do this by issuing an `UNSUBSCRIBE` request from the same IP address that was used for the initial subscription.  It must also include the `uid` that was used in the initial subscription.
+### Required Entries
 
-Once a client is unsubscribed, it may resubscribe using either the same or a different password.
+|Name|Description|
+|----|-----------|
+|uid|The unique identifier used in the initial subscription.|
+
+### Optional Entries
+None.
+
+### Notes
+
+* The request must be issued from the same IP address that was used for the initial subscription.  
+* Once a client is unsubscribed, it may resubscribe using either the same or a different password.
 
 ### Example
 
