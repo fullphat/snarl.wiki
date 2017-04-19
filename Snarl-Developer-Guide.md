@@ -12,7 +12,7 @@
 
 Snarl can display icons from image files, stock icons included with the Snarl distributable (and available on the web), URLs, and from resource files.  Snarl 5.0 introduces a new way to indicate which icon should be used, as follows:
 
-**`icon={type}:[{value}]'**
+**`icon={type}:[{value}]`**
 
 `type` can be any one of the following:
 
