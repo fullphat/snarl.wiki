@@ -48,7 +48,7 @@ The client and server may be on the same physical machine, or they may be on dif
 |Text encoding|Content values should be encoded as UTF-8.|
 
 # Message Structure
-A SNP 3.1 request comprises of a _header_, zero or more lines of _content_, and a _terminator_.  Like SNP 3.0, a SNP 3.1 message spans multiple lines and can be a variable number of lines.  The terminator is always: `END`.  Each line, including the terminator, must end with a **`CRLF`**.
+A SNP 3.1 request comprises of a _header_, zero or more lines of _content_, and a _terminator_.  Like SNP 3.0, a SNP 3.1 message spans multiple lines and can be a variable number of lines.  The terminator is always `END`.  Each line, including the terminator, must end with a **`CRLF`**.
 
 SNP 3.1 defines two types of message: _Request_ and _Response_.  Both are very similar in format, however requests must include at least one line of content; responses may not include content.  Also, requests must be responded to; responses are not responded to.
 
