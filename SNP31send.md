@@ -3,15 +3,15 @@
 
 SNP31send is a command-line tool that uses SNP 3.1 to talk to Snarl.
 
-SNP31send is a .net application so can only be used on Windows.  For non-Windows systems, use pySNP31send instead.
-
+SNP31send is a .net application so can only be used on Windows.  For non-Windows systems, use pySNP31send instead - the options and features are the same.
 
 # Usage
 
 `SNP31send <host> <port> [options...]`
 
-## Options
+`<host>` and `<port>` must be supplied.  `<host>` can be an IP address, host name, or `'.'` which translates to `localhost`.
 
+## Options
 "Applies to" can be the following:
 
 * (F) Forward
@@ -40,4 +40,3 @@ SNP31send is a .net application so can only be used on Windows.  For non-Windows
 |`-w`|Password|(F,N,R)|
 |`-x`|`x-*` header|(F,N)|
 
-<host> can be IP address, host name, or '.' (localhost)
