@@ -384,7 +384,9 @@ Returns `SUCCESS` if ok, `ALREADY_SUBSCRIBED` if already subscribed, `ARG_MISSIN
 * Requires Snarl 5.0 or later
 * One of `reply-port` or `forward-to` must be supply, however both should not be supplied
 * Not all transports support this request
-
+* If `reply-port` is used, this should be listening for incoming forwarded notifications _before_ the subscribe request is issued
+* The receiver _must_ respond to each forwarded notification
+* The receiver _must_ accept a `goodbye` message.  This will indicate that no further notifications will be received from the server
 
 ## `test`
 Displays a notification if Snarl is running in Debug Mode.
