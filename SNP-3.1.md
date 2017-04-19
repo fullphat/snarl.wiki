@@ -136,16 +136,16 @@ The response header is as follows:
 
 |Name|Description|
 |----|-----------|
-|forward-to|The URL to send subsequent forwarded notifications to.|
-|reply-port|The port to send subsequent forwarded notifications to.|
-|uid|A unique identifier for the subscription.|
+|`forward-to`|The URL to send subsequent forwarded notifications to.|
+|`reply-port`|The port to send subsequent forwarded notifications to.|
+|`uid`|A unique identifier for the subscription.|
 
 ### Optional Entries
 
 |Name|Description|
 |----|-----------|
-|filter|One or more application identifiers separated by semicolons.|
-|filter-type|Either `inclusive` or `exclusive`.|
+|`filter`|One or more application identifiers separated by semicolons.|
+|`filter-type`|Either `inclusive` or `exclusive`.|
 
 ### Notes
 
