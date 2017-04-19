@@ -8,17 +8,34 @@
 
 ## Displaying Notifications
 
+## Icons
+
+Snarl can display icons from image files, stock icons included with the Snarl distributable (and available on the web), URLs, and from resource files.  Snarl 5.0 introduces a new way to indicate which icon should be used, as follows:
+
+**`icon={type}:[{value}]'**
+
+`type` can be any one of the following:
+
+|Type|Value|
+|-----|-----------|
+|`app`|Path to resource file to use and (optionally) the index of the icon within the resource file to use.  Examples: `shell32.dll`, `shell32.dll,34`, `c:\myapp\mylib.dll,56`. Value can be blank, in which case the icon used to register the application is used.|
+|`file`|Absolute path to the file to be used.  Can be local (e.g. `c:\temp\myicon.png`) or remote (e.g. `\\myserver\myshare\myicon.png`)|
+|`phat64`|A Phat64-encoded string containing the image data itself.  Phat64 encoding is simply Base64 encoding, but with any trailing `=` converted to `%` characters and all `CRLF`s stripped out.|
+|`stock`|The name of a stock icon to use|
+|`url`|A valid URL to the image to use|
+
+
 
 
 # Advanced Topics
 
 ## Application Identifiers
 
-Each application that registers with Snarl must have a unique identifier.  The recommended way to create a suitable application identifier is to use reverse domain notation and include your company (or personal) name to ensure the identifier is suitably unique.
+Each application that registers with Snarl must have a unique identifier.  The recommended way to create a suitable application identifier is to use [reverse domain name notation](https://en.wikipedia.org/wiki/Reverse_domain_name_notation) and include your company (or personal) name to ensure the identifier is suitably unique.  You may also use the [MIME media type](https://en.wikipedia.org/wiki/Media_type) format.
 
 There are certain limitations on what can be used to create application identifiers:
 
-* Use only alphanumeric characters, underscores and hyphens
+* Use only alphanumeric characters, underscores, hyphens, full stops (periods) and forward slashes
 * Avoid using characters outside of the 7 bit ASCII range
 * Don't use spaces
 
@@ -27,6 +44,7 @@ For example: if your company's web domain is `acmeproducts.net` and your applica
 `net.acmeproducts.hello_world`  
 `net.acmeproducts.hello-world`  
 `net.acmeproducts.helloworld`  
+`application/x.vnd-acmeproducts.hello_world`  
 
 The identifier is not usually displayed to the end user but it should remain the same unless there's a particular need for it to change.  You might, for example, want to include a version number within it if there's a chance the user could be running different versions of your application concurrently and there's a need to distinguish between notifications from each version.
 
