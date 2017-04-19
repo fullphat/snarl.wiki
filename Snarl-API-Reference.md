@@ -30,13 +30,19 @@ The [Transports](#transports) section provides details about the built-in transp
 First, a quick re-cap on the request structure:
 
 ## Request Structure
-Applications talk to Snarl by sending it a _request_.  A request is simply a _command_ with zero or more _arguments_ separated by ampersands. Each argument consists of a _name_ and _value_ separated by an equals sign.  If a command has arguments, the first argument is separated from the command by a question mark.
+Applications talk to Snarl by sending it a _request_.  A request is typically an action and a series of supporting parameters and values.  How the request is formatted depends on the transport itself.
 
-The following is an example request:
+The following is an example Win32 transport request:
 
 `notify?app-sig=test.my_app&title=Hello, world!&text=This is a notification`
 
-> _**A note on character escaping:**_ Attempting to use ampersands and equals signs within arguments will be misinterpreted by Snarl as marker characters and result in (at best) a malformed notification appearing.  To avoid this, use `&&` and `==` respectively (question marks do not need to be treated in the same way as Snarl is only concerned about the first question mark it finds within the request).  Snarl also supports the use of URL escaped characters, so `%20` would be translated by Snarl into a space character.
+And as an SNP/3.1 request:
+
+    SNP/3.1 NOTIFY
+    app-id: test.my_app
+    title: Hello, world!
+    text: This is a notification
+    END
 
 ## Transports
 How the request is actually sent to Snarl depends on the transport that is used.  A transport is a low-level mechanism that handles the communication between the application and Snarl itself.  Transports are currently built directly into Snarl, but in the future it may be possible to create add-on transports.
