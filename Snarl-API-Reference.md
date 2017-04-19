@@ -1,6 +1,9 @@
 
 1. [Introduction](#introduction)
-1. [Status Codes](#status-codes)
+1. [Status Codes](#status-codes)  
+   i. [Communication Errors](#communication-errors)  
+   ii. [Application Errors](#application-errors)  
+   iii. [Events](#events)
 1. [Command Reference](#command-reference)  
    [`addaction`](#addaction)  
    [`addevent`](#addevent)  
@@ -47,29 +50,20 @@ Currently, Snarl supports three transports:
 * Growl Notification Transport Protocol (GNTP)
 
 ### Win32 IPC
-
 The Win32 IPC transport uses Windows messages to direct the notification content from the application to Snarl.  Consequently, this transport can only be used for local-to-local communication (that is, the application must be running on the same machine as Snarl), however it does support multi-user environments.
 
 (Read more about the Win32 IPC transport).
 
 ### SNP
-
-SNP is a TCP/IP based protocol which can direct notifications to both the local computer or to a remote computer.  This transport does not support multi-user environments.
-
-(Read more about SNP here).
+SNP (pronounced _"Snap"_) is a TCP/IP based protocol which can direct notifications to both the local computer or to a remote computer.  (Read more about SNP here).
 
 ### GNTP
-
-GNTP is a TCP/IP based protocol defined by the Growl notification application.  It follows a format similar to email MIME.  This transport does not support multi-user environments.
-
-(Read more about GNTP here).
+GNTP is a TCP/IP based protocol defined by the Growl notification application.  It follows a format similar to email MIME.  (Read more about GNTP here).
 
 ## Hybrid Transports
-
 Bit about them here
 
 ### SNP/HTTP
-
 SNP/HTTP (SNP over HTTP) is an extension to SNP which allows applications to communicate with Snarl using HTTP.  This can be particularly useful for browser-based applications which do not have access to the local computer's IP sockets.  While not a transport in its own right, it acts in a very similar way to one by translating incoming HTTP requests and then passing them to Snarl using the Win32 IPC transport.
 
 Read more about SNP/HTTP here.
@@ -128,7 +122,7 @@ Event codes are used when Snarl notifies the sending that something has happened
 
 |Name|Code|Description|
 |----|----|-----------|
-|`SNARL_NOTIFY_GONE`|301|Reserved for future use|
+|`SNARL_NOTIFY_GOODBYE`|301|Sent to subscribers when the server they're subscribed to is closing|
 |`SNARL_NOTIFY_CLICK`|302|Deprecated: notification was right-clicked|
 |`SNARL_NOTIFY_EXPIRED`|303|Notification timed out|
 |`SNARL_NOTIFY_INVOKED`|304|Notification was clicked by the user|
@@ -138,7 +132,6 @@ Event codes are used when Snarl notifies the sending that something has happened
 |`SNARL_NOTIFY_ACTION`|308|User selected an action from the notification's Actions menu|
 
 # Command Reference
-
 The following sections describe the various commands supported by Snarl.  Not all versions of Snarl support all commands, as newer iterations introduce new features.  Where commands are only supported by certain versions of Snarl, this is called out separately.
 
 Over time, commands may be renamed to make them more relevant (or, at least, less ambiguous).  The previous name(s) will remain supported, but new applications should use the current command.  Previous names are listed in the 'aliases' section.
