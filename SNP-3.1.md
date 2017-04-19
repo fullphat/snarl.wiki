@@ -1,13 +1,22 @@
 1. [Introduction](#introduction)
-2. [Overview](#overview)
-3. [Message Structure](#message-structure)  
+1. [Overview](#overview)
+1. [Message Structure](#message-structure)  
    i. [Requests](#request-structure)  
    ii. [Responses](#response-structure)
-4. [Callbacks](#callbacks)
-5. [Forwarding and Subscribing](#forwarding-and-subscribing)  
-   i. [Forwarding](#forwarding)  
-   ii. [Subscribing](#subscribing)
-6. [Security](#security)  
+1. [Requests](#requests)  
+   i. [`FORWARD`](#forward)  
+   ii. [`NOTIFY`](#notify)  
+   iii. [`REGISTER`](#register)  
+   iv. [`SUBSCRIBE`](#subscribe)  
+   v. [`UNSUBSCRIBE`](#unsubscribe)  
+
+1. [Responses](#responses)  
+   i. [`CALLBACK`](#callback)  
+   ii. [`GOODBYE`](#goodbye)  
+   iii. [`FAILED`](#failed)  
+   iv. [`SUCCESS`](#success)  
+
+1. [Security](#security)  
    i. [Authentication](#authentication)  
    ii. [Encryption](#encryption)
 
@@ -94,84 +103,24 @@ The response header is as follows:
 |`authentication`|The algorithm, key hash and salt used if authentication is required.|
 |`encryption`|The encryption algorithm and initialisation value used to secure the message content if it's encrypted.|
 
-### Callback Response
-If a `reply-port` or `forward-to` URL is specified in a `NOTIFY` request, resulting callbacks will be sent to the port or URL provided as a `callback` response.  The following will be included in the response:
 
-* If a `uid` was supplied when the notification was created, the same `uid` will be returned in the callback
-* Any `data-*` parameters supplied when the notification was created will also be returned in the callback
-* The server may also include additional information in terms of `x-` headers
+# Requests
 
-#### Example
-The following callback message indicates that a notification was closed by the end user.  The notification was created with a `uid` of `my_lame_uid` and included some additional `data-` parameters:
+## `FORWARD`
 
-    SNP/3.1 CALLBACK
-    uid: my_lame_uid
-    data-guardian: Len
-    data-wossname: cheese
-    data-place: On The Bus
-    END
+### Required Parameters
 
-### Goodbye Response
-Sent by a subscription server when it is closing.  This can be used to notify subscribers that they should no longer expect to received forwarded notifications.  The subscriber is free to attempt to reconnect (as the server may be restarting), but should wait a short period of time (at least 30 seconds) before doing so.
+|Name|Description|
+|----|-----------|
+|`source`|The name of the application sending the forwarded notification|
 
-> TBC: Response should include the `UID` of the subscription.
-
-    SNP/3.1 GOODBYE
-    uid: some_uid
-    END
-
-### Success Response
-An success response may contain additional information, however this will be relevant to the request the response pertains to.  Note that servers may include additional information in the form of `x-` header entries.  Servers should not return `data-` entries however.
-
-Example returning some data:
-
-    SNP/3.1 SUCCESS
-    data-example: some data here
-    data-value: 23
-    END
-
-Example returning no extra data:
-
-    SNP/3.1 OK
-    END
-
-### Failed Response
-A `FAILED` response indicates the request could not be processed by the server for some reason.  The response will contain the following parameters, and may contain additional information:
-
-|Name|Requirement|Description|
-|----|-----------|-----------|
-|`error-number`|Mandatory|The Snarl status code of the error as a positive integer|
-|`error-name`|Mandatory|The Snarl status code as a string|
-|`reason`|Mandatory|Further context or supporting information explaining the error.  Must be included, but may be blank|
-
-> Note that servers may include additional information in the form of `x-` header entries.  Servers _must not_ return `data-` entries however. 
-
-    SNP/3.1 FAILED
-    error-number: 202
-    error-name: NotRegistered
-    reason:
-    END
-
-### Terminator
-The response terminator is always: `END`
+### Optional Values
 
 
+### Notes
 
-
-# Forwarding and Subscribing
-## Forwarding
-SNP 3.1 supports the concept of forwarded notifications.  A forwarded notification will have originated from somewhere other than the instance of Snarl that is displaying it, however to all intents and purposes, it will appear no different to the end user.
-
-Forwards _must_ be acknowledged by the receiving client and the sender _should_ review the returned status code and act on it (for example, stop forwarding notifications if an error is returned).
-
-### Message Format
-A forwarded message is similar to a standard NOTIFY request, with the following differences:
-
-* The header action must be `FORWARD`;
-* It must include a `source:` parameter in the request content;
-* It must not include `app-id:` or `event-id` parameters;
-
-The server will use the client's IP address to help identify the source of the forwarded message.
+* Must not include `app-id:` or `event-id` parameters;
+* The server will use the client's IP address to help identify the source of the forwarded message.
 
 ### Example
 
@@ -182,18 +131,8 @@ The server will use the client's IP address to help identify the source of the f
     icon: stock:system-info
     END
 
-### Limitations
-Unlike standard notifications, forwarded notifications may be sent to a server without prior registration of the source application.  While this may seem to be a way to circumnavigate registering an application, developers should be aware of limitations around forwarded notifications:
 
-* Forwarded notifications are handled by the Snarl built-in `ForwardedNotification` event class.  This may be disabled by the end user to prevent any client from forwarding notifications;
-
-* The listener used by the client to transmit the forwarded notification to Snarl may be configured to reject forwarded notifications;
-
-* The listener used by the client to transmit the forwarded notification to Snarl may be configured to require authorisation before accepting the message;
-
-* Forwarded notifications displayed by Snarl receive a specific badge icon and application icon which cannot be changed by the client application (although the notification icon itself can).
-
-## Subscribing
+## `SUBSCRIBE`
 
 A subscription is a request from a client to a server where the client asks to receive notifications from the server.  The notifications will be sent as forwarded messages, rather than traditional notifications.  The client can request all notifications, or only certain notifications, however the server ultimately decides which notifications it will forward.
 
@@ -230,7 +169,7 @@ Request which asks for notifications to be sent to `http://mysever:4444/bucket/`
     forward-to: http://mysever:4444/bucket/
     END
 
-## Unsubscribing
+## `UNSUBSCRIBE`
 
 If the client no longer wants to receive notifications, it should unsubscribe.  It can do this by issuing an `UNSUBSCRIBE` request from the same IP address that was used for the initial subscription.  It must also include the `uid` that was used in the initial subscription.
 
@@ -253,6 +192,83 @@ A server may need to stop serving notifications (for example, it may need to res
     END
 
 On receiving a `GOODBYE` response, a client should assume it will no longer receive any further forwarded notifications from the server.  The client may choose to resubscribe, however it should wait a small amount of time (no less than 30 seconds) before doing so.
+
+
+
+
+# Responses
+
+## `CALLBACK`
+If a `reply-port` or `forward-to` URL is specified in a `NOTIFY` request, resulting callbacks will be sent to the port or URL provided as a `callback` response.  The following will be included in the response:
+
+* If a `uid` was supplied when the notification was created, the same `uid` will be returned in the callback
+* Any `data-*` parameters supplied when the notification was created will also be returned in the callback
+* The server may also include additional information in terms of `x-` headers
+
+### Example
+The following callback message indicates that a notification was closed by the end user.  The notification was created with a `uid` of `my_lame_uid` and included some additional `data-` parameters:
+
+    SNP/3.1 CALLBACK
+    uid: my_lame_uid
+    data-guardian: Len
+    data-wossname: cheese
+    data-place: On The Bus
+    END
+
+## `FAILED`
+
+A `FAILED` response indicates the request could not be processed by the server for some reason.  The response will contain the following parameters, and may contain additional information:
+
+|Name|Requirement|Description|
+|----|-----------|-----------|
+|`error-number`|Mandatory|The Snarl status code of the error as a positive integer|
+|`error-name`|Mandatory|The Snarl status code as a string|
+|`reason`|Mandatory|Further context or supporting information explaining the error.  Must be included, but may be blank|
+
+> Note that servers may include additional information in the form of `x-` header entries.  Servers _must not_ return `data-` entries however. 
+
+    SNP/3.1 FAILED
+    error-number: 202
+    error-name: NotRegistered
+    reason:
+    END
+
+
+
+## `GOODBYE`
+
+Sent by a subscription server when it is closing.  This can be used to notify subscribers that they should no longer expect to received forwarded notifications.  The subscriber is free to attempt to reconnect (as the server may be restarting), but should wait a short period of time (at least 30 seconds) before doing so.
+
+> TBC: Response should include the `UID` of the subscription.
+
+    SNP/3.1 GOODBYE
+    uid: some_uid
+    END
+
+
+## `SUCCESS`
+
+An success response may contain additional information, however this will be relevant to the request the response pertains to.  Note that servers may include additional information in the form of `x-` header entries.  Servers should not return `data-` entries however.
+
+Example returning some data:
+
+    SNP/3.1 SUCCESS
+    data-example: some data here
+    data-value: 23
+    END
+
+Example returning no extra data:
+
+    SNP/3.1 SUCCESS
+    END
+
+
+
+
+
+
+
+
 
 
 # Security
