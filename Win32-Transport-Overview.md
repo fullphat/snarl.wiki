@@ -125,7 +125,11 @@ On receiving a `GOODBYE` response, a client should assume it will no longer rece
 
 ## Authentication
 
+* `auth`
+* `auth=MD5:A1B2C3D4E5F6.99887766554433221100`
 
 ## Encryption
+
+Supported, but different message?
 
 
