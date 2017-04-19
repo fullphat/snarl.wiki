@@ -94,7 +94,7 @@ The server will use the client's `reply-to` window.
 ## Subscribing
 
 * Only http?
-* Use `reply-to` rather than reply port.
+* `reply-port` is window handle
 * Receive forwards at the window
 * Use `uid`
 * Return value?
