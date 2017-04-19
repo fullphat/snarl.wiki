@@ -59,16 +59,14 @@ The Win32 IPC transport uses Windows messages to direct the notification content
 ### SNP
 SNP (pronounced _"Snap"_) is a TCP/IP based protocol which can direct notifications to both the local computer or to a remote computer.  (Read more about SNP here).
 
+### SNP/HTTP
+SNP/HTTP (pronounced _"Snap over HTTP"_) is an extension to SNP which allows applications to communicate with Snarl using HTTP.  This can be particularly useful for browser-based applications which do not have access to the local computer's IP sockets.  While not a transport in its own right, it acts in a very similar way to one by translating incoming HTTP requests and then passing them to Snarl using the Win32 IPC transport.
+
+[SNP-HTTP-Developer-Guide](Read more about SNP/HTTP here).
+
 ### GNTP
 GNTP is a TCP/IP based protocol defined by the Growl notification application.  It follows a format similar to email MIME.  (Read more about GNTP here).
 
-## Hybrid Transports
-Bit about them here
-
-### SNP/HTTP
-SNP/HTTP (SNP over HTTP) is an extension to SNP which allows applications to communicate with Snarl using HTTP.  This can be particularly useful for browser-based applications which do not have access to the local computer's IP sockets.  While not a transport in its own right, it acts in a very similar way to one by translating incoming HTTP requests and then passing them to Snarl using the Win32 IPC transport.
-
-Read more about SNP/HTTP here.
 
 # Status Codes
 
