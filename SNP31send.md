@@ -51,7 +51,7 @@ SNP31send is a .net application so can only be used on Windows.  For non-Windows
 ## Forwarding
 
 
-## Subscribing and unsubscribing
+## Subscribing and Unsubscribing
 
 
 
