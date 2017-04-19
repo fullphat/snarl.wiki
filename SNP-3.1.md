@@ -61,18 +61,14 @@ Both are very similar in format, however requests must include at least one line
 ### Header
 The header describes the nature of the request:
 
-**`SNP/{version} {action} [auth_type:key_hash.salt [encryption_type:iv]]`**
+**`{id/version} {action} [{authentication} [{encryption}]]`**
 
-`version` is always `3.1`
-`action` must be specified, and can be one of:
-
-* `FORWARD`
-* `NOTIFY`
-* `REGISTER`
-* `SUBSCRIBE`
-* `UNSUBSCRIBE`.
-
-`auth_type` and `encryption_type` are optional and define the authorisation and encryption types respectively.  See the [security](#security) section for more details.
+|Item|Description|
+|----|-----------|
+|`id/version`|Indicates the version of the protocol to be used.  Always `SNP/3.1`.|
+|`action`|Indicates the request type.  There are currently five types of request: `FORWARD`, `NOTIFY`, `REGISTER`, `SUBSCRIBE`, `UNSUBSCRIBE`.|
+|`authentication`|The algorithm, key hash and salt used if authentication is required.|
+|`encryption`|The encryption algorithm and initialisation value used to secure the message content if it's encrypted.|
 
 ### Content
 Each line of content is formatted in a similar way to MIME and HTTP headers, as a key/value pair separated with a colon and a space character:
@@ -93,14 +89,14 @@ Each line of content is formatted in a similar way to MIME and HTTP headers, as 
 ### Header
 The response header is as follows:
 
-`{id/version} {response_type} [hash_type:key_hash.salt [encryption_type:iv_value]]`
+**`{id/version} {response_type} [{authentication} [{encryption}]]`**
 
 |Item|Description|
 |----|-----------|
 |`id/version`|Returns the highest version of the protocol supported.  Always `SNP/3.1`.|
 |`response_type`|Indicates the response type.  There are currently four types of response: `CALLBACK`, `FAILED`, `GOODBYE` and `SUCCESS`.|
-|`hash_type`|The hashing algorithm used to generate the key hash if authentication was used.|
-|`encryption_type`|The encryption algorithm used to secure the message content if encryption was used.|
+|`authentication`|The algorithm, key hash and salt used if authentication is required.|
+|`encryption`|The encryption algorithm and initialisation value used to secure the message content if it's encrypted.|
 
 ### Callback Response
 If a `reply-port` or `forward-to` URL is specified in a `NOTIFY` request, resulting callbacks will be sent to the port or URL provided as a `callback` response.  The following will be included in the response:
