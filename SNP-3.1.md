@@ -8,14 +8,12 @@
    ii. [`NOTIFY`](#notify)  
    iii. [`REGISTER`](#register)  
    iv. [`SUBSCRIBE`](#subscribe)  
-   v. [`UNSUBSCRIBE`](#unsubscribe)  
-
+   v. [`UNSUBSCRIBE`](#unsubscribe)
 1. [Responses](#responses)  
    i. [`CALLBACK`](#callback)  
    ii. [`GOODBYE`](#goodbye)  
    iii. [`FAILED`](#failed)  
-   iv. [`SUCCESS`](#success)  
-
+   iv. [`SUCCESS`](#success)
 1. [Security](#security)  
    i. [Authentication](#authentication)  
    ii. [Encryption](#encryption)
