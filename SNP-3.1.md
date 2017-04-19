@@ -197,7 +197,11 @@ On receiving a `GOODBYE` response, a client should assume it will no longer rece
 # Responses
 
 ## `CALLBACK`
+### Standard Content
 If a `reply-port` or `forward-to` URL is specified in a `NOTIFY` request, resulting callbacks will be sent to the port or URL provided as a `callback` response.  The following will be included in the response:
+
+### Optional Content
+### Notes
 
 * If a `uid` was supplied when the notification was created, the same `uid` will be returned in the callback
 * Any `data-*` parameters supplied when the notification was created will also be returned in the callback
@@ -214,8 +218,9 @@ The following callback message indicates that a notification was closed by the e
     END
 
 ## `FAILED`
+A `FAILED` response indicates the request could not be processed by the server for some reason.
 
-A `FAILED` response indicates the request could not be processed by the server for some reason.  The response will contain the following parameters, and may contain additional information:
+### Standard Content
 
 |Name|Requirement|Description|
 |----|-----------|-----------|
@@ -223,7 +228,13 @@ A `FAILED` response indicates the request could not be processed by the server f
 |`error-name`|Mandatory|The Snarl status code as a string|
 |`reason`|Mandatory|Further context or supporting information explaining the error.  Must be included, but may be blank|
 
-> Note that servers may include additional information in the form of `x-` header entries.  Servers _must not_ return `data-` entries however. 
+### Optional Content
+Servers may include additional information in the form of `x-` header entries.  Servers _must not_ return `data-` entries however. 
+
+### Notes
+None.
+
+### Example
 
     SNP/3.1 FAILED
     error-number: 202
@@ -237,7 +248,16 @@ A `FAILED` response indicates the request could not be processed by the server f
 
 Sent by a subscription server when it is closing.  This can be used to notify subscribers that they should no longer expect to received forwarded notifications.  The subscriber is free to attempt to reconnect (as the server may be restarting), but should wait a short period of time (at least 30 seconds) before doing so.
 
+### Standard Content
+
+
+### Optional Content
+
+### Notes
+
 > TBC: Response should include the `UID` of the subscription.
+
+### Example
 
     SNP/3.1 GOODBYE
     uid: some_uid
@@ -246,7 +266,17 @@ Sent by a subscription server when it is closing.  This can be used to notify su
 
 ## `SUCCESS`
 
-An success response may contain additional information, however this will be relevant to the request the response pertains to.  Note that servers may include additional information in the form of `x-` header entries.  Servers should not return `data-` entries however.
+### Standard Content
+None.
+
+### Optional Content
+A success response may contain additional information, however this will be relevant to the request the response pertains to.
+
+Servers may include additional information in the form of `x-` header entries.  Servers should not return `data-` entries however.
+
+### Notes
+
+### Examples
 
 Example returning some data:
 
@@ -259,14 +289,6 @@ Example returning no extra data:
 
     SNP/3.1 SUCCESS
     END
-
-
-
-
-
-
-
-
 
 
 # Security
