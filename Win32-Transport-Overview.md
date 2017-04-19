@@ -12,7 +12,9 @@
    ii. [Encryption](#encryption)
 
 # Introduction
-The Win32 transport is the original transport shipped with the earliest releases of Snarl.  This transport is the most flexible, however does have certain limitations.  Key points to note are:
+The Win32 transport is the original transport shipped with the earliest releases of Snarl.  This transport is the most flexible, however does have certain limitations.
+
+Key points to note are:
 
 * The transport uses the [Windows messaging subsystem](https://msdn.microsoft.com/en-us/library/windows/desktop/ms644950(v=vs.85).aspx) rather than the network stack.  This avoids issues with local firewall rules, snooping of network traffic, and implementation of complex protocols.
 
