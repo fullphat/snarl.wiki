@@ -1,9 +1,10 @@
 
 1. [Introduction](#introduction)
 1. [Status Codes](#status-codes)  
-   i. [Communication Errors](#communication-errors)  
-   ii. [Application Errors](#application-errors)  
-   iii. [Events](#events)
+   i. [Client Errors](#client-errors)  
+   ii. [Server Errors](#server-errors)  
+   iii. [Informational Codes](#informational-codes)  
+   iv. [Event Identifiers](#event-identifiers)
 1. [Command Reference](#command-reference)  
    [`addaction`](#addaction)  
    [`addevent`](#addevent)  
@@ -55,15 +56,15 @@ Currently, Snarl supports four transports:
 
 |Name|Description|
 |----|-----------|
-|Win32 IPC|The Win32 IPC transport uses Windows messages to direct the notification content from the application to Snarl.  Consequently, this transport can only be used for local-to-local communication (that is, the application must be running on the same machine as Snarl), however it does support multi-user environments.|
-|[Snarl Network Protocol (SNP)](SNP-Overview)|SNP (pronounced _"Snap"_) is a TCP/IP based protocol which can direct notifications to both the local computer or to a remote computer.|
-|[SNP over HTTP (SNP/HTTP)](SNP-HTTP-Developer-Guide)|Pronounced _"Snap over HTTP"_.  Provides access to the Snarl API using a RESTful HTTP approach.|
-|Growl Notification Transport Protocol (GNTP)|GNTP is a TCP/IP based protocol defined by the Growl notification application.  It follows a format similar to email MIME.|
+|Win32|The Win32 transport uses the Windows messaging subsystem, consequently this transport can only be used for local-to-local communication (that is, the client must be running on the same machine as the server).|
+|[Snarl Network Protocol (SNP)](SNP-Overview)|Pronounced _"Snap"_, is a network protocol that supports cross-platform local-to-local and remote-to-remote communications.|
+|[SNP over HTTP (SNP/HTTP)](SNP-HTTP-Developer-Guide)|Pronounced _"Snap over HTTP"_, provides access to the API using a RESTful HTTP approach.|
+|Growl Notification Transport Protocol (GNTP)|A network protocol defined by the Growl notification application.|
 
 # Status Codes
-All requests will return a status code, with a status code of zero usually indicating success, greater than zero indicating success and some returned data (the status code is the returned data), and less than zero indicating an error.
+All requests will return a _status code_, with a status code of zero indicating success and any other value indicating an error or informational response.
 
-How the status code is returned to the client depends on the transport used.  For example, the Win32 IPC transport is, by its own nature, limited to returning a `uint32` value so it will simply return the raw status code.  Other transports are not as constrained and will therefore be able to return not only return the status code, but also additional human-readable content to make debugging easier.
+How the status code is returned to the client very much depends on the transport used.  For example, the Win32 transport is by its own nature limited to returning a `uint32` value, so it will simply return the raw status code.  Other transports are not as constrained and will therefore be able to return not only return the status code, but other meta data, and even additional human-readable content to make debugging problems easier.
 
 MOVE THIS BIT INTO WIN32 TRANSPORT:
 
@@ -79,10 +80,12 @@ Status codes are grouped into a series of blocks:
 |250 to 299|Informational codes|
 |300 to 349|Event identifiers|
 
-Again, not all transports provide all status codes.  For example, SNP 3.1 defines a `GOODBYE` response, but this response does not use the `SNARL_NOTIFY_GOODBYE` event identifier.  See the individual transport for details of which codes are supported.
+In the same way that it is down to the transport to communicate the response back to the client, not all transports provide all status codes.  For example, SNP 3.1 defines a `GOODBYE` response, but this response does not use the `SNARL_NOTIFY_GOODBYE` event identifier.  See the individual transport documentation for details of which codes are supported.
 
 ## Client Errors
 These codes indicate the failure was at the client end.  For this reason, the server cannot return many of these codes directly (for example `SNARL_ERROR_HOST_UNKNOWN` could never be returned by the server), however they are provided so that intermediary libraries can return a consistent set of status codes to client applications:
+
+CHANGE THESE TO USE THE SNARLLIB ENUM:
 
 |Name|Code|Description|
 |--------|---------|--------|
@@ -101,6 +104,8 @@ These codes indicate the failure was at the client end.  For this reason, the se
 
 ## Server Errors
 The following indicate that a successful connection to the server was made, but the server was not able to complete the request:
+
+CHANGE THESE TO USE THE SNARLLIB ENUM:
 
 |Name|Code|Description|
 |--------|---------|--------|
@@ -124,6 +129,8 @@ Event identifiers are used when Snarl notifies the sending that something has ha
 EXTRA NOTES:
 
 * Win32 sends event response to reply-to window, _GOODBYE is sent to subscribers.
+
+CHANGE THESE TO USE THE SNARLLIB ENUM:
 
 |Name|Code|Description|
 |----|----|-----------|
