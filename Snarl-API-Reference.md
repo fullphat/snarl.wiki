@@ -63,23 +63,30 @@ Currently, Snarl supports four transports:
 # Status Codes
 All requests will return a status code, with a status code of zero usually indicating success, greater than zero indicating success and some returned data (the status code is the returned data), and less than zero indicating an error.
 
-> _**It's up to the specific transport as to how it handles returned status codes:**_  The Win32 IPC transport is, by its own nature, limited to returning a Uint32 value so it will return the raw API value.  Other transports - for example - SNP/HTTP are not as limited and will therefore not only return the error value, but may also return additional human-readable content to make debugging easier.
+How the status code is returned to the client depends on the transport used.  For example, the Win32 IPC transport is, by its own nature, limited to returning a `uint32` value so it will simply return the raw status code.  Other transports are not as constrained and will therefore be able to return not only return the status code, but also additional human-readable content to make debugging easier.
+
+MOVE THIS BIT INTO WIN32 TRANSPORT:
 
 > _**Status code convention:**_ although errors are returned as negative values, convention is to convert these into positive numbers before presenting them to the user.  The transport must therefore provide a mechanism for distinguishing between success (a positive status code) and failure (a negative status code).
 
 Status codes are grouped into a series of blocks:
 
-* Success (0)
-* Client errors (100 to 199)
-* Server errors (200 to 249)
-* Informational codes (250 to 299)
-* Event identifiers (300 to 399)
+|Range|Block|
+|-----|-----|
+|0|Success|
+|100 to 199|Client errors|
+|200 to 249|Server errors|
+|250 to 299|Informational codes|
+|300 to 349|Event identifiers|
+
+Again, not all transports provide all status codes.  For example, SNP 3.1 defines a `GOODBYE` response, but this response does not use the `SNARL_NOTIFY_GOODBYE` event identifier.  See the individual transport for details of which codes are supported.
 
 ## Client Errors
-These codes indicate the failure was at the client end.  Note that not all of these codes are returned by Snarl (for example ERROR_HOST_UNKNOWN can only be return by an intermediary library):
+These codes indicate the failure was at the client end.  For this reason, the server cannot return many of these codes directly (for example `SNARL_ERROR_HOST_UNKNOWN` could never be returned by the server), however they are provided so that intermediary libraries can return a consistent set of status codes to client applications:
 
 |Name|Code|Description|
 |--------|---------|--------|
+|`SNARL_ERROR_NOT_INITIALISED`|100|TBA|
 |`SNARL_ERROR_FAILED`|101|General failure of some sort|
 |`SNARL_ERROR_UNKNOWN_COMMAND`|102|The command was not recognised|
 |`SNARL_ERROR_TIMED_OUT`|103|Snarl took too long to respond|
@@ -89,15 +96,8 @@ These codes indicate the failure was at the client end.  Note that not all of th
 |`SNARL_ERROR_ARG_MISSING`|109|A required argument was missing|
 |`SNARL_ERROR_SYSTEM`|110|Internal system error|
 |`SNARL_ERROR_ACCESS_DENIED`|121|The command was not allowed|
-
-ADD:
-
-ERROR_NOT_INITIALISED
-ERROR_HOST_UNKNOWN
-ERROR_CONNECTION_FAILED
-ACCESS_DENIED should really be in the 2xx range.
-
-
+|`SNARL_ERROR_HOST_UNKNOWN`|TBA|The specified host could not be resolved|
+|`SNARL_ERROR_CONNECTION_FAILED`|TBA|A connection to the host and port could not be made|
 
 ## Server Errors
 The following indicate that a successful connection to the server was made, but the server was not able to complete the request:
