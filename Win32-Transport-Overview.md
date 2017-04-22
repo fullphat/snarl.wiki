@@ -48,9 +48,11 @@ Additionally, attempting to use ampersands and equals signs within arguments wil
 ## Request Structure
 A Win32 request closely resembles the query and parameters of a URI in that it comprises of an _action_ and, optionally,  one or more _key/value_ pairs, as follows:
 
-**`action?[key=value]&[key=value]&...`**
+**`action[ authentication]?[key=value]&[key=value]&...`**
 
-`action` must be specified, and can be one of the [standard API actions].
+`action` must be specified, and can be one of the [standard API actions]
+
+`authentication` comprises the hashed key of a password computed using a supported algorithm 
 
 ### Example Request
 
@@ -125,11 +127,15 @@ On receiving a `GOODBYE` response, a client should assume it will no longer rece
 
 ## Authentication
 
+From Snarl 5.0, the Win32 transport natively supports authentication, as follows:
+
+`notify MD5:A1B2C3D4E5F6.99887766554433221100?app-sig=test.my_app&title=Hello, world!&text=This is a notification`
+
+
 * `auth`
-* `auth=MD5:A1B2C3D4E5F6.99887766554433221100`
+* `auth=`
 
 ## Encryption
 
 Supported, but different message?
-
 
