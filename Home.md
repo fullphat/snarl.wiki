@@ -25,8 +25,4 @@ This is the starting point if you’re setting out on developing for Snarl.  Sna
 * Snarl Notification Protocol - SNP is a cross-platform protocol used to transmit notifications between computers on the same network. Read more (and contribute) to SNP 4.0, the next iteration of this protocol.
 
 
-## Submitting Patches
-At the moment we have no formal method of accepting patches to the Snarl codebase.  However, if you’d like to submit a patch, in the first instance raise a request on the developer forum and we’ll guide you through the process.
 
-## Source Code
-The source code for Snarl is hosted on Github.  This link will take you to the landing page which allows you to browse the source tree and provides instructions on how to check the source code out.
