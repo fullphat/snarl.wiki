@@ -20,9 +20,7 @@ This is the starting point if you’re setting out on developing for Snarl.  Sna
 
 ## Libraries and Frameworks
 
-* Snarl Framework - A drop-in COM-based framework that you can use in VB6, .net and other platforms which support COM.  Note that a version of the framework specifically for .net is currently in development – you can read the user guide here.
-
-* Snarl Notification Protocol - SNP is a cross-platform protocol used to transmit notifications between computers on the same network. Read more (and contribute) to SNP 4.0, the next iteration of this protocol.
-
-
+* libSnarl - A drop-in .net framework that provides basic Snarl connectivity.
+* libSnp31 - SNP 3.1 framework
+* libsnpd - Discovery client and server framework
 
