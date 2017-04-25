@@ -14,7 +14,7 @@ This is the starting point if you’re setting out on developing for Snarl.  Sna
 
 ## Other Documentation
 
-* [Tutorials](http://snarl.fullphat.net/category/tutorials/) - A series of (simple tutorials) that explains how specific features work, and get you up and running quickly.
+* [Tutorials](http://snarl.fullphat.net/category/tutorials/) - A series of simple tutorials that explains how specific features work, and get you up and running quickly.
 
 * [Concepts](http://snarl.fullphat.net/category/concepts/) - Thoughts and ideas about how Snarl could be used to further human development, reduce global conflict, or possibly just keep up with sports scores.
 
