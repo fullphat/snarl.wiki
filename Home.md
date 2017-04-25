@@ -20,7 +20,7 @@ This is the starting point if you’re setting out on developing for Snarl.  Sna
 
 ## Libraries and Frameworks
 
-* libSnarl - A drop-in .net framework that provides basic Snarl connectivity.
-* libSnp31 - SNP 3.1 framework
-* libsnpd - Discovery client and server framework
+* `libSnarl` - A drop-in .net framework that provides basic Snarl connectivity.
+* `libSnp31` - SNP 3.1 framework
+* `libsnpd` - Discovery client and server framework
 
