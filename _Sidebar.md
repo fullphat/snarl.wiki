@@ -7,7 +7,7 @@ Snarl Developer Docs
 
 Other Components
 * [Snarl Network Protocol](https://github.com/fullphat/snarl_network_protocol/wiki)
-* [SNPD] ()
+* SNPD
 
 Win32 Transport
 * [Overview](Win32-Transport-Overview)
