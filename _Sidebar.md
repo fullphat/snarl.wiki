@@ -5,25 +5,17 @@ Snarl Developer Docs
 * [Notification Guidelines](Notification-Guidelines)
 * [Services API](Services-API)
 
+Other Components
+* [Snarl Network Protocol](https://github.com/fullphat/snarl_network_protocol/wiki)
+* [SNPD] ()
+
 Win32 Transport
 * [Overview](Win32-Transport-Overview)
 
-SNP
-* [Overview](SNP-Overview)
-* [SNP 1](SNP-1)
-* [SNP 2](SNP-2)
-* [SNP 3](SNP-3)
-* [SNP 3.1](SNP-3.1)
-
-SNP/HTTP
-* [Developer Guide](SNP-HTTP-Developer-Guide)  
-* [API Reference](SNP-HTTP-API)
-* [Advanced Topics](SNP-HTTP-Advanced-Topics)
-* Previous versions
 
 Tutorials
-* [Subscribing to notifications](Subscribing-to-notifications)
+* `your_tutorial_here`
 
 Tools
-* [SNP31send](SNP31send)
+* `space_for_rent`
 
