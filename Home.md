@@ -11,6 +11,7 @@ This is the starting point if you’re setting out on developing for Snarl.  Sna
 ## Useful Links
 
 * [Developer forum](https://github.com/fullphat/snarl/issues) - hosted here on lovely GitHub!
+* [Snarl Network Protocol](https://github.com/fullphat/snarl_network_protocol/wiki)
 
 ## Other Documentation
 
