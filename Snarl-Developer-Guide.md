@@ -36,7 +36,9 @@ And with a title and text:
 
 You'll note that all of these notifications are displayed using the Grampf application - this is a built-in application provided by Snarl.  Grampf handles notifications not assigned to a registered application.
 
-> Note: unlike the built-in Snarl app, the user can disable Grampf, effectively blocking these "anonymous" notifications.  To properly display notifications, register an application and generate notifications using the application's identifier.
+Unlike the built-in Snarl app, the user can disable Grampf, effectively blocking these "anonymous" notifications.  To properly display notifications, register an application and generate notifications using the application's identifier:
+
+`notify?app-sig=chairs_r_us&icon=stock:misc-chair`
 
 
 
@@ -206,4 +208,3 @@ The cryptographically secure salt byte array used to generate the key hash.  Lik
 To encrypt a message, the header must contain a valid authentication algorithm and associated key hash and salt plus a valid encryption algorithm and initialisation value (iv).
 
 > Not all transports support encryption - refer to the individual transport documentation for details.
-
