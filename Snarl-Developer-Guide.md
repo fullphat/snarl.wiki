@@ -26,7 +26,7 @@ Snarl can display icons from image files, stock icons included with the Snarl di
 
 The `prefix` defines the type of icon to use, and `data` provides accompanying data (usually a path of some sort to the icon itself).  Most image formats are supported, however PNG or JPEG are preferred as these include support for transparency.  Animated GIFs are not supported.
 
-`data` can be any one of the following:
+The following icon types are defined:
 
 |Prefix|Data|
 |-----|-----------|
