@@ -20,16 +20,15 @@
 ## Displaying Notifications
 
 ## Icons
-
 Snarl can display icons from image files, stock icons included with the Snarl distributable (and available on the web), URLs, and from resource files.  Snarl 5.0 introduces a new way to indicate which icon should be used, as follows:
 
-**`icon={type}:{value}`**
+**`icon={prefix}:{data}`**
 
-`type` defines the type of icon to use, and `value` provides accompanying data (usually a path of some sort to the icon itself).  Most image formats are supported, however PNG or JPEG are preferred as these include support for transparency.  Animated GIFs are not supported.
+The `prefix` defines the type of icon to use, and `data` provides accompanying data (usually a path of some sort to the icon itself).  Most image formats are supported, however PNG or JPEG are preferred as these include support for transparency.  Animated GIFs are not supported.
 
-`type` can be any one of the following:
+`data` can be any one of the following:
 
-|Type|Value|
+|Prefix|Data|
 |-----|-----------|
 |`app`|Path to resource file to use and (optionally) the index of the icon within the resource file to use.  Examples: `shell32.dll`, `shell32.dll,34`, `c:\myapp\mylib.dll,56`. `value` can also be `"."`, in which case the icon used to register the application is used.|
 |`file`|Absolute path to the file to be used.  Can be local (e.g. `c:\temp\myicon.png`) or remote (e.g. `\\myserver\myshare\myicon.png`)|
@@ -60,7 +59,7 @@ As can be seen, the callback is assigned as part of a `notify` request using the
 ### Callback Format
 The callback action follows a standard pattern, as follows:
 
-`callback-invoked={prefix}:{data}`
+**`callback-invoked={prefix}:{data}`**
 
 The different types of callback are as follows:
 
