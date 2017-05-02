@@ -1,15 +1,12 @@
-
-
 1. [Introduction](#introduction)  
-
 1. [The Basics](#the-basics)  
-   i. Registering and unregistering  
+   i. [Registering and Unregistering](#registering-and-unregistering)  
    ii. [Displaying notifications](#displaying-notifications)  
    iii. [Icons](#icons)  
-   iv. [Callbacks](#callbacks)
-
+   iv. [Callbacks](#callbacks)  
 1. [Advanced Topics](#advanced-topics)  
    i. [Application identifiers](#application-identifiers)  
+   ii. Actions 
 
 
 # Introduction
@@ -18,7 +15,7 @@
 
 # The Basics
 
-## Registering and unregistering
+## Registering and Unregistering
 
 ## Displaying Notifications
 
