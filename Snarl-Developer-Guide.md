@@ -42,7 +42,52 @@ Snarl can display icons from image files, stock icons included with the Snarl di
 
 
 ## Callbacks
-Snarl will send a callback response to a client when the user takes some action on a notification, or the notification disappears without any user interaction.  Callbacks can include additional information (such as details of the notification that the callback refers to), but this is down to the individual transport and any limitations imposed on it.
+Displaying a notification is something an application does - interacting with a notification is down to the user.  A user may dismiss the notification (by clicking anywhere on the notification body), leave it to expire naturally by not interacting with it at all, or "accept" the notification.  
+
+To accept a notification, the notification must present a button that the user can click.  To display the button requires the notification is created with a _callback_.
+
+(notification with a callback)
+
+The callback is assigned as part of the `notify` request using the following parameters:
+
+|Name|Description|
+|----|-----------|
+|`callback-invoked`|The action to perform when the user accepts the notification|
+|`callback-invoked-args`|Additional arguments to include in the callback|
+|`callback-label`|The label to use in the button|
+
+### Callback Format
+
+The callback action follows a standard pattern, as follows:
+
+`callback-invoked={prefix}:{data}`
+
+The different types of callback are as follows:
+
+|Prefix|Description|`data`|
+|------|-----------|------|
+|`file`|Launches the specified file|Additional arguments to include|
+|`get`|Sends an HTTP GET request to a particular URL.  The notification's `uid` and `data-` parameters are included in the URL as parameters|The URL to send the request to|
+|`post`|Sends an HTTP POST request to a particular URL.  The notification's `uid` and `data-` parameters are included in the request as JSON content|The URL to send the request to|
+|`uid`|Causes Snarl to send a message using the same transport that created the notification|Leave blank|
+|`url`|Launches the specified URL using the client's default browser|The URL to open|
+
+### Dynamic Callbacks
+If `uid:` is specified as the callback, Snarl will send a message to the application that created the notification using the same transport that generated the notification.  This will be sent as an _Out-of-Cycle message_ - see the individual transport documentation for how that is handled by the transport being used.
+
+
+### Other Callbacks
+In addition to triggering a callback when a notification is accepted by the user, client applications can also receive callbacks when a notification expires, is snoozed, or is dismissed by the user.  The following table describes these callbacks:
+
+|Parameter|Description|
+|---------|-----------|
+|`callback-dismissed`|Triggered when the notification is dismissed by the user|
+|`callback-expired`|Triggered when the notification disappears naturally without being interacted with by the user|
+|`callback-snoozed`|Triggered when the notification is snoozed by the user|
+
+All of the above follow the same format as `callback-invoked` described above.  Additional arguments can also be supplied in the same way (e.g. `callback-expired-args`), however `callback-label` only applies if `callback-invoked` is used.
+
+
 
 ## Notes
 
