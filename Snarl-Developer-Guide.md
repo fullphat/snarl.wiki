@@ -65,9 +65,9 @@ The different types of callback are as follows:
 
 |Prefix|Description|Data Value|
 |------|-----------|----------|
-|`file`|Launches the specified file|Additional arguments to pass to the file|
-|`get`|Sends an HTTP GET request to a particular URL.  The notification's `uid` and `data-` parameters are included in the URL as parameters|The URL to send the request to|
-|`post`|Sends an HTTP POST request to a particular URL.  The notification's `uid` and `data-` parameters are included in the request as JSON content|The URL to send the request to|
+|`file`|Launches a file|The full path to the file.  This can be a standard path (e.g. `c:\temp\myapp.exe`) or a UNC (e.g. `\\myserver\myshare\myapp.exe`)|
+|`get`|Sends a HTTP GET request to a particular URL.  The notification's `uid` and `data-` parameters are included in the URL query|The URL to send the request to|
+|`post`|Sends a HTTP POST request to a particular URL.  The notification's `uid` and `data-` parameters are included in the request as JSON content|The URL to send the request to|
 |`uid`|Causes Snarl to send a message using the same transport that created the notification.  See Dynamic Callbacks below.|Leave blank|
 |`url`|Launches the specified URL using the client's default browser|The URL to open|
 
