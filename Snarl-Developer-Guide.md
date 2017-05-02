@@ -18,6 +18,27 @@
 ## Registering and Unregistering
 
 ## Displaying Notifications
+Showing a notification on-screen is very straightforward:
+
+`notify?title=Hi!`
+
+Will generate the following:
+
+(Pic)
+
+Alternatively, you can have just an icon:
+
+`notify?icon=stock:misc-chair`
+
+And with a title and text:
+
+`notify?title=Hi!&text=Take a seat...&icon=stock:misc-chair`
+
+You'll note that all of these notifications are displayed using the Grampf application - this is a built-in application provided by Snarl.  Grampf handles notifications not assigned to a registered application.
+
+> Note: unlike the built-in Snarl app, the user can disable Grampf, effectively blocking these "anonymous" notifications.  To properly display notifications, register an application and generate notifications using the application's identifier.
+
+
 
 ## Icons
 Snarl can display icons from image files, stock icons included with the Snarl distributable (and available on the web), URLs, and from resource files.  Snarl 5.0 introduces a new way to indicate which icon should be used, as follows:
@@ -185,5 +206,4 @@ The cryptographically secure salt byte array used to generate the key hash.  Lik
 To encrypt a message, the header must contain a valid authentication algorithm and associated key hash and salt plus a valid encryption algorithm and initialisation value (iv).
 
 > Not all transports support encryption - refer to the individual transport documentation for details.
-
 
