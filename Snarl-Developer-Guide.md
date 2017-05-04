@@ -20,7 +20,7 @@
 ## Displaying Notifications
 Showing a notification on-screen is very straightforward:
 
-`notify?title=Hi!`
+`notify?title=Hello, world!`
 
 Will generate the following:
 
