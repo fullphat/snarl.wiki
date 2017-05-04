@@ -1,4 +1,5 @@
 1. [Introduction](#introduction)  
+
 1. [The Basics](#the-basics)  
    i. [Registering and Unregistering](#registering-and-unregistering)  
    ii. [Displaying notifications](#displaying-notifications)  
@@ -11,11 +12,6 @@
 
 # Introduction
 
-
-
-# The Basics
-
-## Registering and Unregistering
 
 ## Displaying Notifications
 Showing a notification on-screen is very straightforward:
@@ -44,6 +40,19 @@ Unlike the built-in Snarl app, the user can disable Grampf, effectively blocking
 
 `notify?app-sig=chairs_r_us&icon=stock:misc-chair`
 
+
+## Registering and Unregistering
+
+
+
+## Event Classes
+
+
+
+
+# The Basics
+
+
 ## Data and Headers
 Notification requests can include additional data and header information.  Additional data is included by prefixing the key name with `data-`, as follows:
 
@@ -55,7 +64,7 @@ For example:
 
 Snarl ignores all data parameters, but they are included in callback responses (if the transport supports it), forwarded notifications and when notifications are redirected to external services.
 
-Headers are considered to contain metadata about the notification itself.  They are included by prefixing the key name with `x-` as follows:
+Headers are considered to contain metadata about the notification itself.  They are included by prefixing the key name with `x-`, as follows:
 
 **`x-{key}={value}`**
 
