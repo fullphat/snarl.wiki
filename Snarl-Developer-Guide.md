@@ -24,7 +24,7 @@ Showing a notification on-screen is very straightforward:
 
 Will generate the following:
 
-(Pic)
+![Hello, world](http://fulllphat.net/docs/dev/hello world.png)
 
 Alternatively, you can have just an icon:
 
