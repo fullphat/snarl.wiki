@@ -41,17 +41,25 @@ Unlike the built-in Snarl app, the user can disable Grampf, effectively blocking
 `notify?app-sig=chairs_r_us&icon=stock:misc-chair`
 
 ## Data and Headers
-Notification requests can include additional data and header information.  Additional data is included by prefixing the key name with `data-`, for example:
+Notification requests can include additional data and header information.  Additional data is included by prefixing the key name with `data-`, as follows:
+
+**`data-{key}={value}`**
+
+For example:
 
 `data-number=23&data-superhero=Deadpool`
 
-Snarl ignores all data parameters, but they are included in callback responses (if the transport supports it).
+Snarl ignores all data parameters, but they are included in callback responses (if the transport supports it), forwarded notifications and when notifications are redirected to external services.
 
-Headers are considered to contain metadata about the notification itself.  They are included by prefixing the key name with `x-`, for example:
+Headers are considered to contain metadata about the notification itself.  They are included by prefixing the key name with `x-` as follows:
 
-`x-clacks-overhead=GNU Terry Pratchett`
+**`x-{key}={value}`**
 
-Again, Snarl ignores headers, but they are included in forwarded notifications and those redirected to external services.
+For example:
+
+`x-clacks-overhead=GNU Terry Pratchett&x-received-from=Ankh Morpork`
+
+Again, Snarl ignores headers, but they are included in forwarded notifications and those redirected to external services.  Headers are not included in callbacks however.
 
 
 ## Icons
