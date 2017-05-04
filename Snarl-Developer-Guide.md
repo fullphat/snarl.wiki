@@ -1,17 +1,17 @@
 1. [Introduction](#introduction)  
+   i. [Displaying notifications](#displaying-notifications)  
+   ii. [Registering and unregistering](#registering-and-unregistering)  
+   iii. [Event classes](#event-classes)
 
 1. [The Basics](#the-basics)  
-   i. [Registering and Unregistering](#registering-and-unregistering)  
-   ii. [Displaying notifications](#displaying-notifications)  
-   iii. [Icons](#icons)  
-   iv. [Callbacks](#callbacks)  
+   i. [Icons](#icons)  
+   ii. [Callbacks](#callbacks)  
 1. [Advanced Topics](#advanced-topics)  
    i. [Application identifiers](#application-identifiers)  
    ii. Actions 
 
 
 # Introduction
-
 
 ## Displaying Notifications
 Showing a notification on-screen is very straightforward:
