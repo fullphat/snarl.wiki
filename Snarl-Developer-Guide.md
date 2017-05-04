@@ -20,7 +20,7 @@
 ## Displaying Notifications
 Showing a notification on-screen is very straightforward:
 
-`notify?title=Hello, world!`
+**`notify?title=Hello, world!`**
 
 Will generate the following:
 
@@ -28,11 +28,15 @@ Will generate the following:
 
 Alternatively, you can have just an icon:
 
-`notify?icon=stock:misc-chair`
+**`notify?icon=stock:misc-chair`**
 
-And with a title and text:
+![Icon, only](http://fullphat.net/docs/dev/icon%20only.png)
 
-`notify?title=Hi!&text=Take a seat...&icon=stock:misc-chair`
+And with a title and some text:
+
+**`notify?title=Hello, world!&text=Chairs, chairs, chairs...&icon=stock:misc-chair`**
+
+![Chairs, chairs, chairs](http://fullphat.net/docs/dev/chairs%20chairs%20chairs.png)
 
 You'll note that all of these notifications are displayed using the Grampf application - this is a built-in application provided by Snarl.  Grampf handles notifications not assigned to a registered application.
 
