@@ -146,7 +146,7 @@ The following icon types are defined:
 |`stock`|The name of a stock icon to use|
 |`url`|A valid URL to the image to use|
 
-Multiple icon types can be supplied, so it is now possible to include a path to an icon on the local filesystem, a URL to the same icon, and the icon data encoded within the notification.  The displaying server can then decide which format is best to use (for example, a web-based service such as Boxcar would only be able to use the URL variant).  An example multi-icon request could look as follows:
+Multiple icon types can be supplied, so it is possible to include a path to an icon on the local filesystem, a URL to the same icon, and the icon data encoded within the notification.  The displaying server can then decide which format is best to use (for example, a web-based service such as Boxcar would only be able to use the URL variant).  An example multi-icon request could look as follows:
 
 **`notify?title=Icons galore!&icon-file=c:\temp\some_icon.png&icon-url=http://server.com/icons/icon.png&icon-phat64=..encoded_bytes..`**
 
