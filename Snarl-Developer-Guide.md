@@ -24,13 +24,13 @@ Will generate the following:
 
 Alternatively, you can have just an icon:
 
-**`notify?icon=stock:misc-chair`**
+**`notify?icon-stock=misc-chair`**
 
 ![Icon, only](http://fullphat.net/docs/dev/icon%20only.png)
 
 And with a title and some text:
 
-**`notify?title=Hello, world!&text=Chairs, chairs, chairs...&icon=stock:misc-chair`**
+**`notify?title=Hello, world!&text=Chairs, chairs, chairs...&icon-stock=misc-chair`**
 
 ![Chairs, chairs, chairs](http://fullphat.net/docs/dev/chairs%20chairs%20chairs.png)
 
@@ -38,7 +38,7 @@ You'll note that all of these notifications are displayed using the Grampf appli
 
 Unlike the built-in Snarl app, the user can disable Grampf, effectively blocking these "anonymous" notifications.  To properly display notifications, register an application and generate notifications using the application's identifier:
 
-`notify?app-sig=chairs_r_us&icon=stock:misc-chair`
+`notify?app-sig=chairs_r_us&icon-stock=misc-chair`
 
 
 ## Registering and Unregistering
@@ -130,20 +130,25 @@ Again, Snarl ignores headers, but they are included in forwarded notifications a
 
 
 ## Icons
-Snarl can display icons from image files, stock icons included with the Snarl distributable (and available on the web), URLs, and from resource files.  Snarl 5.0 introduces a new way to indicate which icon should be used, as follows:
+Snarl can display icons from image files, stock icons included with the Snarl distributable (and available over the Internet), URLs, and from resource files.  Snarl 5.0 introduces a new way to indicate which icon should be used, as follows:
 
-**`icon={prefix}:{data}`**
+**`icon-{prefix}={data}`**
 
 The `prefix` defines the type of icon to use, and `data` provides accompanying data (usually a path of some sort to the icon itself).  Most image formats are supported, however PNG or JPEG are preferred as these include support for transparency.  Animated GIFs are not supported.
 
 The following icon types are defined:
 
 |Prefix|Data|
-|-----|-----------|
-|`app`|Path to resource file to use and (optionally) the index of the icon within the resource file to use.  Examples: `shell32.dll`, `shell32.dll,34`, `c:\myapp\mylib.dll,56`. `value` can also be `"."`, in which case the icon used to register the application is used.|
+|------|----|
+
+|`resource`|Path to resource file to use and (optionally) the index of the icon within the resource file to use.  Examples: `shell32.dll`, `shell32.dll,34`, `c:\myapp\mylib.dll,56`. `value` can also be `"."`, in which case the icon used to register the application is used.|
+
 |`file`|Absolute path to the file to be used.  Can be local (e.g. `c:\temp\myicon.png`) or remote (e.g. `\\myserver\myshare\myicon.png`)|
+
 |`phat64`|A Phat64-encoded string containing the image data itself.  Phat64 encoding is simply Base64 encoding, but with any trailing `=` converted to `%` characters and all `CRLF`s stripped out.|
+
 |`stock`|The name of a stock icon to use|
+
 |`url`|A valid URL to the image to use|
 
 
