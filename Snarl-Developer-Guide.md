@@ -150,6 +150,7 @@ Multiple icon types can be supplied, so it is now possible to include a path to 
 
 **`notify?title=Icons galore!&icon-file=c:\temp\some_icon.png&icon-url=http://server.com/icons/icon.png&icon-phat64=..encoded_bytes..`**
 
+> You can still include an icon by simply specifying it in the `icon` property, however this is discouraged due to the limitations described above.
 
 
 ## Callbacks
