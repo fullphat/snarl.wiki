@@ -146,6 +146,11 @@ The following icon types are defined:
 |`stock`|The name of a stock icon to use|
 |`url`|A valid URL to the image to use|
 
+Multiple icon types can be supplied, so it is now possible to include a path to an icon on the local filesystem, a URL to the same icon, and the icon data encoded within the notification.  The displaying server can then decide which format is best to use (for example, a web-based service such as Boxcar would only be able to use the URL variant).  An example multi-icon request could look as follows:
+
+**`notify?title=Icons galore!&icon-file=c:\temp\some_icon.png&icon-url=http://server.com/icons/icon.png&icon-phat64=..encoded_bytes..`**
+
+
 
 ## Callbacks
 Displaying a notification is something an application does - interacting with a notification is down to the user.  A user may dismiss a notification (by clicking anywhere on the notification body), leave it to expire naturally by not interacting with it at all, or "accept" the notification.  To be able to accept a notification, the notification must present a button that the user can click; to display the button requires that the notification is created with a _callback_.
