@@ -140,15 +140,10 @@ The following icon types are defined:
 
 |Prefix|Data|
 |------|----|
-
 |`resource`|Path to resource file to use and (optionally) the index of the icon within the resource file to use.  Examples: `shell32.dll`, `shell32.dll,34`, `c:\myapp\mylib.dll,56`. `value` can also be `"."`, in which case the icon used to register the application is used.|
-
 |`file`|Absolute path to the file to be used.  Can be local (e.g. `c:\temp\myicon.png`) or remote (e.g. `\\myserver\myshare\myicon.png`)|
-
 |`phat64`|A Phat64-encoded string containing the image data itself.  Phat64 encoding is simply Base64 encoding, but with any trailing `=` converted to `%` characters and all `CRLF`s stripped out.|
-
 |`stock`|The name of a stock icon to use|
-
 |`url`|A valid URL to the image to use|
 
 
