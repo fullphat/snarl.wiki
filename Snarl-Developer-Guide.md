@@ -5,11 +5,16 @@
 
 1. [Features](#features)  
    i. [Icons](#icons)  
-   ii. [Playing a Sound](#playing-a-sound)  
    ii. [Callbacks](#callbacks)  
+   iii. [Playing a Sound](#playing-a-sound)  
+   iv. [Setting the Duration](#setting-the-duration)  
+   v. [Assigning a Priority](#assigning-a-priority)  
+   vi. [Supplying Custom Data](#supplying-custom-data)  
+   vii. [Headers](#headers)
 1. [Advanced Topics](#advanced-topics)  
    i. [Application identifiers](#application-identifiers)  
-   ii. Actions 
+   ii. [Actions](#actions)  
+   iii. [Indicating Sensitive Content](#indicating-sensitive-content)  
 
 
 # Introduction
@@ -52,83 +57,6 @@ Unlike the built-in Snarl app, the user can disable Grampf, effectively blocking
 
 
 # Features
-
-
-
-
-## Playing a Sound
-
-Snarl can play a sound when it displays the notification, as follows:
-
-`sound={prefix}:{data}`
-
-Prefix can be stock or file.
-
-> Although applications can provide their own sound for the notification to play, the user may configure Snarl to play a specific sound.
-
-
-## Setting the Duration
-The amount of time a notification should remain on-screen can be set using the `duration` property, as follows:
-
-**`duration={seconds}`**
-
-There are two special values which can be used: zero, to indicate that the notification should remain on-screen until specifically dismissed by the user, and -1 (the default) to indicate that the notification should remain on-screen for the default amount of time (which is user-configurable).
-
-> Any value supplied should be considered as a _suggested_ duration.  Snarl may impose restrictions on the value supplied - especially if the notification has a low priority, or will be displayed non-interactively.  Generally speaking, applications should avoid prescribing the amount of time a notification should remain on screen and leave it to Snarl and the user to decide.
-
-## Assigning a Priority
-
-A priority is assigned using the `priority` property:
-
-priority={-1|0|1}
-
-A priority of -1 indicates the notification is of low importance and, as such, isn't detrimental to the user if they don't actually see if appear.  A priority of 1 indicates the notification is of high importance, in which case Snarl will attempt to ensure the notification is displayed to the user; a priority of zero is effectively a no-op - Snarl treats the notification as a regular notification.
-
-With the release of Snarl 2.4, each application may only have one low priority notification may be on-screen at any one time.  When a new low priority notification appears, any existing low priority notification the application may have created is removed before the new one is displayed.  Additionally, low priority notifications are not displayed or logged as missed while the user is away or busy.
-
-Conversely, high priority notifications are displayed even when Snarl's Do Not Disturb mode is enabled. For this reason alone they should be used very sparingly (see the Notification Guidelines section for more information).  Examples of notifications for which a high priority might be suitable include:
-Low power warning on a battery-powered system;
-Anti-Virus infection detection;
-UPS power supply activating.
-Of course, if the user has to leave home at 6pm to catch his or her 11pm flight, they might consider an alarm or hourly reminder suitable for high priority status. The difference here though is that this would be a user choice, not an application choice. Generally speaking, it's best to assume your notification does not need to be a high priority one and leave it to the user to decide for themselves.
-Indicating a Notification's Sensitivity
-
-With the release of Snarl 2.5.1, an application can assign a sensitivity rating to a notification.  Currently, Snarl doesn't take any specific action based on the rating assigned; instead the value is passed through to the handling style, which may then take action.  The sensitivity is assigned as follows:
-
-sensitivity={0|16|32|48|64|80|96}
-
-An example may be a style which checks the user's IP address and then blocks or redacts the content of a notification if the user is not on their corporate LAN.
-
-
-
-
-
-
-
-
-
-
-## Data and Headers
-Notification requests can include additional data and header information.  Additional data is included by prefixing the key name with `data-`, as follows:
-
-**`data-{key}={value}`**
-
-For example:
-
-`data-number=23&data-superhero=Deadpool`
-
-Snarl ignores all data parameters, but they are included in callback responses (if the transport supports it), forwarded notifications and when notifications are redirected to external services.
-
-Headers are considered to contain metadata about the notification itself.  They are included by prefixing the key name with `x-`, as follows:
-
-**`x-{key}={value}`**
-
-For example:
-
-`x-clacks-overhead=GNU Terry Pratchett&x-received-from=Ankh Morpork`
-
-Again, Snarl ignores headers, but they are included in forwarded notifications and those redirected to external services.  Headers are not included in callbacks however.
-
 
 ## Icons
 Snarl can display icons from image files, stock icons included with the Snarl distributable (and available over the Internet), URLs, and from resource files.  Snarl 5.0 introduces a new way to indicate which icon should be used, as follows:
@@ -210,6 +138,71 @@ All of the above follow the same format as `callback-invoked` described above.  
 
 
 
+
+
+## Playing a Sound
+
+Snarl can play a sound when it displays the notification, as follows:
+
+`sound={prefix}:{data}`
+
+Prefix can be stock or file.
+
+> Although applications can provide their own sound for the notification to play, the user may configure Snarl to play a specific sound.
+
+
+## Setting the Duration
+The amount of time a notification should remain on-screen can be set using the `duration` property, as follows:
+
+**`duration={seconds}`**
+
+There are two special values which can be used: zero, to indicate that the notification should remain on-screen until specifically dismissed by the user, and -1 (the default) to indicate that the notification should remain on-screen for the default amount of time (which is user-configurable).
+
+> Any value supplied should be considered as a _suggested_ duration.  Snarl may impose restrictions on the value supplied - especially if the notification has a low priority, or will be displayed non-interactively.  Generally speaking, applications should avoid prescribing the amount of time a notification should remain on screen and leave it to Snarl and the user to decide.
+
+## Assigning a Priority
+A priority is assigned using the `priority` property:
+
+`priority={-1|0|1}`
+
+A priority of -1 indicates the notification is of low importance and, as such, isn't detrimental to the user if they don't actually see if appear.  A priority of 1 indicates the notification is of high importance, in which case Snarl will attempt to ensure the notification is displayed to the user; a priority of zero is effectively a no-op - Snarl treats the notification as a regular notification.
+
+With the release of Snarl 2.4, each application may only have one low priority notification may be on-screen at any one time.  When a new low priority notification appears, any existing low priority notification the application may have created is removed before the new one is displayed.  Additionally, low priority notifications are not displayed or logged as missed while the user is away or busy.
+
+Conversely, high priority notifications are displayed even when Snarl's Do Not Disturb mode is enabled. For this reason alone they should be used very sparingly (see the Notification Guidelines section for more information).  Examples of notifications for which a high priority might be suitable include:
+
+* Low power warning on a battery-powered system;
+* Anti-Virus infection detection;
+* UPS power supply activating.
+
+Of course, if the user has to leave home at 6pm to catch his or her 11pm flight, they might consider an alarm or hourly reminder suitable for high priority status. The difference here though is that this would be a user choice, not an application choice. Generally speaking, it's best to assume your notification does not need to be a high priority one and leave it to the user to decide for themselves.
+
+
+
+
+## Data and Headers
+Notification requests can include additional data and header information.  Additional data is included by prefixing the key name with `data-`, as follows:
+
+**`data-{key}={value}`**
+
+For example:
+
+`data-number=23&data-superhero=Deadpool`
+
+Snarl ignores all data parameters, but they are included in callback responses (if the transport supports it), forwarded notifications and when notifications are redirected to external services.
+
+Headers are considered to contain metadata about the notification itself.  They are included by prefixing the key name with `x-`, as follows:
+
+**`x-{key}={value}`**
+
+For example:
+
+`x-clacks-overhead=GNU Terry Pratchett&x-received-from=Ankh Morpork`
+
+Again, Snarl ignores headers, but they are included in forwarded notifications and those redirected to external services.  Headers are not included in callbacks however.
+
+
+
 # Advanced Topics
 
 ## Application Identifiers
@@ -229,6 +222,24 @@ For example: if your company's web domain is `acmeproducts.net` and your applica
 `application/x.vnd-acmeproducts.hello_world`  
 
 The identifier is not usually displayed to the end user but is used behind-the-scenes by Snarl to manage rules the user creates that target the application.  It should therefore remain the same unless there is a particular need for it to change.  You might, for example, want to include a version number within it if there's a chance the user could be running different versions of your application concurrently and there's a need to distinguish between notifications from each version.
+
+
+## Actions
+
+
+
+
+## Indicating Sensitive Content
+With the release of Snarl 2.5.1, an application can assign a sensitivity rating to a notification.  Currently, Snarl doesn't take any specific action based on the rating assigned; instead the value is passed through to the handling style, which may then take action.  The sensitivity is assigned as follows:
+
+`sensitivity={0|16|32|48|64|80|96}`
+
+An example may be a style which checks the user's IP address and then blocks or redacts the content of a notification if the user is not on their corporate LAN.
+
+
+
+***
+
 
 
 ## Forwarding
