@@ -3,8 +3,9 @@
    ii. [Registering and unregistering](#registering-and-unregistering)  
    iii. [Event classes](#event-classes)
 
-1. [The Basics](#the-basics)  
+1. [Features](#features)  
    i. [Icons](#icons)  
+   ii. [Playing a Sound](#playing-a-sound)  
    ii. [Callbacks](#callbacks)  
 1. [Advanced Topics](#advanced-topics)  
    i. [Application identifiers](#application-identifiers)  
@@ -50,7 +51,7 @@ Unlike the built-in Snarl app, the user can disable Grampf, effectively blocking
 
 
 
-# The Basics
+# Features
 
 
 
