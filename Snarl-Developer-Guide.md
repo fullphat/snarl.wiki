@@ -77,17 +77,16 @@ The following `type` values are defined:
 |Type|Description|Examples|
 |----|-----------|--------|
 |`file`|Absolute or relative path to the file to be used - can be local or remote.|`c:\temp\myicon.png`,  `\\myserver\myshare\myicon.png`|
-|`phat64`|A Phat64-encoded string containing the image data itself.  Phat64 encoding is simply Base64 encoding, but with any trailing `=` converted to `%` characters and all `CRLF`s stripped out.|n/a|
+|`phat64`|A Phat64-encoded string containing the image data itself.  Phat64 encoding is simply Base64 encoding, but modified to work with the Snarl API format.|n/a|
 |`resource`|Path to resource file to use and (optionally) the index of the icon within the resource file to use.|  `shell32.dll`, `shell32.dll,34`, `c:\myapp\mylib.dll,56`|
 |`stock`|The name of a stock icon to use|`misc-chair`, `system-warning`|
 |`url`|A valid URL to the image to use|`http://some.server.org/pics/some_pic.png`|
 
-
-Multiple icon types can be supplied, so it is possible to include a path to an icon on the local filesystem, a URL to the same icon, and the icon data encoded within the notification.  The displaying server can then decide which format is best to use (for example, a web-based service such as Boxcar would only be able to use the URL variant).  An example multi-icon request could look as follows:
+Multiple icon types can be supplied, so it is possible to include a path to an icon on the local filesystem, a URL to the same icon, and the icon data encoded within the notification.  The displaying server can then decide which format is best to use (for example, a web-based push notification service may only be able to use the URL variant).  An example multi-icon request could look as follows:
 
 **`notify?title=Icons galore!&icon-file=c:\temp\some_icon.png&icon-url=http://server.com/icons/icon.png&icon-phat64=..encoded_bytes..`**
 
-> You can still include an icon by simply specifying it in the `icon` property, however this is discouraged due to the limitations described above.
+> Using the original `icon` property continues to be supported, however note that Snarl will attempt to infer various other icon types from the supplied value. So, setting `icon-stock` to `misc-chair`, then subsequently setting `icon` to `!misc-hotdog` will cause the `stock` icon type to be changed to `hotdog`.  This may or may not be desired.
 
 
 ## Callbacks
