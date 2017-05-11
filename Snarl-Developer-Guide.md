@@ -1,8 +1,7 @@
 1. [Introduction](#introduction)  
-1.1. [Displaying notifications](#displaying-notifications)  
-1.1. [Registering and unregistering](#registering-and-unregistering)  
-1.1. [Event classes](#event-classes)
-
+   i. [Displaying notifications](#displaying-notifications)  
+   ii. [Registering and unregistering](#registering-and-unregistering)  
+   iii. [Event classes](#event-classes)
 1. [Features](#features)  
    i. [Icons](#icons)  
    ii. [Callbacks](#callbacks)  
