@@ -58,21 +58,30 @@ Unlike the built-in Snarl app, the user can disable Grampf, effectively blocking
 # Features
 
 ## Icons
-Snarl can display icons from image files, stock icons included with the Snarl distributable (and available over the Internet), URLs, and from resource files.  Snarl 5.0 introduces a new way to indicate which icon should be used, as follows:
+Snarl can display icons from various sources, including:
 
-**`icon-{prefix}={data}`**
+* Image files
+* Stock icons included with the Snarl distributable (and available via the web)
+* URLs
+* Windows resource files (DLL, EXE, etc.)
+* Icon data included in the request itself
 
-The `prefix` defines the type of icon to use, and `data` provides accompanying data (usually a path of some sort to the icon itself).  Most image formats are supported, however PNG or JPEG are preferred as these include support for transparency.  Animated GIFs are not supported.
+Snarl 5.0 introduces the ability for multiple icon sources to be defined, as follows:
 
-The following icon types are defined:
+**`icon-{type}={data}`**
 
-|Prefix|Data|
-|------|----|
-|`resource`|Path to resource file to use and (optionally) the index of the icon within the resource file to use.  Examples: `shell32.dll`, `shell32.dll,34`, `c:\myapp\mylib.dll,56`. `value` can also be `"."`, in which case the icon used to register the application is used.|
-|`file`|Absolute path to the file to be used.  Can be local (e.g. `c:\temp\myicon.png`) or remote (e.g. `\\myserver\myshare\myicon.png`)|
-|`phat64`|A Phat64-encoded string containing the image data itself.  Phat64 encoding is simply Base64 encoding, but with any trailing `=` converted to `%` characters and all `CRLF`s stripped out.|
-|`stock`|The name of a stock icon to use|
-|`url`|A valid URL to the image to use|
+`type` defines the type of icon to use, and `data` provides accompanying data (usually a path of some sort to the icon itself).  Most image formats are supported, however PNG or JPEG are preferred as these include support for transparency.  Animated GIFs are not supported.
+
+The following `type` values are defined:
+
+|Type|Description|Examples|
+|----|-----------|--------|
+|`file`|Absolute or relative path to the file to be used - can be local or remote.|`c:\temp\myicon.png`,  `\\myserver\myshare\myicon.png`|
+|`phat64`|A Phat64-encoded string containing the image data itself.  Phat64 encoding is simply Base64 encoding, but with any trailing `=` converted to `%` characters and all `CRLF`s stripped out.|n/a|
+|`resource`|Path to resource file to use and (optionally) the index of the icon within the resource file to use.|  `shell32.dll`, `shell32.dll,34`, `c:\myapp\mylib.dll,56`|
+|`stock`|The name of a stock icon to use|`misc-chair`, `system-warning`|
+|`url`|A valid URL to the image to use|`http://some.server.org/pics/some_pic.png`|
+
 
 Multiple icon types can be supplied, so it is possible to include a path to an icon on the local filesystem, a URL to the same icon, and the icon data encoded within the notification.  The displaying server can then decide which format is best to use (for example, a web-based service such as Boxcar would only be able to use the URL variant).  An example multi-icon request could look as follows:
 
