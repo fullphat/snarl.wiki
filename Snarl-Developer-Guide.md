@@ -12,8 +12,9 @@
    vii. [Headers](#headers)
 1. [Advanced Topics](#advanced-topics)  
    i. [Application identifiers](#application-identifiers)  
-   ii. [Actions](#actions)  
-   iii. [Indicating Sensitive Content](#indicating-sensitive-content)  
+   ii. [Icons](#icons-2)
+   iii. [Actions](#actions)  
+   iv. [Indicating Sensitive Content](#indicating-sensitive-content)  
 
 
 # Introduction
@@ -66,27 +67,19 @@ Snarl can display icons from various sources, including:
 * Windows resource files (DLL, EXE, etc.)
 * Icon data included in the request itself
 
-Snarl 5.0 introduces the ability for multiple icon sources to be defined, as follows:
+To display an icon, include the `icon` property in the request as follows:
 
-**`icon-{type}={data}`**
+**`icon={data}`**
 
-`type` defines the type of icon to use, and `data` provides accompanying data (usually a path of some sort to the icon itself).  Most image formats are supported, however PNG or JPEG are preferred as these include support for transparency.  Animated GIFs are not supported.
+`data` can be a URL, path or a file, or stock icon that's included with the Snarl distributable.  Some examples include:
 
-The following `type` values are defined:
+    icon=http://someserver.net/some/path/to/icon.png
+    icon=!misc-hotdog
+    icon=c:\my pics\icons\icon.png
 
-|Type|Description|Examples|
-|----|-----------|--------|
-|`file`|Absolute or relative path to the file to be used - can be local or remote.|`c:\temp\myicon.png`,  `\\myserver\myshare\myicon.png`|
-|`phat64`|A Phat64-encoded string containing the image data itself.  Phat64 encoding is simply Base64 encoding, but modified to work with the Snarl API format.|n/a|
-|`resource`|Path to resource file to use and (optionally) the index of the icon within the resource file to use.|  `shell32.dll`, `shell32.dll,34`, `c:\myapp\mylib.dll,56`|
-|`stock`|The name of a stock icon to use|`misc-chair`, `system-warning`|
-|`url`|A valid URL to the image to use|`http://some.server.org/pics/some_pic.png`|
+See the [Advanced Topics](#Advanced-Topics) section for more details on specifying icons.
 
-Multiple icon types can be supplied, so it is possible to include a path to an icon on the local filesystem, a URL to the same icon, and the icon data encoded within the notification.  The displaying server can then decide which format is best to use (for example, a web-based push notification service may only be able to use the URL variant).  An example multi-icon request could look as follows:
-
-**`notify?title=Icons galore!&icon-file=c:\temp\some_icon.png&icon-url=http://server.com/icons/icon.png&icon-phat64=..encoded_bytes..`**
-
-> Using the original `icon` property continues to be supported, however note that Snarl will attempt to infer various other icon types from the supplied value. So, setting `icon-stock` to `misc-chair`, then subsequently setting `icon` to `!misc-hotdog` will cause the `stock` icon type to be changed to `hotdog`.  This may or may not be desired.
+> _ **Supported formats:** most image formats are supported, however PNG or JPEG are preferred as these include support for transparency.  Animated GIFs are not supported._
 
 
 ## Callbacks
@@ -229,6 +222,70 @@ For example: if your company's web domain is `acmeproducts.net` and your applica
 `application/x.vnd-acmeproducts.hello_world`  
 
 The identifier is not usually displayed to the end user but is used behind-the-scenes by Snarl to manage rules the user creates that target the application.  It should therefore remain the same unless there is a particular need for it to change.  You might, for example, want to include a version number within it if there's a chance the user could be running different versions of your application concurrently and there's a need to distinguish between notifications from each version.
+
+## Icon Types
+Snarl 5.0 expands on how icon types can be specified, and how different types of icon can be provided.  These enhancements remain backwards-compatible with applications designed to work with earlier versions of Snarl.
+
+### Icon Identifiers
+The `icon` property has been enhanced to include _identifiers_.  These allow client applications to clearly indicate the type of icon being supplied.  Usually it can be inferred quite easily by Snarl as to what type of icon is being provided, however using a prefix ensures there is no ambiguity.
+
+The `icon` property is therefore defined as:
+
+**`icon={prefix}:{data}`**
+
+Defined prefixes are as follows:
+
+|Type|Description|Examples|
+|----|-----------|--------|
+|`file`|Absolute or relative path to the file to be used - can be local or remote.|`file:c:\temp\myicon.png`,  `file:\\myserver\myshare\myicon.png`|
+|`phat64`|A Phat64-encoded string containing the image data itself.  Phat64 encoding is simply Base64 encoding, but modified to work with the Snarl API format.|n/a|
+|`resource`|Path to resource file to use and (optionally) the index of the icon within the resource file to use.|  `resource:shell32.dll`, `resource:shell32.dll,34`, `resource:c:\myapp\mylib.dll,56`|
+|`stock`|The name of a stock icon to use|`stock:misc-chair`, `stock:system-warning`|
+|`url`|A valid URL to the image to use|`url:http://some.server.org/pics/some_pic.png`|
+
+If an icon is specified and the prefix is not recognised, or isn't provided, Snarl will attempt to infer the icon type being provided in the same way that earlier versions did.  This ensures that applications designed to work with previous releases of Snarl remain compatible.
+
+### Multiple Icons
+Also introduced in Snarl 5.0 is the ability to define multiple icon types for a notification.  This can be useful if a notification is intended to be displayed in multiple ways (for example, it may be displayed on-screen, but the user may also forward it to another computer, or send it to a web-based push notification service).  While a local filesystem icon can be displayed on-screen, it may not be accessible from the remote computer, and certainly won't be accessible to the notification service.
+
+Different icon types are specified using the `icon-*` property as follows:
+
+**`icon-{type}={data}`**
+
+The following `type` values are defined:
+
+|Type|Description|Examples|
+|----|-----------|--------|
+|`file`|Absolute or relative path to the file to be used - can be local or remote.|`c:\temp\myicon.png`,  `\\myserver\myshare\myicon.png`|
+|`phat64`|A Phat64-encoded string containing the image data itself.  Phat64 encoding is simply Base64 encoding, but modified to work with the Snarl API format.|n/a|
+|`resource`|Path to resource file to use and (optionally) the index of the icon within the resource file to use.|  `shell32.dll`, `shell32.dll,34`, `c:\myapp\mylib.dll,56`|
+|`stock`|The name of a stock icon to use|`misc-chair`, `system-warning`|
+|`url`|A valid URL to the image to use|`http://some.server.org/pics/some_pic.png`|
+
+Multiple icon types can be supplied, so it is possible to include a path to an icon on the local filesystem, a URL to the same icon, and the icon data encoded within the notification.  The displaying server can then decide which format is best to use (for example, a web-based push notification service may only be able to use the URL variant).  An example multi-icon request could look as follows:
+
+**`notify?title=Icons galore!&icon-file=c:\temp\some_icon.png&icon-url=http://server.com/icons/icon.png&icon-phat64=..encoded_bytes..`**
+
+### Inferred Icons
+With the addition of support for multiple icon types within a notification, how the `icon` property is handled by Snarl has also been expanded to support multiple icon types.  Previously Snarl would take the supplied icon and include it in any forwarded or redirected notifications, now Snarl will create additional icon types based on the icon supplied, as follows:
+
+|Type Supplied|Other Types Created|Examples|
+|-------------|-------------------|--------|
+|`file`|`phat64`|
+|`stock`|`file`, `phat64`, `url`|
+|`url`|None|
+
+For example, if an application provides the following in a request:
+
+`notify?title=Hello, world!&icon=stock:misc-hotdog`
+
+Snarl will supply the following in any subsequently forwarded or redirected notifications:
+
+    icon-stock=misc-hotdog
+    icon-url=http://...
+    icon-phat64={hex-encoded bytes}
+
+> _**Priority:** The `icon` property is processed first by Snarl, then other icon types.  This allows applications to provide an icon in the traditional way (e.g. `icon=!misc-hotdog`) and then supplement it with additional icon types._
 
 
 ## Actions
