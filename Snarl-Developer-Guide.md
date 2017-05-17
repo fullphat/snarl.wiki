@@ -77,7 +77,7 @@ To display an icon, include the `icon` property in the request as follows:
     icon=!misc-hotdog
     icon=c:\my pics\icons\icon.png
 
-See the [Advanced Topics](#Advanced-Topics) section for more details on specifying icons.
+See the [Advanced Topics](#icon-types) section for more details on specifying icons.
 
 > _ **Supported formats:** most image formats are supported, however PNG or JPEG are preferred as these include support for transparency.  Animated GIFs are not supported._
 
