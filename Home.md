@@ -25,3 +25,6 @@ This is the starting point if you’re setting out on developing for Snarl.  Sna
 * `libSnp31` - SNP 3.1 framework
 * `libsnpd` - Discovery client and server framework
 
+## Tools
+
+* [`snp31server.py`](https://github.com/fullphat/snarl_network_protocol/wiki/snp31server.py) - A SNP 3.1 server written in Python that integrates into the macOS and Linux native notification systems
