@@ -313,6 +313,9 @@ or, if you've secured your application:
 
 If your application is still registered, you'll receive an `ArgMissing` (109) error; if your application is not registered with Snarl, you'll receive a `NotRegistered` (202) error instead.  Note that if your application is registered, but you've used the wrong password in the `notify` request, you'll receive an `AuthFailure` (211) error.
 
+> _Play nicely:_ if your application is no longer registered, this may be because the user no longer wants to receive notifications from the application.  Consequently, "nag" messages to re-register the application should be avoided - instead, possibly display an alert box asking if the user wants to re-register the application again, but provide the user with a "No, and don't ask me again" option.  You might also want to consider the option of providing a separate executable or script that re-registers your application with Snarl - the user can then run this if they decide later they do want to receive notifications from your application, or if they unregister your application by accident.
+
+
 ***
 
 
