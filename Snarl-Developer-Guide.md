@@ -307,7 +307,7 @@ To test if you application is (still) registered, send an 'empty' `notify` reque
 
 `notify?app-sig=myapp`
 
-or, if you've secure your application:
+or, if you've secured your application:
 
 `notify?app-sig=myapp&password=mypassword`
 
