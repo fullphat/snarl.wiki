@@ -41,6 +41,8 @@ Unlike `redirect.rc`, this configuration file must be formatted as JSON.
 
 The following settings are currently available:
 
+|Setting|Type|Description|
+|---|---|---|
 |`HideIcon`|`bool`|Controls whether the Snarl icon is displayed in the System Tray.|
 |`InhibitPrefs`|`bool`|Controls whether the Snarl management server can be accessed from the menu|
 |`InhibitMenu`|`bool`|Controls whether or not the menu appears when the user right-clicks on the Snarl System Tray icon|
