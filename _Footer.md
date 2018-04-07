@@ -1,2 +1,2 @@
 **Snarl Developer Documentation**  
-Copyright &copy; 2017 **full phat products**
+Copyright &copy; 2018 **full phat products**
