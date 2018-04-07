@@ -1,6 +1,4 @@
-# System Administration Guide
-
-> ![Info](http://fullphat.net/docs/icons/info.png) _Note that this documentation applies to Snarl R5.0 Beta 6 and later._
+> ![Info](http://fullphat.net/docs/icons/info.png) _This documentation applies to Snarl R5.0 Beta 6 and later._
 
 ## Introduction
 
