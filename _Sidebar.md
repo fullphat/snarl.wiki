@@ -4,6 +4,7 @@ Snarl Developer Docs
 * [Snarl API Reference](Snarl-API-Reference)
 * [Notification Guidelines](Notification-Guidelines)
 * [Services API](Services-API)
+* [SysAdmin Guide](SysAdmin-Guide)
 
 Other Components
 * [Snarl Network Protocol](https://github.com/fullphat/snarl_network_protocol/wiki)
