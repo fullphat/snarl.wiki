@@ -10,8 +10,11 @@ Snarl provides system administrators with granular control over how local instal
 ## Overview
 
 * At startup, Snarl wll look for a local redirection file in its working directory
-* If this file exists, Snarl will attempt to load the configuration referred to by the `url` entry in the `targets` section
-* If this file doesn't exist, or Snarl was unable to load the referenced file, it will look for a file called `sysadmin.json` in the working directory
+* If this file exists, the following sequence of events takes place:
+
+  1. Snarl will try to load the SysAdmin file pointed to by the `url` entry in the `targets` section
+  1. If this doesn't work, Snarl will try to load the SysAdmin file point to by the `path` entry of the `targets` section
+  1. If this doesn't work, Snarl will look for a file called `sysadmin.json` in the working directory
 
 Using remote configuration files is preferred as:
 
