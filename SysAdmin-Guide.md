@@ -2,34 +2,62 @@
 
 ## Introduction
 
-Snarl provides system administrators with granular control over how local installations can be configured and secured against unauthorised change.  Individual installations of Snarl can be controlled via a single configuration files stored on a web server.  The web server will typically be within the same corporate environment, but it need not be.
+> ![Info](http://fullphat.net/docs/icons/info.png) _This document is primarily aimed at system administrators in corporate or educational environments who wish to control access to a large number of instances of Snarl running on multiple computers within a single network._
 
-> ![Info](http://fullphat.net/docs/icons/info.png) _This document is aimed at system administrators in corporate or educational environments who wish to control access to deployed instances of Snarl running on multiple computers._
+Snarl provides system administrators with granular control over how local installations can be configured and secured against unauthorised change.  Individual installations of Snarl can be controlled via a small number of centrally-located configuration files stored on a web server or file share.  These servers will typically be within the same corporate environment, but - in the case of the web server - it need not be.
+
 
 ## Overview
 
-* At startup, Snarl wll look for a file called `redirect.rc` in its working directory
+* At startup, Snarl wll look for a local redirection file in its working directory
 * If this file exists, Snarl will attempt to load the configuration referred to by the `url` entry in the `targets` section
 * If this file doesn't exist, or Snarl was unable to load the referenced file, it will look for a file called `sysadmin.json` in the working directory
 
 ## The Configuration Files
 
-### redirect.rc
+### Local Redirection File
 
-This is used to redirect Snarl to a remote configuration file.  Using remote configuration files is preferred as :
+#### Name
+Must be called `redirect.rc`
+
+#### Location
+Must be in the same folder as `Snarl.exe`
+
+#### Purpose
+This is used to redirect the local Snarl to use a remote SysAdmin file.
+
+#### Settings
+
+|Name|Type|Description|
+|---|---|---|
+|url|string|fully qualified URL to the SysAdmin file to use.|
+|path|string|UNC or mapped drive path to the SysAdmin file to use.|
+
+Using remote configuration files is preferred as:
 
 * They are easier to maintain
 * They are, by nature, not modifiable by the end user
 * They allow the option of providing different configurations to different groups of users
 
-If provided, `redirect.rc` should contain the following:
+#### Examples
 
-    [targets]
-    url=..path to configuration file..
+The following points Snarl to download and use `sysadmin.json` from `cs20.ecorp.us/personnell/`
+```
+[targets]
+url=http://cs20.ecorp.us/personnell/sysadmin.json
+```
 
-`path to configuration file` must be a fully-qualified URL to the configuration file to use, for example `http://myserver/snarl/finance_team/admin.json`.
+The following directs Snarl to `test_users.json` on a local fileserver:
 
-> ![Info](http://fullphat.net/docs/icons/info.png) _To avoid user interference with `redirect.rc`, administrators should ensure that users only have read access to this file on their computer._
+```
+[targets]
+path=k:\admin\groups\test_users.json
+```
+
+#### Notes
+
+* To avoid user interference with `redirect.rc`, administrators should ensure that users only have read access to this file on their computer.
+
 
 ### Sysadmin
 
