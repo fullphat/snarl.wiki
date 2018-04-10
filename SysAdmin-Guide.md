@@ -91,19 +91,16 @@ It can either be located on a remote webserver or it can be included in the same
 |`InhibitMenu`|`bool`|Controls whether or not the menu appears when the user right-clicks on the Snarl System Tray icon|
 |`InhibitQuit`|`bool`|Controls whether or not Snarl can be stopped by the user. Enabling this option will prevent the user from closing Snarl via the System Tray Menu and most other methods but it does not protect the Snarl.exe process from being terminated via, for example, Task Manager.|
 |`InhibitConsole`|`bool`|Controls whether or not the Snarl console can be accessed.|
-
 |`InhibitDeletingRegistrations `|`bool`|Controls whether or not application registrations can be deleted.|
 |`InhibitAddingNetworkItems `|`bool`|Controls whether or not new network items can be added.|
 |`InhibitDeletingNetworkItems `|`bool`|Controls whether or not network items can be deleted.|
 |`InhibitAddingRules `|`bool`|Controls whether or not new rules can be added.|
 |`InhibitDeletingRules `|`bool`|Controls whether or not rules can be deleted.|
-
 |`HideNetworkPage`|`bool`|Controls whether or not the Network page is visible.|
 |`HideServicesPage`|`bool`|Controls whether or not the Services page is visible.|
 |`HideRulesPage`|`bool`|Controls whether or not the Rules page is visible.|
 |`HideAppsPage`|`bool`|Controls whether or not the Apps page is visible.|
 |`HideSecurityPage`|`bool`|Controls whether or not the Security page is visible.|
-
 |`ConfigurationFileUrl`|`string`|Used to direct Snarl to load its configuration from a specific URL.|
 |`ConfigurationFilePath`|`string`|Used to direct Snarl to load its configuration from a specific path.|
 
@@ -112,7 +109,7 @@ Some points to note:
 * If a setting isn't provided, it's assumed to be `False` or `""`
 * Setting an entry to `False` does not forcibly disable the restriction
 
-## Example Configuration File
+#### Example
 
 ```json
 {
@@ -125,11 +122,11 @@ Some points to note:
 
 To try this out, do the following:
 
-* Ensure Snarl is not running
-* Create a text file called `sysadmin.json` in the same folder as Snarl
-* Paste the following into the file and save it:
+1 Ensure Snarl is not running
+1 Create a text file called `sysadmin.json` in the same folder as Snarl
+1 Paste the following into the file and save it:
 
-```      
+```json
 {
   "HideIcon": false,
   "InhibitPrefs": true,
