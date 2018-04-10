@@ -1,4 +1,4 @@
-> ![Info](http://fullphat.net/docs/icons/info.png) _This documentation applies to Snarl R5.0 Beta 6 and later._
+> ![Info](http://fullphat.net/docs/icons/info.png) _This documentation applies to Snarl R5.0 Beta 6 and later; some parts applies to Snarl R5.0 Beta 8 and later._
 
 ## Introduction
 
