@@ -13,6 +13,14 @@ Snarl provides system administrators with granular control over how local instal
 * If this file exists, Snarl will attempt to load the configuration referred to by the `url` entry in the `targets` section
 * If this file doesn't exist, or Snarl was unable to load the referenced file, it will look for a file called `sysadmin.json` in the working directory
 
+Using remote configuration files is preferred as:
+
+* They are easier to maintain
+* They are, by nature, not modifiable by the end user
+* They allow the option of providing different configurations to different groups of users
+
+
+
 ## The Configuration Files
 
 ### Local Redirection File
@@ -33,11 +41,6 @@ This is used to redirect the local Snarl to use a remote SysAdmin file.
 |`url`|string|fully qualified URL to the SysAdmin file to use.|
 |`path`|string|UNC or mapped drive path to the SysAdmin file to use.|
 
-Using remote configuration files is preferred as:
-
-* They are easier to maintain
-* They are, by nature, not modifiable by the end user
-* They allow the option of providing different configurations to different groups of users
 
 #### Examples
 
