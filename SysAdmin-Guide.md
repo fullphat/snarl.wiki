@@ -28,14 +28,14 @@ Using remote configuration files is preferred as:
 
 ### Local Redirection File
 
-#### Name
-Must be called `redirect.rc`
+#### Metrics
 
-#### Location
-Must be in the same folder as `Snarl.exe`
-
-#### Purpose
-This is used to redirect the local Snarl to use a remote SysAdmin file.
+|Metric|Description|
+|---|---|
+|Name|Must be called `redirect.rc`|
+|Location|Must be in the same folder as `Snarl.exe`|
+|Format|[Windows 'ini' style](https://en.wikipedia.org/wiki/INI_file)|
+|Purpose|Used to redirect the local Snarl to use a remote SysAdmin file|
 
 #### Settings
 
@@ -67,33 +67,59 @@ path=k:\admin\groups\test_users.json
 * To avoid user interference with `redirect.rc`, administrators should ensure that users only have read access to this file on their computer.
 
 
-### Sysadmin
+### SysAdmin file
+This file includes the features of Snarl that are to be restricted, and can also direct Snarl to load a specific configuration file from an alternative location.
 
-This file details which features of Snarl are to be restricted.  It can either be located on a remote webserver or it can be included in the same folder as Snarl itself.  If it's located in the same folder as Snarl it _must_ be called `sysadmin.json`.
+It can either be located on a remote webserver or it can be included in the same folder as Snarl itself.  If it's located in the same folder as Snarl it _must_ be called `sysadmin.json`.
 
-Unlike `redirect.rc`, this configuration file must be formatted as JSON.
+#### Metrics
 
-The following settings are currently available:
+|Metric|Description|
+|---|---|
+|Name|Can be anything|
+|Location|Can be on any accessible web server or file share|
+|Format|[JSON](https://en.wikipedia.org/wiki/JSON)|
+|Purpose|Used to restrict the features the user has access to|
 
-|Setting|Type|Description|
+#### Settings
+
+
+|Name|Type|Description|
 |---|---|---|
 |`HideIcon`|`bool`|Controls whether the Snarl icon is displayed in the System Tray.|
 |`InhibitPrefs`|`bool`|Controls whether the Snarl management server can be accessed from the menu|
 |`InhibitMenu`|`bool`|Controls whether or not the menu appears when the user right-clicks on the Snarl System Tray icon|
 |`InhibitQuit`|`bool`|Controls whether or not Snarl can be stopped by the user. Enabling this option will prevent the user from closing Snarl via the System Tray Menu and most other methods but it does not protect the Snarl.exe process from being terminated via, for example, Task Manager.|
+|`InhibitConsole`|`bool`|Controls whether or not the Snarl console can be accessed.|
+
+|`InhibitDeletingRegistrations `|`bool`|Controls whether or not application registrations can be deleted.|
+|`InhibitAddingNetworkItems `|`bool`|Controls whether or not new network items can be added.|
+|`InhibitDeletingNetworkItems `|`bool`|Controls whether or not network items can be deleted.|
+|`InhibitAddingRules `|`bool`|Controls whether or not new rules can be added.|
+|`InhibitDeletingRules `|`bool`|Controls whether or not rules can be deleted.|
+
+|`HideNetworkPage`|`bool`|Controls whether or not the Network page is visible.|
+|`HideServicesPage`|`bool`|Controls whether or not the Services page is visible.|
+|`HideRulesPage`|`bool`|Controls whether or not the Rules page is visible.|
+|`HideAppsPage`|`bool`|Controls whether or not the Apps page is visible.|
+|`HideSecurityPage`|`bool`|Controls whether or not the Security page is visible.|
+
+|`ConfigurationFileUrl`|`string`|Used to direct Snarl to load its configuration from a specific URL.|
+|`ConfigurationFilePath`|`string`|Used to direct Snarl to load its configuration from a specific path.|
 
 Some points to note:
 
-* If a setting isn't provided, it's assumed to be `False`
+* If a setting isn't provided, it's assumed to be `False` or `""`
 * Setting an entry to `False` does not forcibly disable the restriction
 
 ## Example Configuration File
 
-    {
-        "HideIcon": false,
-        "InhibitPrefs": true,
-    }
-
+```json
+{
+  "HideIcon": false,
+  "InhibitPrefs": true,
+}
+```
 
 ## Worked Example
 
