@@ -30,8 +30,8 @@ This is used to redirect the local Snarl to use a remote SysAdmin file.
 
 |Name|Type|Description|
 |---|---|---|
-|url|string|fully qualified URL to the SysAdmin file to use.|
-|path|string|UNC or mapped drive path to the SysAdmin file to use.|
+|`url`|string|fully qualified URL to the SysAdmin file to use.|
+|`path`|string|UNC or mapped drive path to the SysAdmin file to use.|
 
 Using remote configuration files is preferred as:
 
@@ -56,6 +56,8 @@ path=k:\admin\groups\test_users.json
 
 #### Notes
 
+* Must be in a standard 'INI' format
+* Must have a single section called `[targets]`
 * To avoid user interference with `redirect.rc`, administrators should ensure that users only have read access to this file on their computer.
 
 
