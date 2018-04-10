@@ -122,9 +122,9 @@ Some points to note:
 
 To try this out, do the following:
 
-1 Ensure Snarl is not running
-1 Create a text file called `sysadmin.json` in the same folder as Snarl
-1 Paste the following into the file and save it:
+1. Ensure Snarl is not running
+1. Create a text file called `sysadmin.json` in the same folder as Snarl
+1. Paste the following into the file and save it:
 
 ```json
 {
