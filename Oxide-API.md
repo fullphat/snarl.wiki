@@ -1,11 +1,7 @@
 > ![Warning](http://fullphat.net/docs/icons/warning.png) _**This is provisional documentation.**_
 > _Applications should not attempt to implement any features listed in this document, other than for development or testing purposes.  Not only will it burn your eyebrows off if it goes wrong, the stain will be difficult - if not impossible - to remove, and you might lose your fingerprints (or, indeed, your fingers)..._
 
-That being said...
-
-## Welcome to the Oxide API!
-
-### So, why the Oxide API?
+## So, why the Oxide API?
 
 Currently Snarl uses what is known as the "Hydride" or "V42" API (the latter is because this API was introduced in Snarl V42, or R2.4 as it is better known).  The Hydride API accepts requests in a format very similar to a traditional HTTP `GET` request:
 
@@ -23,11 +19,11 @@ The Hydride API has served Snarl well since it was introduced, and it continues 
 
 * **Indeterminate `null` handling:** Hydride requests can omit certain elements to indicate these should be ignored, however the interpretation of this by Snarl can be indeterminate at times;
 
-### Proposed Specification
+## Proposed Specification
 
 The intention of Oxide is to create a more usable and extensible protocol that adheres to industry standards, as follows:
 
-#### Key Principles
+### Key Principles
 
 * Backwards-compatible with earlier versions of SNP/HTTP
 * Provide the ability to retrieve information from Snarl
@@ -39,50 +35,50 @@ The intention of Oxide is to create a more usable and extensible protocol that a
 * Error messages will use standard HTTP status codes
 * Request and response body content will be formatted as JSON
 
-#### Standards
+### Standards
 
 The following standards are proposed:
 
-##### Base URI
+#### Base URI
 
 The base URI for will be `/v2`, which allows for backward compatibility with the original SNP/HTTP (V0), and the hybrid V1 version.
 
-##### Methods
+#### Methods
 
 * `POST` methods will create or update artefacts
 * `GET` methods will retrieve information
 * `DELETE` methods will delete or remove artefacts
 * Other methods (e.g. `PUT`) are reserved for possible future use
 
-##### Content type
+#### Content type
 
 * `POST` methods must use `application/json` as the content type
 * Where required, the request body will always be formatted as JSON
 * All responses (except when calling the root endpoint) will be returned as JSON
 
-##### Headers
+#### Headers
 
 * If a password is required, it is passed in the `oxide-password` custom header
 * If authorisation is required, the custom headers `oxide-auth-type`, `oxide-auth-keyhash` and `oxide-auth-salt` will be used
 
-##### Resource Identifiers
+#### Resource Identifiers
 
 * When retrieving information, the resource's guid must be used.  This is publicly available (e.g. by calling `GET /apps`).
 * When creating, updating or deleting, the resource's identifier must be used.  This is not publicly available and is usually only known by the application itself.
 
-##### Authentication
+#### Authentication
 
 * Retrieving information does not require authentication
 * Modifying or deleting resources requires authentication
 
-##### Responses
+#### Responses
 Every request generates the same response, which will contain two objects:
 
 * `meta`: indicates whether the request was successful or not, and may contain additional metadata such as the responding server name and response timestamp.  If the request was not successful, the meta object may also contain a human-readable explanation of why it failed;
 
 * `data`: if the request was successful, information provided in response to the request will be in here.  If the request was not successful, this will be `null`.
 
-###### Example Success Response
+##### Example Success Response
 
 ```JSON
 {
@@ -96,7 +92,7 @@ Every request generates the same response, which will contain two objects:
 }
 ```
 
-###### Example Failure Response
+##### Example Failure Response
 
 ```json
 {
@@ -109,18 +105,18 @@ Every request generates the same response, which will contain two objects:
 }
 ```
 
-#### Definitions
+### Definitions
 
 There is no unified view on how RESTful APIs should present themselves, although there is a general set of rules which many adhere to, either fully or to a greater extent.  Below are key definitions used within Oxide:
 
-##### Endpoints
+#### Endpoints
 
 An Oxide endpoint is a URI path without any query parameters:
 
 `/this/is/an/endpoint`  
 `/this/is/also/an/endpoint`
 
-##### Services
+#### Services
 
 The Oxide API provides access to a number of services that handle certain features.  Just as a company may have Finance, Payroll and Distribution departments, Oxide provides access to Snarl's registrations, notifications and other features.
 
@@ -131,13 +127,13 @@ A service is the first element in the URI path after the base `v2` element.  Eac
 `/foo`
 
 
-#### Managing Resources
+### Managing Resources
 
-##### Creating New Resources
+#### Creating New Resources
 
 There are two different approaches here:
 
-###### Option 1: Hierarchical
+##### Option 1: Hierarchical
 This option is the most structured, and the first that springs to mind when defining how resources might be managed, as it follows a traditional root/tree/branch approach with resources structured such that the root contains all application registrations, each application registration contains event classes, and each event class contains notifications.
 
 While this initially appears to be a sensible approach, it quickly results in a complex request structure, with requests fanning out from a single point, as follows:
@@ -156,7 +152,7 @@ To create a notification for application 'foo' and event 'bar':
 
 As can be seen, although registering an application is very simple, creating a notification (undoubtedly the more common action) requires a long URI which also loses the context of the request as each request appears to be creating something against `registrations` whereas it's actually creating a notification.
 
-###### Option 2: Service-oriented (Preferred)
+##### Option 2: Service-oriented (Preferred)
 
 While less intuitive, a service-oriented approach lends itself better.  This approach defines a number of 'services' which form the root of the URI after the version identifier.  Currently proposed services are:
 
@@ -172,7 +168,7 @@ From here, a logical approach can still be taken, as follows:
 |`Events`|Creates or updates an existing event class|Gets information about all events, or just a single event, for a specific application|Removes an event class|
 |`Notifications`|Creates a new notification|Retrieves information about a notification|Removes a notification from the screen|
 
-##### Accessing Resources
+#### Accessing Resources
 
 There are several approaches here:
 
@@ -188,7 +184,7 @@ The preferred approach is to use the URI path.  There are several benefits to th
 
 Additionally, even though sensitive information (e.g. the application identifier) is passed in the URI, this is still encrypted if HTTPS is used.
 
-##### Identifying Resources
+#### Identifying Resources
 
 Resources within Snarl can be accessed in two ways: using identifiers specified by the application itself, or by using the guids that Snarl assigns.
 
