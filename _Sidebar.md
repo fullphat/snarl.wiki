@@ -5,6 +5,7 @@ Snarl Developer Docs
 * [Notification Guidelines](Notification-Guidelines)
 * [Services API](Services-API)
 * [SysAdmin Guide](SysAdmin-Guide)
+* [Coming Soon! Oxide API...](Oxide-API)
 
 Other Components
 * [Snarl Network Protocol](https://github.com/fullphat/snarl_network_protocol/wiki)
