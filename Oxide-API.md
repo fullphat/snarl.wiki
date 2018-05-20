@@ -5,7 +5,9 @@ That being said...
 
 ## Welcome to the Oxide API!
 
-So, why the Oxide API?  Currently Snarl uses what is known as the "Hydride" or "V42" API (the latter is because this API was introduced in Snarl V42, or R2.4 as it is better known).  The Hydride API accepts requests in a format very similar to a traditional HTTP `GET` request:
+So, why the Oxide API?
+
+Currently Snarl uses what is known as the "Hydride" or "V42" API (the latter is because this API was introduced in Snarl V42, or R2.4 as it is better known).  The Hydride API accepts requests in a format very similar to a traditional HTTP `GET` request:
 
 ```
 notify?title=A Notification&text=Hello, world!
