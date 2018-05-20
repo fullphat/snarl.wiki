@@ -17,70 +17,50 @@ The Hydride API has served Snarl well since it was introduced, and it continues 
 
 * **No object handling:** Similar to the above, Hydride requests cannot include nested objects, hence including elements which require several components (for example, events and actions) make the request overly complicated;
 
-* **Indeterminate `null` handling:** Hydride requests can omit certain elements to indicate these should be ignored, however the interpretation of this by Snarl can be indeterminate at times;
+* **Indeterminate `null` handling:** Hydride requests can omit certain elements to indicate these should be ignored, however the interpretation of this by Snarl can be indeterminate at times.
+
+The above does not mean that Hydride is obsolete; however it does mean that a shift-change is required in order to counter these challenges.
 
 ## Proposed Specification
 
-The intention of Oxide is to create a more usable and extensible protocol that adheres to industry standards, as follows:
+The proposed approach is to deliver a new iteration of the Snarl API.  The new API will address the above issues, and it will adhere more closely to industry standards, making it easier for new developers to access.  The new API will be codenamed **Oxide**.
 
-### Key Principles
+Oxide will adhere to the following key principles:
 
-* Backwards-compatible with earlier versions of SNP/HTTP
-* Provide the ability to retrieve information from Snarl
+* Seamless compatibility with earlier versions of the Snarl API
+* Provide the ability to retrieve information from Snarl not currently accessible by the existing API
 * Adopt a RESTful approach
 * Support authorisation
-* Support secure transmission
+* Support secure transmission through the use of industry-standard encryption
 * Define standard request and response objects
-* Error messages will include helper text wherever possible
-* Error messages will use standard HTTP status codes
-* Request and response body content will be formatted as JSON
+* Include helper text in error messages wherever possible
+* Use an industry-standard format within request and response body content
 
-### Standards
+## Standards
 
 The following standards are proposed:
 
-#### Base URI
+### Identifying Resources
 
-The base URI for will be `/v2`, which allows for backward compatibility with the original SNP/HTTP (V0), and the hybrid V1 version.
+* When retrieving information, the resource's **Guid** must be used.  This is publicly available (for example, by retrieving the existing suite of registered applications);
+* When creating, updating or deleting, the resource's **identifier** must be used.  This is not publicly available and is usually only known by the application itself.
 
-#### Methods
-
-* `POST` methods will create or update artefacts
-* `GET` methods will retrieve information
-* `DELETE` methods will delete or remove artefacts
-* Other methods (e.g. `PUT`) are reserved for possible future use
-
-#### Content type
-
-* `POST` methods must use `application/json` as the content type
-* Where required, the request body will always be formatted as JSON
-* All responses (except when calling the root endpoint) will be returned as JSON
-
-#### Headers
-
-* If a password is required, it is passed in the `oxide-password` custom header
-* If authorisation is required, the custom headers `oxide-auth-type`, `oxide-auth-keyhash` and `oxide-auth-salt` will be used
-
-#### Resource Identifiers
-
-* When retrieving information, the resource's guid must be used.  This is publicly available (e.g. by calling `GET /apps`).
-* When creating, updating or deleting, the resource's identifier must be used.  This is not publicly available and is usually only known by the application itself.
-
-#### Authentication
+### Authentication
 
 * Retrieving information does not require authentication
 * Modifying or deleting resources requires authentication
 
-#### Responses
-Every request generates the same response, which will contain two objects:
+### Responses
+
+Every request generates a response, and this will be the same basic response, irrespective of whether the request succeeded or failed.  The response will contain two objects:
 
 * `meta`: indicates whether the request was successful or not, and may contain additional metadata such as the responding server name and response timestamp.  If the request was not successful, the meta object may also contain a human-readable explanation of why it failed;
 
 * `data`: if the request was successful, information provided in response to the request will be in here.  If the request was not successful, this will be `null`.
 
-##### Example Success Response
+#### Example Success Response
 
-```JSON
+```json
 {
   "meta": {
     "code": 201,
@@ -92,7 +72,7 @@ Every request generates the same response, which will contain two objects:
 }
 ```
 
-##### Example Failure Response
+#### Example Failure Response
 
 ```json
 {
@@ -105,26 +85,7 @@ Every request generates the same response, which will contain two objects:
 }
 ```
 
-### Definitions
-
-There is no unified view on how RESTful APIs should present themselves, although there is a general set of rules which many adhere to, either fully or to a greater extent.  Below are key definitions used within Oxide:
-
-#### Endpoints
-
-An Oxide endpoint is a URI path without any query parameters:
-
-`/this/is/an/endpoint`  
-`/this/is/also/an/endpoint`
-
-#### Services
-
-The Oxide API provides access to a number of services that handle certain features.  Just as a company may have Finance, Payroll and Distribution departments, Oxide provides access to Snarl's registrations, notifications and other features.
-
-A service is the first element in the URI path after the base `v2` element.  Each endpoint has a service as its root; an endpoint may also just be a service.  These are hypothetical endpoints of the 'foo' service:
-
-`/foo/resources/23`  
-`/foo/targets/today`  
-`/foo`
+## Definitions
 
 
 ### Managing Resources
