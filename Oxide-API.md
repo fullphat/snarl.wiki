@@ -36,19 +36,33 @@ Oxide will adhere to the following key principles:
 * Include helper text in error messages wherever possible
 * Use an industry-standard format within request and response body content
 
-## Standards
+## General Approach
 
-The following standards are proposed:
+### Request
 
-### Identifying Resources
+An Oxide request request will comprise of two key components:
 
-* When retrieving information, the resource's **Guid** must be used.  This is publicly available (for example, by retrieving the existing suite of registered applications);
-* When creating, updating or deleting, the resource's **identifier** must be used.  This is not publicly available and is usually only known by the application itself.
+* Request-specific content, for example the title and body text of a notification
+* Metadata associated with the request, for example the PID of the sending process, or the IP address of the sending client
 
-### Authentication
+In all cases the data will be encoded as UTF-8 JSON.
 
-* Retrieving information does not require authentication
-* Modifying or deleting resources requires authentication
+#### Example Request
+
+```json
+{
+  "meta": {
+    "Transport": "Win32",
+    "TransportVersion": 6
+  },
+  "content": {
+    "title": "A Notification",
+    "text": "Hello, world!"
+  }
+}
+```
+
+
 
 ### Responses
 
@@ -84,6 +98,18 @@ Every request generates a response, and this will be the same basic response, ir
   "data": null
 }
 ```
+
+
+### Identifying Resources
+
+* When retrieving information, the resource's **Guid** must be used.  This is publicly available (for example, by retrieving the existing suite of registered applications);
+* When creating, updating or deleting, the resource's **identifier** must be used.  This is not publicly available and is usually only known by the application itself.
+
+### Authentication
+
+* Retrieving information does not require authentication
+* Modifying or deleting resources requires authentication
+
 
 ## Definitions
 
