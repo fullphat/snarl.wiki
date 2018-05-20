@@ -5,7 +5,7 @@ That being said...
 
 ## Welcome to the Oxide API!
 
-So, why the Oxide API?
+### So, why the Oxide API?
 
 Currently Snarl uses what is known as the "Hydride" or "V42" API (the latter is because this API was introduced in Snarl V42, or R2.4 as it is better known).  The Hydride API accepts requests in a format very similar to a traditional HTTP `GET` request:
 
@@ -23,7 +23,7 @@ The Hydride API has served Snarl well since it was introduced, and it continues 
 
 * **Indeterminate `null` handling:** Hydride requests can omit certain elements to indicate these should be ignored, however the interpretation of this by Snarl can be indeterminate at times;
 
-## Key Benefits
+### Proposed Specification
 
 Oxide introduces the following benefits:
 
