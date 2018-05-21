@@ -3,6 +3,8 @@
 
 ## Background
 
+This document provides a brief explanation of the key components of Snarl, gives a summary of the history of the Snarl API, and introduces the concept behind the next iteration of the API.
+
 ### Overview
 
 Interaction with Snarl comprises of three key components:
