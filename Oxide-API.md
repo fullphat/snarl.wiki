@@ -1,7 +1,9 @@
 > ![Warning](http://fullphat.net/docs/icons/warning.png) _**This is provisional documentation.**_
 > _Applications should not attempt to implement any features listed in this document, other than for development or testing purposes.  Not only will it burn your eyebrows off if it goes wrong, the stain will be difficult - if not impossible - to remove, and you might lose your fingerprints (or, indeed, your fingers)..._
 
-> ![Info](http://fullphat.net/docs/icons/info.png) _**Aside - Transports:** Before we launch into talking about Oxide, this document will make several references to the term _transport_ so it's worth taking a moment to explain what transports are_
+### Aside: Transports
+
+> ![Info](http://fullphat.net/docs/icons/info.png) _Before we launch into talking about Oxide, this document will make several references to the term _transport_ so it's worth taking a moment to explain what transports are_
 
 Transports provide the connectivity between external applications and the Snarl API.  At the moment transports are built directly into the Snarl core (hence why the line between applications and Snarl appears to be direct), but in time developers will be able to create their own transport which will be loaded into Snarl when it starts up.  A transport must provide two key elements:
 
