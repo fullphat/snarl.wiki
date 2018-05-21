@@ -26,7 +26,7 @@ Transports provide the glue between external applications and the Snarl API.  At
 
 ### The API
 
-Transports take incoming requests and send them to the Snarl API which takes care of the actual work, whether it is displaying a notification, handling an application's registration, or any of the other features Snarl supports.
+Transports take incoming requests and send them to the Snarl API, which then takes care of the actual work: whether it is displaying a notification, handling an application's registration, or anything inbetween.
 
 Currently Snarl uses what is known as the "Hydride" or "V42" API (the latter is because Hydride was introduced in Snarl V42, or R2.4 as it is better known).  The Hydride API accepts requests in a format very similar to a traditional HTTP `GET` request:
 
