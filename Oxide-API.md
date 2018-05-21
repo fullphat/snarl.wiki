@@ -5,7 +5,7 @@
 
 ### Transports
 
-Client applications generate Snarl notifications by sending requests to Snarl.  While it looks like these requests are handled directly by Snarl, they are actually handled by individual _transports_, little modules of code that run within Snarl itself.
+Client applications generate notifications by sending requests to Snarl.  While it looks like these requests are handled directly by Snarl, they are actually handled by individual _transports_, little modules of code that run within Snarl itself.
 
 Transports provide the glue between external applications and the Snarl API.  At the moment transports are built directly into the Snarl core but, in time, developers will be able to create their own transports which will be loaded into Snarl when it starts up.  A transport provides two key elements:
 
