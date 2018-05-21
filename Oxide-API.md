@@ -1,9 +1,7 @@
 > ![Warning](http://fullphat.net/docs/icons/warning.png) _**This is provisional documentation.**_
 > _Applications should not attempt to implement any features listed in this document, other than for development or testing purposes.  Not only will it burn your eyebrows off if it goes wrong, the stain will be difficult - if not impossible - to remove, and you might lose your fingerprints (or, indeed, your fingers)..._
 
-### Aside: Transports
-
-Before we launch into talking about Oxide, this document will make several references to the term _transport_ so it's worth taking a moment to explain what transports are.
+> ![Info](http://fullphat.net/docs/icons/info.png) _**Aside - Transports:** Before we launch into talking about Oxide, this document will make several references to the term _transport_ so it's worth taking a moment to explain what transports are_
 
 Transports provide the connectivity between external applications and the Snarl API.  At the moment transports are built directly into the Snarl core (hence why the line between applications and Snarl appears to be direct), but in time developers will be able to create their own transport which will be loaded into Snarl when it starts up.  A transport must provide two key elements:
 
@@ -33,13 +31,9 @@ The Hydride API has served Snarl well since it was introduced, and continues to 
 
 The above does not mean that Hydride is obsolete; however it does mean that a shift-change is required in order to counter these challenges.
 
-
-
-
-
-## Proposed Specification
-
 The proposed approach is to deliver a new iteration of the Snarl API.  The new API will address the above issues, and it will adhere more closely to industry standards, making it easier for new developers to access.  The new API will be codenamed **Oxide**.
+
+### Key Principles
 
 Oxide will adhere to the following key principles:
 
@@ -52,9 +46,7 @@ Oxide will adhere to the following key principles:
 * Include helper text in error messages wherever possible
 * Use an industry-standard format within request and response body content
 
-## General Approach
-
-### Request
+### Requests
 
 An Oxide request request will comprise of two key components:
 
