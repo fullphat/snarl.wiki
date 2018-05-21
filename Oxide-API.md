@@ -1,16 +1,20 @@
 > ![Warning](http://fullphat.net/docs/icons/warning.png) _**This is provisional documentation.**_
 > _Applications should not attempt to implement any features listed in this document, other than for development or testing purposes.  Not only will it burn your eyebrows off if it goes wrong, the stain will be difficult - if not impossible - to remove, and you might lose your fingerprints (or, indeed, your fingers)..._
 
-### Aside: Transports
+## Background
 
-Before we launch into talking about Oxide, this document will make several references to the term _transport_, so it's worth taking a moment to explain what transports are.
+### Transports
 
-Transports provide the connectivity between external applications and the Snarl API.  At the moment transports are built directly into the Snarl core (hence why the line between applications and Snarl appears to be direct), but in time developers will be able to create their own transport which will be loaded into Snarl when it starts up.  A transport must provide two key elements:
+Client applications generate Snarl notifications by sending requests to Snarl.  While it looks like these requests are handled directly by Snarl, they are actually handled by individual _transports_, little modules of code that run within Snarl itself.
 
-* Something tangible that external applications can send requests to: for example, a listening network port or a window handle (but it could equally be a receiving pipe, or something else);
+Transports provide the glue between external applications and the Snarl API.  At the moment transports are built directly into the Snarl core but, in time, developers will be able to create their own transports which will be loaded into Snarl when it starts up.  A transport provides two key elements:
+
+* Something tangible that external applications can send requests to: this could be a listening network port, a window handle, receiving pipe, or something else);
 * A mechanism for translating incoming requests into the Snarl API.
 
-### Why Oxide?
+### The API
+
+Transports take incoming requests and send them to the Snarl API which takes care of the actual work, whether it is displaying a notification, handling an application's registration, or any of the other features Snarl supports.
 
 Currently Snarl uses what is known as the "Hydride" or "V42" API (the latter is because Hydride was introduced in Snarl V42, or R2.4 as it is better known).  The Hydride API accepts requests in a format very similar to a traditional HTTP `GET` request:
 
