@@ -3,6 +3,16 @@
 
 ## Background
 
+### Overview
+
+Interaction with Snarl comprises of three key components:
+
+* Client applications
+* Transports
+* The Snarl API
+
+[gfx here]
+
 ### Transports
 
 Client applications generate notifications by sending requests to Snarl.  While it looks like these requests are handled directly by Snarl, they are actually handled by individual _transports_, little modules of code that run within Snarl itself.
