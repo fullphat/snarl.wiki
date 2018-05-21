@@ -3,17 +3,16 @@
 
 ### Aside: Transports
 
-> ![Info](http://fullphat.net/docs/icons/info.png) _Before we launch into talking about Oxide, this document will make several references to the term _transport_ so it's worth taking a moment to explain what transports are_
+Before we launch into talking about Oxide, this document will make several references to the term _transport_, so it's worth taking a moment to explain what transports are.
 
 Transports provide the connectivity between external applications and the Snarl API.  At the moment transports are built directly into the Snarl core (hence why the line between applications and Snarl appears to be direct), but in time developers will be able to create their own transport which will be loaded into Snarl when it starts up.  A transport must provide two key elements:
 
-* Something tangible external applications can send requests to: for example, a listening network port or a window handle (but it could equally be a receiving pipe, or something else);
+* Something tangible that external applications can send requests to: for example, a listening network port or a window handle (but it could equally be a receiving pipe, or something else);
 * A mechanism for translating incoming requests into the Snarl API.
 
+### Why Oxide?
 
-## So, why the Oxide API?
-
-Currently Snarl uses what is known as the "Hydride" or "V42" API (the latter is because this API was introduced in Snarl V42, or R2.4 as it is better known).  The Hydride API accepts requests in a format very similar to a traditional HTTP `GET` request:
+Currently Snarl uses what is known as the "Hydride" or "V42" API (the latter is because Hydride was introduced in Snarl V42, or R2.4 as it is better known).  The Hydride API accepts requests in a format very similar to a traditional HTTP `GET` request:
 
 ```
 notify?title=A Notification&text=Hello, world!
@@ -33,11 +32,9 @@ The Hydride API has served Snarl well since it was introduced, and continues to 
 
 The above does not mean that Hydride is obsolete; however it does mean that a shift-change is required in order to counter these challenges.
 
-The proposed approach is to deliver a new iteration of the Snarl API.  The new API will address the above issues, and it will adhere more closely to industry standards, making it easier for new developers to access.  The new API will be codenamed **Oxide**.
+## The Approach
 
-### Key Principles
-
-Oxide will adhere to the following key principles:
+The proposed approach is to deliver a new iteration of the Snarl API.  The new API will address the above issues, and it will adhere more closely to industry standards, making it easier for new developers to access.  The new API will be code-named **Oxide**, and will adhere to the following key principles:
 
 * Seamless compatibility with earlier versions of the Snarl API
 * Provide the ability to retrieve information from Snarl not currently accessible by the existing API
@@ -47,6 +44,8 @@ Oxide will adhere to the following key principles:
 * Define standard request and response objects
 * Include helper text in error messages wherever possible
 * Use an industry-standard format within request and response body content
+
+## Key Components
 
 ### Requests
 
@@ -71,8 +70,6 @@ In all cases the data will be encoded as UTF-8 JSON.
   }
 }
 ```
-
-
 
 ### Responses
 
@@ -109,6 +106,7 @@ Every request generates a response, and this will be the same basic response, ir
 }
 ```
 
+## Metrics
 
 ### Identifying Resources
 
