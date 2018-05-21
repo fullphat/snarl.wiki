@@ -1,6 +1,16 @@
 > ![Warning](http://fullphat.net/docs/icons/warning.png) _**This is provisional documentation.**_
 > _Applications should not attempt to implement any features listed in this document, other than for development or testing purposes.  Not only will it burn your eyebrows off if it goes wrong, the stain will be difficult - if not impossible - to remove, and you might lose your fingerprints (or, indeed, your fingers)..._
 
+### Aside: Transports
+
+Before we launch into talking about Oxide, this document will make several references to the term _transport_ so it's worth taking a moment to explain what transports are.
+
+Transports provide the connectivity between external applications and the Snarl API.  At the moment transports are built directly into the Snarl core (hence why the line between applications and Snarl appears to be direct), but in time developers will be able to create their own transport which will be loaded into Snarl when it starts up.  A transport must provide two key elements:
+
+* Something tangible external applications can send requests to: for example, a listening network port or a window handle (but it could equally be a receiving pipe, or something else);
+* A mechanism for translating incoming requests into the Snarl API.
+
+
 ## So, why the Oxide API?
 
 Currently Snarl uses what is known as the "Hydride" or "V42" API (the latter is because this API was introduced in Snarl V42, or R2.4 as it is better known).  The Hydride API accepts requests in a format very similar to a traditional HTTP `GET` request:
@@ -9,7 +19,7 @@ Currently Snarl uses what is known as the "Hydride" or "V42" API (the latter is 
 notify?title=A Notification&text=Hello, world!
 ```
 
-The Hydride API has served Snarl well since it was introduced, and it continues to do so.  However, there are some limitations which are difficult to overcome:
+The Hydride API has served Snarl well since it was introduced, and continues to do so.  However, some limitations have arisen over time which are proving difficult to overcome:
 
 * **Character escaping:** also the bane of the URL world, certain characters are used to separate individual components from each other within the request (specifically `&` and `=`).  If applications want to include these characters in the request content, they must be somehow encoded or escaped;
 
@@ -17,9 +27,15 @@ The Hydride API has served Snarl well since it was introduced, and it continues 
 
 * **No object handling:** Similar to the above, Hydride requests cannot include nested objects, hence including elements which require several components (for example, events and actions) make the request overly complicated;
 
-* **Indeterminate `null` handling:** Hydride requests can omit certain elements to indicate these should be ignored, however the interpretation of this by Snarl can be indeterminate at times.
+* **Indeterminate `null` handling:** Hydride requests can omit certain elements to indicate these should be ignored, however the interpretation of this by Snarl can be indeterminate at times;
+
+* **Poor adherence to standards:** Hydride implements a format similar to a URI query, however it stretches this terminology by requiring both content and metadata to be included in the query.  Modern RESTful applications would include content in the request body with the URI query left for modifiers or filters.
 
 The above does not mean that Hydride is obsolete; however it does mean that a shift-change is required in order to counter these challenges.
+
+
+
+
 
 ## Proposed Specification
 
