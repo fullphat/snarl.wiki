@@ -72,9 +72,9 @@ Points to note:
 
 * `authentication` comprises the hashed key of a password computed using a supported algorithm
 
-* `key`s must not include ampersands, spaces or equals signs
+* `key` must not include ampersands, spaces or equals signs
 
-* `value`s must not include ampersands or equals signs
+* `value` must not include ampersands or equals signs (see below for how to avoid this limitation)
 
 > ![Info](https://fullphat.net/docs/icons/info.png) _Authentication is only supported by version 5 of the transport._
 
@@ -84,12 +84,10 @@ Points to note:
 notify?title=A notification&text=Hello, world!
 ```
 
+Attempting to use ampersands and equals signs within `value` will be misinterpreted as marker characters and result in, at best, a malformed notification appearing.  To avoid this, applications can use `&&` and `==` respectively, or they can URL-encode any ampersands and equals signs.
 
-#### Request Encoding
+Note also that all content within a request must be encoded as UTF-8 before being sent to Snarl.
 
-All content must be encoded as UTF-8.
-
-Additionally, attempting to use ampersands and equals signs within arguments will be misinterpreted as marker characters and result in, at best, a malformed notification appearing.  To avoid this, use `&&` and `==` respectively (question marks do not need to be treated in the same way as Snarl is only concerned about the first question mark it finds within the request).  Snarl also supports the use of URL escaped characters, so `%20` would be translated by Snarl into a space character.
 
 ### Responses
 
@@ -164,11 +162,6 @@ From Snarl 5.0, the Win32 transport natively supports authentication, as follows
 
 `notify MD5:A1B2C3D4E5F6.99887766554433221100?app-sig=test.my_app&title=Hello, world!&text=This is a notification`
 
-
-* `auth`
-* `auth=`
-
 ## Encryption
 
-Supported, but different message?
-
+TBA
