@@ -31,6 +31,8 @@ Communication between an application and Snarl comprises the following:
 * Application locates the transport's window
 * Application packages the request into a `COPYDATASTRUCT` type
 * Application sends the request using `SendMessage()`
+* Snarl processes the request
+* Snarl returns the result of the request in the `SendMessage()` return value
 
 The following pseudo-code describes the above:
 
