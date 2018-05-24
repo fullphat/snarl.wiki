@@ -25,17 +25,25 @@ There are currently five iterations of the transport, as follows:
 
 ### Communication Cycle
 
-A Win32 transport conversation is held between a _client_ and a _server_ with the client initiating the request, and the server responding to the request appropriately.  The process is as follows:
+Communication between an application and Snarl comprises the following:
+
+* Application locates the transport's window
+* Application packages the request into a `COPYDATASTRUCT` type
+* Application sends the request using `SendMessage`
+
+The following pseudo-code describes the above:
 
 ```C#
-intptr hWnd = FindWindow(SNARL_WINDOW, SNARL_WINDOW);
-if (hWnd != 0)
+ptr snarl_window = FindWindow(snarl_window);
+if (snarl_window != null)
 {
-  int result = SendMessage(hWnd, WM_COPYDATA, x, y);
+    COPYDATASTRUCT cds = null;
+    cds->dwData = 0x534E4C04;
+    cds->lpData = (ptr)request;
+    cds->cbData = request.Size;
+    int result = SendMessage(snarl_window, WM_COPYDATA, Process.Pid, cds);
 }
 ```
-
-The client and server must be on the same physical machine.
 
 ## Encoding
 All content should be encoded as UTF-8.
