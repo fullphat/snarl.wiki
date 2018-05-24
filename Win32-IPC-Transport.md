@@ -96,7 +96,7 @@ Responses are limited to a single `int32`, which significantly constrains the am
 Responses can be:
 
 * Zero, which indicates success
-* Negative, which indicates an error (see [Hydride Status Codes](Hydride-Status-Codes) for a list
+* Negative, which indicates an error (see [Hydride Status Codes](Hydride-Status-Codes) for a list)
 * Greater than zero, which will represent a token that can be used in other API requests
 
 > ![Info](https://fullphat.net/docs/icons/info.png) _Version 6 of this transport is currently in discussion and part of the specification is to improve the amount of information that can be returned in the response._
