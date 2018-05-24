@@ -110,17 +110,16 @@ Version 5 of this transport will send a signal message to the window handle spec
 
 Versions prior to version 5 of this transport will send the message specified in the `reply-with` to the window specified in the `reply-to` parameter of the `notification` request.  As above, if either of these values is missing, Snarl will try to use the equivalent application value.
 
-> ![Info](https://fullphat.net/docs/icons/info.png) _Your application will only receive signals if a valid `reply-to` and (in the case of versions of this transport earlier than V5), a valid `reply-with` parameter.
+> ![Info](https://fullphat.net/docs/icons/info.png) _Your application will only receive signals if a valid `reply-to` and (in the case of versions of this transport earlier than V5), a valid `reply-with` parameter._
 
 #### Signal Message Format
 
-##### V5
-
 This follows a similar format to that of a request, as follows:
 
-TBC 
+TBC
 
-##### Pre-V5
+
+#### Pre-V5 Signal Message Format
 
 The signal is a single `uint32` which identifies the signal type and additional information, if any is available. It is decoded as follows:
 
@@ -139,8 +138,6 @@ IntPtr MyWndProc(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam)
 }
 ```
 
-
-#### Example
 
 
 ### Goodbye Response
