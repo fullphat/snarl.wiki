@@ -5,6 +5,7 @@ Snarl Developer Docs
 * [Notification Guidelines](Notification-Guidelines)
 * [Services API](Services-API)
 * [SysAdmin Guide](SysAdmin-Guide)
+* [Under The Hood](Under-The-Hood)
 * [Coming Soon! Oxide API...](Oxide-API)
 
 The API
