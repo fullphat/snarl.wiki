@@ -140,7 +140,9 @@ The following is also returned:
 
 #### Pre-V5 Signal Message Format
 
-The signal is a single `uint32` that appears in `wParam` parameter of your window's message handling loop.  The value will identify the signal type and additional information, if any is available.  The `lParam` value will contain the notification's token.  The signal is decoded as follows:
+The signal is a single `uint32` that appears in `wParam` parameter of your window's message handling loop.  The value will identify the signal type and additional information, if any is available; `lParam` will contain the notification's token.
+
+The signal is decoded as follows:
 
 ```C#
 IntPtr MyWndProc(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam)
