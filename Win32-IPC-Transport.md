@@ -68,7 +68,7 @@ action[ authentication]?[key=value]&[key=value]&...
 
 Points to note:
 
-* `action` _must_ be specified, and must be one of the [standard API commands](Hydride-API-Commands)
+* `action` _must_ be specified, and must be one of the [standard API commands](Hydride-Command-Reference)
 
 * `authentication` comprises the hashed key of a password computed using a supported algorithm
 
