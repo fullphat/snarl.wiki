@@ -147,6 +147,9 @@ The signal is decoded as follows:
 ```C#
 IntPtr MyWndProc(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam)
 {
+    short signal_type = 0;
+    short data = 0;
+
     switch (msg)
     {
         // MY_SIGNAL_MESSAGE is what was sent in the 'reply-to' parameter of the notify request...
