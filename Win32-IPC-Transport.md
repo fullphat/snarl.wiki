@@ -10,10 +10,10 @@ There are currently five iterations of the transport, as follows:
 
 |Version|Identifier|System Versions|Description
 |:---:|:---:|---|---|
-|0|`0x00000000`||Alpha builds, no longer supported|
-|0|`0x00000001`|V36|Beta builds, no longer supported|
+|-|`0x00000000`||Alpha builds, no longer supported|
+|-|`0x00000001`|V36|Beta builds, no longer supported|
 |1|`0x00000002`|V37-V39|Supported but considered obsolete|
-|1|`0x00000003`|V40|Trial, no longer supported|
+|-|`0x00000003`|V40|Trial, no longer supported|
 |2|`0x534E4C02`|V41|Supported but considered obsolete|
 |3|`0x534E4C03`|V42-V45|Hydride; `wParam` contains sending process identifier|
 |4|`0x534E4C04`|V46|Hydride; `wParam` contains sending process identifier|
