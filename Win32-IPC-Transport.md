@@ -35,14 +35,14 @@ Communication between an application and Snarl comprises the following:
 The following pseudo-code describes the above:
 
 ```C#
-ptr snarl_window = FindWindow(snarl_window);
+ptr snarl_window = FindWindow(SNARL_WINDOW_CLASS);
 if (snarl_window != null)
 {
     COPYDATASTRUCT cds = null;
     cds->dwData = 0x534E4C04;
     cds->lpData = (ptr)request;
     cds->cbData = request.Size;
-    int result = SendMessage(snarl_window, WM_COPYDATA, Process.Pid, cds);
+    int response = SendMessage(snarl_window, WM_COPYDATA, Process.Pid, cds);
 }
 ```
 
@@ -54,7 +54,7 @@ There are three types of message defined by the transport:
 * Response
 * Signal
 
-Each request generates a response, which may indicate success or failure.  In the case of success, the actual value returned may have a more significant meaning.
+Each _request_ generates a _response_, which will indicate success or failure.  In the case of success, the actual value returned may have a more significant meaning - for example, a successful `register` or `notify` request will return the application or notification token respectively.  This token can then be used in other API calls.
 
 Signals can occur at any time and, as such, are sent to a different window which is provided by the application.
 
@@ -104,7 +104,44 @@ Responses can be:
 
 ### Signals
 
-Snarl will send a callback response to a client when the user takes some action on a notification, or the notification disappears without any user interaction.  The Win32 transport will send an event status code using the `reply-with` message number to the `reply-to` window handle, if both have been provided by the application.
+While requests and responses form a tight send/receive loop, receiving a response when a user dismisses or invokes a notification can happen at any time.  These responses are known as _signals_ and are sent by Snarl asynchronously.
+
+Version 5 of this transport will send a signal message to the window handle specified in the `reply-to` parameter of the `notification` request.  If no `reply-to` parameter was provided, Snarl will use the equivalent application registration parameter, if one exists.
+
+Versions prior to version 5 of this transport will send the message specified in the `reply-with` to the window specified in the `reply-to` parameter of the `notification` request.  As above, if either of these values is missing, Snarl will try to use the equivalent application value.
+
+> ![Info](https://fullphat.net/docs/icons/info.png) _Your application will only receive signals if a valid `reply-to` and (in the case of versions of this transport earlier than V5), a valid `reply-with` parameter.
+
+#### Signal Message Format
+
+##### V5
+
+This follows a similar format to that of a request, as follows:
+
+TBC 
+
+##### Pre-V5
+
+The signal is a single `uint32` which identifies the signal type and additional information, if any is available. It is decoded as follows:
+
+```C#
+IntPtr MyWndProc(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam)
+{
+    switch (msg)
+    {
+        // MY_SIGNAL_MESSAGE is what was sent in the 'reply-to' parameter of the notify request...
+        case MY_SIGNAL_MESSSAGE:
+            signal_type = LOWORD(wParam);
+            data = HIWORD(wParam);
+            notification_token = lParam;
+            break;
+    }
+}
+```
+
+
+#### Example
+
 
 ### Goodbye Response
 V47 of the Win32 transport supports subscriptions.  If the server needs to close for some reason, it can issue a goodbye response to notify subscribers of this.  The Win32 transport specifies that `SNARL_NOTIFY_GOODBYE` is sent.
