@@ -14,7 +14,7 @@ The API
 * [Command Reference](Hydride-Command-Reference)
 
 Transports
-* [Win32 IPC](Win32-Transport-Overview)
+* [Win32 IPC](Win32-IPC-Transport)
 * [Snarl Network Protocol](https://github.com/fullphat/snarl_network_protocol/wiki)
 * [SNP/HTTP]()
 
