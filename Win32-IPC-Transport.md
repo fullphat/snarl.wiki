@@ -8,17 +8,22 @@ There are some benefits to this transport, especially around the lack of needing
 
 There are currently five iterations of the transport, as follows:
 
-|Version|Identifier|Description
-|:---:|:---:|---|
-|1|`SNL,0x00`||
+|Version|Identifier|System Versions|Description
+|:---:|:---:|---|---|
+|0|`0x00000000`||Alpha builds, no longer supported|
+|0|`0x00000001`|V36|Beta builds, no longer supported|
+|1|`0x00000002`|V37-V39|Supported but considered obsolete|
+|1|`0x00000003`|V40|Trial, no longer supported|
+|2|`0x534E4C02`|V41|Supported but considered obsolete|
+|3|`0x534E4C03`|V42-V45|Hydride; `wParam` contains sending process identifier|
+|4|`0x534E4C04`|V46|Hydride; `wParam` contains sending process identifier|
+|5|`0x534E4C05`|V47|Hydride; `wParam` contains sending process identifier, uses `WM_COPYDATA` for signals|
 
+> ![Info](https://fullphat.net/docs/icons/info.png) _Version 5 of the transport is currently in development as part of the forthcoming Snarl R5.0 release._
 
 * The Win32 Messaging subsystem can only return a single `int32` value, which significantly limits the amount of useful information Snarl can return.  The Win32 transport uses the return value to hold either the Snarl status code or a token value.
 
-# Overview
-
-## Communication Cycle
-
+### Communication Cycle
 
 A Win32 transport conversation is held between a _client_ and a _server_ with the client initiating the request, and the server responding to the request appropriately.  The process is as follows:
 
