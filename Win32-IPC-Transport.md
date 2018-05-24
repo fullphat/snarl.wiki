@@ -1,12 +1,10 @@
 ## Overview
 
-The Win32 transport is the oldest of all the transports included with Snarl.  Indeed, it was effectively a single transport/API hybrid until the introduction of modular transports.
+This transport uses the [Windows messaging subsystem](https://msdn.microsoft.com/en-us/library/windows/desktop/ms644950(v=vs.85).aspx) rather than the network stack - specifically, the transport creates an invisible window with a pre-defined window class name which applications can then send requests to by using the special [`WM_COPYDATA`](https://msdn.microsoft.com/en-us/library/windows/desktop/ms649011(v=vs.85).aspx) system message.
 
-The transport uses the [Windows messaging subsystem](https://msdn.microsoft.com/en-us/library/windows/desktop/ms644950(v=vs.85).aspx) rather than the network stack - specifically, the transport creates an invisible window with a pre-defined window class name which applications can then send requests to by using the special [`WM_COPYDATA`](https://msdn.microsoft.com/en-us/library/windows/desktop/ms649011(v=vs.85).aspx) system message.
+There are some benefits to this transport, especially around the lack of needing to use the network stack so firewall restrictions and concerns over snooping of network traffic do not apply; however, there are also some limitations - not least that only applications running on the same machine as Snarl can generate notifications.
 
-There are some benefits to this transport, especially around the lack of needing to use the network stack so firewall and snooping of network traffic do not apply; however, there are also some limitations - not least that only applications running on the same machine as Snarl can generate notifications.
-
-There are currently five iterations of the transport, as follows:
+There have been several iterations of the transport, as follows:
 
 |Version|Identifier|System Versions|Description
 |:---:|:---:|---|---|
