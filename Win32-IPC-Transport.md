@@ -45,15 +45,21 @@ if (snarl_window != null)
 }
 ```
 
-## Encoding
-All content should be encoded as UTF-8.
+## Messages
 
-Additionally, attempting to use ampersands and equals signs within arguments will be misinterpreted by Snarl as marker characters and result in, at best, a malformed notification appearing.  To avoid this, use `&&` and `==` respectively (question marks do not need to be treated in the same way as Snarl is only concerned about the first question mark it finds within the request).  Snarl also supports the use of URL escaped characters, so `%20` would be translated by Snarl into a space character.
+There are three types of message defined by the transport:
+
+* Request
+* Response
+* Signal
+
+Each request generates a response.  A response may indicate success or failure.  In the case of success, the actual value returned may have a more significant meaning.
+
+Signals can occur at any time and, as such, are sent to a different window which is provided by the application.
 
 
-# Message Structure
+### Requests
 
-## Request Structure
 A Win32 request closely resembles the query and parameters of a URI in that it comprises of an _action_ and, optionally,  one or more _key/value_ pairs, as follows:
 
 **`action[ authentication]?[key=value]&[key=value]&...`**
@@ -66,42 +72,49 @@ A Win32 request closely resembles the query and parameters of a URI in that it c
 
 `register?app-sig=net.fullphat.hello_world&title=Hello, world!`
 
-## Response Structure
-A Win32 response is limited to a single `int32`, which significantly constrains the amount of information that can be provided back by Snarl.
+
+#### Request Encoding
+
+All content must be encoded as UTF-8.
+
+Additionally, attempting to use ampersands and equals signs within arguments will be misinterpreted as marker characters and result in, at best, a malformed notification appearing.  To avoid this, use `&&` and `==` respectively (question marks do not need to be treated in the same way as Snarl is only concerned about the first question mark it finds within the request).  Snarl also supports the use of URL escaped characters, so `%20` would be translated by Snarl into a space character.
+
+### Responses
+
+Responses are limited to a single `int32`, which significantly constrains the amount of information that can be provided back by the transport.
+
+Responses can be:
+
+* Zero, which indicates success
+* Negative, which indicates an error (see [Hydride Status Codes](Hydride-Status-Codes) for a list
+* Greater than zero, which will represent a token that can be used in other API requests
+
+> ![Info](https://fullphat.net/docs/icons/info.png) _Version 6 of this transport is currently in discussion and part of the specification is to improve the amount of information that can be returned in the response._
 
 
-Paste table of 30x codes in
+### Signals
 
-Support GOODBYE but without uid.
-
-
-### Success Response
-A result of zero or greater indicates success.  If zero is returned, this is considered as success alone; if a number greater than zero is returned, this indicates some useful information - typically a token - that can be interpreted by the calling client.
-
-### Failed Response
-A negative value indicates an error message.  This should be translated into a positive value which can then be compared to the list of status codes Snarl provides.
-
-### Callback Response
 Snarl will send a callback response to a client when the user takes some action on a notification, or the notification disappears without any user interaction.  The Win32 transport will send an event status code using the `reply-with` message number to the `reply-to` window handle, if both have been provided by the application.
 
 ### Goodbye Response
 V47 of the Win32 transport supports subscriptions.  If the server needs to close for some reason, it can issue a goodbye response to notify subscribers of this.  The Win32 transport specifies that `SNARL_NOTIFY_GOODBYE` is sent.
 
-# Forwarding and Subscribing
+## Forwarding and Subscribing
 
-New for win32 V47
+> ![Info](https://fullphat.net/docs/icons/info.png) _Forwarding and subscribing are only supported by version 5 of this transport._
 
-## Forwarding
+
+### Forwarding
 Forwards _must_ be acknowledged by the receiving client and the sender _should_ review the returned status code and act on it (for example, stop forwarding notifications if an error is returned).
 
-### Message Format
+#### Message Format
 The server will use the client's `reply-to` window.
 
-### Example
+#### Example
 
 `forward?source=My App&title=My forward&text=Just a forward...`
 
-## Subscribing
+### Subscribing
 
 * Only http?
 * `reply-port` is window handle
@@ -109,16 +122,16 @@ The server will use the client's `reply-to` window.
 * Use `uid`
 * Return value?
 
-### Examples
+#### Examples
 
-## Unsubscribing
+### Unsubscribing
 
 Unsubscribe using the provided `uid`
 
-### Example
+#### Example
 
 
-## Handling Subscribers
+### Handling Subscribers
 
 A server may need to stop serving notifications (for example, it may need to restart after updating).  In this instance it _must_ notify any existing subscribers that it is stopping by issuing a `GOODBYE` response to each connected subscriber.  The `GOODBYE` response must be sent to the `reply-port` or `forward-to` URL and must include the `uid` included in the individual subscription.
 
