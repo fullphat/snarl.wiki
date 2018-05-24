@@ -116,7 +116,23 @@ Versions prior to version 5 of this transport will send the message specified in
 
 This follows a similar format to that of a request, as follows:
 
-TBC
+```
+signal_type?name=value&name=value...
+```
+
+`signal_type` can be one of the following:
+
+|Value|Meaning|
+|NotificationExpired|The notification disappeared without user interaction|
+|NotificationInvoked|The user clicked the invocation button and a signal was requested|
+|NotificationDismissed|The notification was dismissed|
+|ActionSelected|The user selected an item from the action menu|
+|NotificationSnoozed|The notification was temporarily dismissed by the user|
+
+In additional to the type of signal, the following is also returned:
+
+* The `uid` of the notification, if one was defined when it was created
+* Any `data` parameters included in the notification when it was created
 
 
 #### Pre-V5 Signal Message Format
