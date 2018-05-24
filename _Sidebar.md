@@ -13,13 +13,13 @@ The API
 * [Status Codes](Hydride-Status-Codes)
 * [Command Reference](Hydride-Command-Reference)
 
-Other Components
+Transports
+* [Win32 IPC](Win32-Transport-Overview)
 * [Snarl Network Protocol](https://github.com/fullphat/snarl_network_protocol/wiki)
+* [SNP/HTTP]()
+
+Other Components
 * SNPD
-
-Win32 Transport
-* [Overview](Win32-Transport-Overview)
-
 
 Tutorials
 * `your_tutorial_here`
