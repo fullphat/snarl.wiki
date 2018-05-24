@@ -108,7 +108,7 @@ While requests and responses form a tight send/receive loop, receiving a respons
 
 Version 5 of this transport will send a signal message to the window handle specified in the `reply-to` parameter of the `notification` request.  If no `reply-to` parameter was provided, Snarl will use the equivalent application registration parameter, if one exists.
 
-Versions prior to version 5 of this transport will send the message specified in the `reply-with` to the window specified in the `reply-to` parameter of the `notification` request.  As above, if either of these values is missing, Snarl will try to use the equivalent application value.
+Older versions of this transport will send the message specified in the `reply-with` to the window specified in the `reply-to` parameter of the `notification` request.  As above, if either of these values is missing, Snarl will try to use the equivalent application value.
 
 > ![Info](https://fullphat.net/docs/icons/info.png) _Your application will only receive signals if a valid `reply-to` and (in the case of versions of this transport earlier than V5), a valid `reply-with` parameter._
 
