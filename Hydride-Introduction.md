@@ -3,7 +3,7 @@
 
 Hydride is the name of the current version of the Snarl Core API.  It was introduced in Snarl V42 (R2.4), hence it is often known as the "V42 API".  The Core API is accessed through [Transports](transports), which are small code modules loaded into Snarl.
 
-> ![Info](https://fullphat.net/docs/info.png) _Currently, all transports are contained within the Snarl codebase, future releases of Snarl will allow for external transports to be loaded in the form of plugins.
+> ![Info](https://fullphat.net/docs/icons/info.png) _Currently, all transports are contained within the Snarl codebase, future releases of Snarl will allow for external transports to be loaded in the form of plugins.
 
 
 
