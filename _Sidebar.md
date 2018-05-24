@@ -7,6 +7,11 @@ Snarl Developer Docs
 * [SysAdmin Guide](SysAdmin-Guide)
 * [Coming Soon! Oxide API...](Oxide-API)
 
+The API
+* [Introduction](Hydride-Introduction)
+* [Status Codes](Hydride-Status-Codes)
+* [Command Reference](Hydride-Command-Reference)
+
 Other Components
 * [Snarl Network Protocol](https://github.com/fullphat/snarl_network_protocol/wiki)
 * SNPD
