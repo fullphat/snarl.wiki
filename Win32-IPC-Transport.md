@@ -127,6 +127,7 @@ signal_type?name=value&name=value...
 |Value|Meaning|
 |---|---|
 |`ActionSelected`|The user selected an item from the action menu|
+|`Goodbye`|Sent to subscribers when Snarl (or the server they are subscribed to) is closing - see "Forwarding and Subscribing" below|
 |`NotificationDismissed`|The notification was dismissed|
 |`NotificationExpired`|The notification disappeared without user interaction|
 |`NotificationInvoked`|The user clicked the invocation button and a signal was requested|
@@ -162,11 +163,6 @@ IntPtr MyWndProc(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam)
 }
 ```
 
-
-
-### Goodbye Response
-V47 of the Win32 transport supports subscriptions.  If the server needs to close for some reason, it can issue a goodbye response to notify subscribers of this.  The Win32 transport specifies that `SNARL_NOTIFY_GOODBYE` is sent.
-
 ## Forwarding and Subscribing
 
 > ![Info](https://fullphat.net/docs/icons/info.png) _Forwarding and subscribing are only supported by version 5 of this transport._
@@ -189,6 +185,9 @@ The server will use the client's `reply-to` window.
 * Receive forwards at the window
 * Use `uid`
 * Return value?
+
+### Goodbye Signal
+V47 of the Win32 transport supports subscriptions.  If the server needs to close for some reason, it can issue a goodbye response to notify subscribers of this.  The Win32 transport specifies that `SNARL_NOTIFY_GOODBYE` is sent.
 
 #### Examples
 
