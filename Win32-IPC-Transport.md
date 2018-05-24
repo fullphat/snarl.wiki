@@ -54,7 +54,7 @@ There are three types of message defined by the transport:
 * Response
 * Signal
 
-Each request generates a response.  A response may indicate success or failure.  In the case of success, the actual value returned may have a more significant meaning.
+Each request generates a response, which may indicate success or failure.  In the case of success, the actual value returned may have a more significant meaning.
 
 Signals can occur at any time and, as such, are sent to a different window which is provided by the application.
 
@@ -78,7 +78,7 @@ Points to note:
 
 > ![Info](https://fullphat.net/docs/icons/info.png) _Authentication is only supported by version 5 of the transport._
 
-### Example Request
+#### Example Request
 
 ```
 notify?title=A notification&text=Hello, world!
