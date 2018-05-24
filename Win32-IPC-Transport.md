@@ -132,7 +132,7 @@ signal_type?name=value&name=value...
 |`NotificationInvoked`|The user clicked the invocation button and a signal was requested|
 |`NotificationSnoozed`|The notification was temporarily dismissed by the user|
 
-In additional to the type of signal, the following is also returned:
+The following is also returned:
 
 * The `uid` of the notification, if one was defined when it was created
 * Any `data` parameters included in the notification when it was created
