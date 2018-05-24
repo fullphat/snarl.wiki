@@ -126,11 +126,11 @@ signal_type?name=value&name=value...
 
 |Value|Meaning|
 |---|---|
-|NotificationExpired|The notification disappeared without user interaction|
-|NotificationInvoked|The user clicked the invocation button and a signal was requested|
-|NotificationDismissed|The notification was dismissed|
-|ActionSelected|The user selected an item from the action menu|
-|NotificationSnoozed|The notification was temporarily dismissed by the user|
+|`NotificationExpired`|The notification disappeared without user interaction|
+|`NotificationInvoked`|The user clicked the invocation button and a signal was requested|
+|`NotificationDismissed`|The notification was dismissed|
+|`ActionSelected`|The user selected an item from the action menu|
+|`NotificationSnoozed`|The notification was temporarily dismissed by the user|
 
 In additional to the type of signal, the following is also returned:
 
