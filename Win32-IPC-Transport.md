@@ -15,9 +15,10 @@ There are currently five iterations of the transport, as follows:
 |1|`0x00000002`|V37-V39|Supported but considered obsolete|
 |-|`0x00000003`|V40|Trial, no longer supported|
 |2|`0x534E4C02`|V41|Supported but considered obsolete|
-|3|`0x534E4C03`|V42-V45|Hydride; `wParam` contains sending process identifier|
-|4|`0x534E4C04`|V46|Hydride; `wParam` contains sending process identifier|
-|5|`0x534E4C05`|V47|Hydride; `wParam` contains sending process identifier, uses `WM_COPYDATA` for signals|
+|3|`0x534E4C03`|V42-V45|Hydride API; `wParam` contains sending process identifier|
+|4|`0x534E4C04`|V46|Hydride API; `wParam` contains sending process identifier|
+|5|`0x534E4C05`|V47|Hydride API; `wParam` contains sending process identifier, uses `WM_COPYDATA` for signals - in development|
+|6|`0x534E4C06`|TBA|Oxide API; in planning stage, will use XBus as communication medium|
 
 > ![Info](https://fullphat.net/docs/icons/info.png) _Version 5 of the transport is currently in development as part of the forthcoming Snarl R5.0 release._
 
