@@ -22,8 +22,6 @@ There are currently five iterations of the transport, as follows:
 
 > ![Info](https://fullphat.net/docs/icons/info.png) _Version 5 of the transport is currently in development as part of the forthcoming Snarl R5.0 release._
 
-* The Win32 Messaging subsystem can only return a single `int32` value, which significantly limits the amount of useful information Snarl can return.  The Win32 transport uses the return value to hold either the Snarl status code or a token value.
-
 ### Communication Cycle
 
 Communication between an application and Snarl comprises the following:
@@ -60,20 +58,31 @@ Each request generates a response.  A response may indicate success or failure. 
 
 Signals can occur at any time and, as such, are sent to a different window which is provided by the application.
 
-
 ### Requests
 
-A Win32 request closely resembles the query and parameters of a URI in that it comprises of an _action_ and, optionally,  one or more _key/value_ pairs, as follows:
+Requests follow the Hydride API format very closely.  A Win32 IPC request therefore comprises of an _action_ and usually one or more _key/value_ pairs.  It may also include authentication details, as follows:
 
-**`action[ authentication]?[key=value]&[key=value]&...`**
+```
+action[ authentication]?[key=value]&[key=value]&...
+```
 
-`action` must be specified, and can be one of the [standard API actions]
+Points to note:
 
-`authentication` comprises the hashed key of a password computed using a supported algorithm 
+* `action` _must_ be specified, and must be one of the [standard API commands](Hydride-API-Commands)
+
+* `authentication` comprises the hashed key of a password computed using a supported algorithm
+
+* `key`s must not include ampersands, spaces or equals signs
+
+* `value`s must not include ampersands or equals signs
+
+> ![Info](https://fullphat.net/docs/icons/info.png) _Authentication is only supported by version 5 of the transport._
 
 ### Example Request
 
-`register?app-sig=net.fullphat.hello_world&title=Hello, world!`
+```
+notify?title=A notification&text=Hello, world!
+```
 
 
 #### Request Encoding
