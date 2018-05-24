@@ -1,22 +1,17 @@
-1. [Introduction](#introduction)
-2. [Overview](#overview)
-3. [Message Structure](#message-structure)  
-   i. [Requests](#request-structure)  
-   ii. [Responses](#response-structure)
-4. [Callbacks](#callbacks)
-5. [Forwarding and Subscribing](#forwarding-and-subscribing)  
-   i. [Forwarding](#forwarding)  
-   ii. [Subscribing](#subscribing)
-6. [Security](#security)  
-   i. [Authentication](#authentication)  
-   ii. [Encryption](#encryption)
+## Overview
 
-# Introduction
-The Win32 transport is the original transport shipped with the earliest releases of Snarl.  This transport has several advantages, however it does also have certain limitations.
+The Win32 transport is the oldest of all the transports included with Snarl.  Indeed, it was effectively a single transport/API hybrid until the introduction of modular transports.
 
-Key points to note are:
+The transport uses the [Windows messaging subsystem](https://msdn.microsoft.com/en-us/library/windows/desktop/ms644950(v=vs.85).aspx) rather than the network stack - specifically, the transport creates an invisible window with a pre-defined window class name which applications can then send requests to by using the special [`WM_COPYDATA`](https://msdn.microsoft.com/en-us/library/windows/desktop/ms649011(v=vs.85).aspx) system message.
 
-* The transport uses the [Windows messaging subsystem](https://msdn.microsoft.com/en-us/library/windows/desktop/ms644950(v=vs.85).aspx) rather than the network stack.  This avoids issues with local firewall rules, snooping of network traffic, and implementation of complex protocols.
+There are some benefits to this transport, especially around the lack of needing to use the network stack so firewall and snooping of network traffic do not apply; however, there are also some limitations - not least that only applications running on the same machine as Snarl can generate notifications.
+
+There are currently five iterations of the transport, as follows:
+
+|Version|Identifier|Description
+|:---:|:---:|---|
+|1|`SNL,0x00`||
+
 
 * The Win32 Messaging subsystem can only return a single `int32` value, which significantly limits the amount of useful information Snarl can return.  The Win32 transport uses the return value to hold either the Snarl status code or a token value.
 
