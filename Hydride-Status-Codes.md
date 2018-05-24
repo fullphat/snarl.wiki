@@ -15,7 +15,7 @@ Although errors are returned as negative values, convention is to convert these 
 Status codes are grouped into a series of blocks:
 
 |Range|Block|
-|-----|-----|
+|:-----:|-----|
 |0|Success|
 |100 to 199|Client errors|
 |200 to 249|Server errors|
