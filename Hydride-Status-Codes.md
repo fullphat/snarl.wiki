@@ -2,9 +2,9 @@
 ## Overview
 All requests will return a _status code_, with a status code of zero indicating success, and any other value indicating either an error or informational response.
 
-How the status code is returned to the client very much depends on the transport used.  For example, the [Win32 IPC transport]() is by its own nature limited to returning a `uint32` value, so it will simply return the raw status code*.  Other transports are not as constrained and will therefore be able to return not only return the status code, but other meta data, and even additional human-readable content to make debugging problems easier.
+How the status code is returned to the client very much depends on the transport used.  For example, the [Win32 IPC transport]() is by its own nature limited to returning a `uint32` value, so it will simply return the raw status code.  Other transports are not as constrained and will therefore be able to return not only return the status code, but other meta data, and even additional human-readable content to make debugging problems easier.
 
-> ![Info](https://fullphat.net/docs/icons/info.png) _* Version 6 of the Win32 IPC transport will use a different mechanism to handle responses, which will allow for more detailed information to be returned.  Version 6 of the IPC is currently in development._
+> ![Info](https://fullphat.net/docs/icons/info.png) _Version 6 of the Win32 IPC transport will use a different mechanism to handle responses, which will allow for more detailed information to be returned.  Version 6 of the IPC is currently in development._
 
 ## Convention
 
