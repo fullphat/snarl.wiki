@@ -6,7 +6,7 @@ How the status code is returned to the client very much depends on the transport
 
 > ![Info](https://fullphat.net/docs/icons/info.png) _* Version 6 of the Win32 IPC transport will use a different mechanism to handle responses, which will allow for more detailed information to be returned.  Version 6 of the IPC is currently in development._
 
-## Status Code Convention
+## Convention
 
 Although errors are returned as negative values, convention is to convert these into positive numbers before presenting them to the user.  The transport must therefore provide a mechanism for distinguishing between success (a positive status code) and failure (a negative status code).
 
