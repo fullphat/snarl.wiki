@@ -112,6 +112,8 @@ Versions prior to version 5 of this transport will send the message specified in
 
 > ![Info](https://fullphat.net/docs/icons/info.png) _Your application will only receive signals if a valid `reply-to` and (in the case of versions of this transport earlier than V5), a valid `reply-with` parameter._
 
+Unlike a request, signals do not need to be responded to or acknowledged in any way.
+
 #### Signal Message Format
 
 This follows a similar format to that of a request, as follows:
@@ -123,6 +125,7 @@ signal_type?name=value&name=value...
 `signal_type` can be one of the following:
 
 |Value|Meaning|
+|---|---|
 |NotificationExpired|The notification disappeared without user interaction|
 |NotificationInvoked|The user clicked the invocation button and a signal was requested|
 |NotificationDismissed|The notification was dismissed|
