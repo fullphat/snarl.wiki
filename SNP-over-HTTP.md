@@ -12,8 +12,8 @@ There are two iterations of the transport, with a third in development:
 
 |Version|System Versions|Description
 |:---:|---|---|
-|0||Initial release|
-|1|V47|Provides JSON-formatted response with extended success codes|
+|0|V42|Initial release|
+|1|V47|Responses are now in JSON and contain additional information; support for signals added|
 |2|TBA|In development - will use the Oxide API and implement a RESTful approach|
 
 > ![Info](https://fullphat.net/docs/icons/info.png) _Version 1 of the transport is currently in development as part of the forthcoming Snarl R5.0 release._
