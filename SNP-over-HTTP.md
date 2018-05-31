@@ -74,7 +74,7 @@ Points to note:
 
 * `value` must not include ampersands or equals signs (see below for how to avoid this limitation);
 
-> ![Info](https://fullphat.net/docs/icons/info.png) _Authentication not currently supported by this transport._
+> ![Info](https://fullphat.net/docs/icons/info.png) _Authentication is not currently supported by this transport._
 
 #### Example Request
 
@@ -88,10 +88,23 @@ Attempting to use ampersands and equals signs within `value` will be misinterpre
 
 The response format depends on the version used.
 
-### V0 Response
+#### V0 Response
 
+The V0 response is formatted as follows:
 
-### V1 Response
+```
+SNP/version/code/text[/data]
+```
+
+`version` indicates the highest version of SNP/HTTP supported by the server running Snarl; `code` is a standard status code; `text` is the human-readable version of `code`, and `data` - if provided - contains command-specific information.
+
+##### Example
+
+```
+SNP/2.1/0/OK/1428
+```
+
+#### V1 Response
 
 Responses can be:
 
