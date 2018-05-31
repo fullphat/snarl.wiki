@@ -96,7 +96,7 @@ The V0 response is formatted as a single line consisting of four or five segment
 SNP/version/code/text[/data]
 ```
 
-`version` indicates the highest version of SNP/HTTP supported by the server running Snarl; `code` is a standard status code; `text` is the human-readable version of `code`, and `data` - if provided - contains command-specific information.
+`version` indicates the highest version of SNP/HTTP supported by the server running Snarl; `code` is a standard [Hydride status code](Hydride-Status-Codes); `text` is the human-readable version of `code`, and `data` - if provided - contains command-specific information.
 
 > ![Info](https://fullphat.net/docs/icons/info.png) _Note that SNP/HTTP v0 always returns a HTTP `200` `OK` response irrespective of whether the actual request succeeded or not.  If you receive something other than a `200` back, this likely indicates a connection error to the server running Snarl._
 
