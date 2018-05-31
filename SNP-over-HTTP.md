@@ -101,10 +101,26 @@ SNP/version/code/text[/data]
 ##### Example
 
 ```
-SNP/2.1/0/OK/1428
+SNP/1/0/OK/1428
 ```
 
+The above response indicates that the server supports SNP/HTTP v1, the result of the request was zero, which translates to `OK`.  There was additional data returned (`1428`).
+
 #### V1 Response
+
+```
+{
+  "Meta": {
+    "Code": 252,
+    "Text": "Created",
+    "Message": "Notification created",
+    "Host": "cs30"
+  },
+  "Data": {
+    "Value": 428
+  }
+}
+```
 
 Responses can be:
 
