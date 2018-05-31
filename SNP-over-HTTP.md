@@ -57,35 +57,41 @@ Signals can occur at any time and, as such, are sent to a different window which
 Requests follow the Hydride API format very closely.  A Win32 IPC request therefore comprises of an _action_ and usually one or more _key/value_ pairs.  It may also include authentication details, as follows:
 
 ```
-action[ authentication]?[key=value]&[key=value]&...
+GET /version/action[ authentication]?[key=value]&[key=value]&...
 ```
 
 Points to note:
 
-* `action` _must_ be specified, and must be one of the [standard API commands](Hydride-Command-Reference)
+* Requests must be sent encoded as UTF-8;
 
-* `authentication` comprises the hashed key of a password computed using a supported algorithm
+* `version` can be `v0` or `v1`.  This can be omitted for backwards-compatibility purposes, in which case the version is assumed to be `v0`;
 
-* `key` must not include ampersands, spaces or equals signs
+* `action` _must_ be specified, and must be one of the [standard API commands](Hydride-Command-Reference);
 
-* `value` must not include ampersands or equals signs (see below for how to avoid this limitation)
+* `authentication` comprises the hashed key of a password computed using a supported algorithm;
 
-> ![Info](https://fullphat.net/docs/icons/info.png) _Authentication is only supported by version 5 of the transport._
+* `key` must not include ampersands, spaces or equals signs;
+
+* `value` must not include ampersands or equals signs (see below for how to avoid this limitation);
+
+> ![Info](https://fullphat.net/docs/icons/info.png) _Authentication not currently supported by this transport._
 
 #### Example Request
 
 ```
-notify?title=A notification&text=Hello, world!
+GET /v1/notify?title=A notification&text=Hello, world!
 ```
 
-Attempting to use ampersands and equals signs within `value` will be misinterpreted as marker characters and result in, at best, a malformed notification appearing.  To avoid this, applications can use `&&` and `==` respectively, or they can URL-encode any ampersands and equals signs.
-
-Note also that all content within a request must be encoded as UTF-8 before being sent to Snarl.
-
+Attempting to use ampersands and equals signs within `value` will be misinterpreted as marker characters and result in, at best, a malformed notification appearing.  To avoid this, applications should URL-encode any literal ampersands and equals signs.
 
 ### Responses
 
-Responses are limited to a single `int32`, which significantly constrains the amount of information that can be provided back by the transport.
+The response format depends on the version used.
+
+### V0 Response
+
+
+### V1 Response
 
 Responses can be:
 
