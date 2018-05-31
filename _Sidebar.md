@@ -16,7 +16,7 @@ The API
 Transports
 * [Win32 IPC](Win32-IPC-Transport)
 * [Snarl Network Protocol](https://github.com/fullphat/snarl_network_protocol/wiki)
-* [SNP/HTTP](SNP-HTTP-Transport)
+* [SNP/HTTP](SNP-HTTP)
 
 Other Components
 * SNPD
