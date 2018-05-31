@@ -1,8 +1,8 @@
 ## Overview
 
-This transport uses HTTP to send Hydride requests to Snarl.  There are many advantages to using this transport:
+This transport uses HTTP to send raw Hydride requests to Snarl, providing the optimum balance between flexibility and simplicity:
 
-* Snarl can be accessed from a web browser;
+* The Snarl API can be accessed from a web browser;
 * Freely available tools such as Curl can be used to send requests;
 * The client application and Snarl can be on separate machines;
 * The server running Snarl can be hosted on a publicly-accessible IP address;
@@ -14,7 +14,7 @@ There are two iterations of the transport, with a third in development:
 |:---:|---|---|
 |0||Initial release|
 |1|V47|Provides JSON-formatted response with extended success codes|
-|2|TBA|In development.  Will use the Oxide API and implement a RESTful approach.|
+|2|TBA|In development - will use the Oxide API and implement a RESTful approach|
 
 > ![Info](https://fullphat.net/docs/icons/info.png) _Version 1 of the transport is currently in development as part of the forthcoming Snarl R5.0 release._
 
@@ -22,7 +22,7 @@ There are two iterations of the transport, with a third in development:
 
 Communication between an application and Snarl comprises the following:
 
-* Application opens an HTTP connection
+* Application opens a HTTP connection to the host running Snarl
 * Application packages the Hydride API request into a HTTP `GET` request
 * Application sends the request using a standard HTTP `GET`
 * Snarl processes the request
