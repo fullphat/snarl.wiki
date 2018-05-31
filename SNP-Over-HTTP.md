@@ -33,7 +33,9 @@ The following pseudo-code describes the above:
 ```C#
 using (System.Net.WebClient wc = new System.Net.WebClient())
 {
-    string reply = wc.DownloadString(hydride_request);
+    wc.Encoding = Encoding.UTF8;
+    string url = "http://" + host_name + ":" + port_number + "/" + version + "/" + hydride_request;
+    string reply = wc.DownloadString(url);
     print(reply);
 }
 ```
