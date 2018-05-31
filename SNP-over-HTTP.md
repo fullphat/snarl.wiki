@@ -86,17 +86,20 @@ Attempting to use ampersands and equals signs within `value` will be misinterpre
 
 ### Responses
 
-The response format depends on the version used.
+The response format varies depending on the version of SNP/HTTP specified in the request.
 
 #### V0 Response
 
-The V0 response is formatted as follows:
+The V0 response is formatted as a single line consisting of four or five segments each separated by a single forward slash:
 
 ```
 SNP/version/code/text[/data]
 ```
 
 `version` indicates the highest version of SNP/HTTP supported by the server running Snarl; `code` is a standard status code; `text` is the human-readable version of `code`, and `data` - if provided - contains command-specific information.
+
+> ![Info](https://fullphat.net/docs/icons/info.png) _Note that SNP/HTTP v0 always returns a HTTP `200` `OK` response irrespective of whether the actual request succeeded or not.  If you receive something other than a `200` back, this likely indicates a connection error to the server running Snarl._
+
 
 ##### Example
 
