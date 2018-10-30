@@ -22,8 +22,5 @@ Other Components
 * SNPD
 
 Tutorials
+* FAQ(faq)
 * `your_tutorial_here`
-
-Tools
-* `space_for_rent`
-
