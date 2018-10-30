@@ -10,5 +10,12 @@ The cause is most likely that Snarl is unable to start the management server due
 
 ### Fix
 
-From an administrative command prompt, run the following:
+From an administrative command prompt, run the following and then re-launch Snarl:
 
+`netsh http add urlacl url=http://+:{port}/ user=Everyone listen=yes`
+
+Where `{port}` is the port number the management server is set to.
+
+### Tags
+
+`management server` `non` `admin` `urlacl` `netsh`
