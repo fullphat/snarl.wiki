@@ -22,5 +22,5 @@ Other Components
 * SNPD
 
 Tutorials
-* FAQ(faq)
+* [FAQ](faq)
 * `your_tutorial_here`
