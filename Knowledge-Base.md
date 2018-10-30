@@ -2,7 +2,12 @@
 
 ### Symptoms
 
-When running Snarl as a non-administrative user, it's not possible to connect to the management server.
+When running Snarl as a non-administrative user, it's not possible to connect to the management server.  The following may appear in the Snarl log file:
+
+`bootstrap: starting management server on '*:9989'...
+bootstrap: didn't start: falling back to localhost...
+bootstrap: FAILED: couldn't start management server!`
+
 
 ### Cause
 
