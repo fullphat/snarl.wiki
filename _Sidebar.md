@@ -1,3 +1,6 @@
+Help and Tutorials
+* [FAQ](knowledge-base)
+* [Creating a Receiver](%5BTutorial%5D-Creating-a-Receiver)
 
 Snarl Developer Docs
 * [Developer Guide](Snarl-Developer-Guide)
@@ -18,9 +21,3 @@ Transports
 * [Snarl Network Protocol](https://github.com/fullphat/snarl_network_protocol/wiki)
 * [SNP/HTTP](SNP-over-HTTP)
 
-Other Components
-* SNPD
-
-Tutorials
-* [FAQ](knowledge-base)
-* [Creating a Receiver](%5BTutorial%5D-Creating-a-Receiver)
