@@ -32,7 +32,7 @@ Once all the steps above have been completed:
 
 `snpsend . 31000 -N -t Testing`
 
-You should see a notification appear with the title set to **Testing**
+You should see a notification that looks similar to this:
 
 ![Testing](https://fullphat.net/docs/tutorial/Tutorial-Testing1.png)
 
