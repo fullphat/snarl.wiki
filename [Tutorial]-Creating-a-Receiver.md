@@ -34,7 +34,7 @@ Once all the steps above have been completed:
 
 You should see a notification appear with the title set to **Testing**
 
-![Testing](https://fullphat.net/docs/tutorial/Tutorial-Testing.png)
+![Testing](https://fullphat.net/docs/tutorial/Tutorial-Testing1.png)
 
 
 
