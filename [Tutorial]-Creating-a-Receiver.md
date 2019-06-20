@@ -22,6 +22,7 @@ You should now be able to send notifications to the receiver you created.
 ## Example
 
 Follow the steps above, selecting **SNP 3.1** as the protocol to use.
+
 Once all the steps above have been completed:
 
 1. Launch a Command Prompt
