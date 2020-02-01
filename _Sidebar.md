@@ -1,5 +1,5 @@
 Contents
-* [Basic Operation](Basic-Operation)
+* [Overview](https://github.com/fullphat/snarl/wiki)
 * [Managing Application Registrations](apps)
 * [Rules](rules)
 
