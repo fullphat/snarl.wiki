@@ -1,7 +1,8 @@
 Contents
 * [Overview](https://github.com/fullphat/snarl/wiki)
-* [Managing Application Registrations](apps)
-* [Rules](rules)
+* [The Console](The-Console)
+* [Managing Application Registrations](Managing-Application-Registrations)
+* [Rules](Rules)
 
 Other Stuff
 * [Twitter](https://twitter.com/tweetSnarl)
