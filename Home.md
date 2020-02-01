@@ -3,7 +3,7 @@
 # Contents
 
 * [Basic Operation](Basic-Operation)
-* [Managing Application Registrations]
-* [Rules]
+* (Managing Application Registrations)
+* (Rules)
 
 
